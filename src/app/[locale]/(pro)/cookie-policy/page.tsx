@@ -10,15 +10,15 @@ type Props = { params: Promise<{ locale: string }> };
 const metaByLocale = {
   en: {
     title: "Cookie Policy | Nordora Vital",
-    description: "Information about how and why we use cookies on the Nordora Vital website.",
+    description: "How the Nordora Vital website uses strictly necessary, functional and analytics cookies, how long each lasts, and why we never use cookies for advertising.",
   },
   de: {
     title: "Cookie-Richtlinie | Nordora Vital",
-    description: "Informationen darüber, wie und warum wir Cookies auf der Nordora Vital-Website verwenden.",
+    description: "Wie die Nordora-Vital-Website notwendige, funktionale und Analyse-Cookies nutzt, wie lange sie gespeichert werden und warum wir keine Werbe-Cookies einsetzen.",
   },
   lv: {
     title: "Sīkdatņu politika | Nordora Vital",
-    description: "Informācija par to, kā un kāpēc mēs izmantojam sīkdatnes Nordora Vital vietnē.",
+    description: "Kā Nordora Vital vietne izmanto obligāti nepieciešamās, funkcionālās un analītikas sīkdatnes, cik ilgi tās glabājas un kāpēc tās neizmantojam reklāmai.",
   },
   ru: {
     title: `${russianLegalMeta["cookie-policy"].title} | Nordora Vital`,

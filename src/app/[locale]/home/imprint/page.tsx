@@ -11,7 +11,7 @@ type Props = { params: Promise<{ locale: string }> };
 const pageCopy = {
   "en": {
     "metaTitle": "Imprint | Nordora Vital Home",
-    "metaDescription": "Company details and legal disclosure for the Nordora Vital Home website.",
+    "metaDescription": "Imprint for the Nordora Vital Home website: operator Nordora Vital SIA in Ādaži, Latvia, commercial register number, contact email and content responsibility.",
     "eyebrow": "Company details",
     "title": "Imprint",
     "description": "Company information for Nordora Vital SIA, operator of the Nordora Vital Home website.",
@@ -51,7 +51,7 @@ const pageCopy = {
   },
   "de": {
     "metaTitle": "Impressum | Nordora Vital Home",
-    "metaDescription": "Unternehmensdaten und rechtliche Hinweise zur Website von Nordora Vital Home.",
+    "metaDescription": "Impressum der Website von Nordora Vital Home: Betreiberin Nordora Vital SIA in Ādaži, Lettland, Registernummer, Kontakt-E-Mail und inhaltliche Verantwortung.",
     "eyebrow": "Unternehmensdaten",
     "title": "Impressum",
     "description": "Unternehmensinformationen zu Nordora Vital SIA, Betreiber der Website von Nordora Vital Home.",
@@ -91,7 +91,7 @@ const pageCopy = {
   },
   "lv": {
     "metaTitle": "Impressum | Nordora Vital Home",
-    "metaDescription": "Uzņēmuma dati un juridiskā informācija par Nordora Vital Home tīmekļa vietni.",
+    "metaDescription": "Nordora Vital Home vietnes rekvizīti: uzturētājs SIA „Nordora Vital“ Ādažos, Latvijā, reģistrācijas numurs, kontaktu e-pasts un atbildība par saturu.",
     "eyebrow": "Uzņēmuma informācija",
     "title": "Impressum",
     "description": "Uzņēmuma informācija par Nordora Vital SIA, Nordora Vital Home tīmekļa vietnes operatoru.",

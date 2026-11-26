@@ -277,19 +277,19 @@
   },
   "Imprint": {
     "metaTitle": "Impressum | Nordora Vital",
-    "metaDescription": "Pflichtangaben nach ISSPL und Komerclikums für Nordora Vital SIA, eingetragen in Lettland.",
+    "metaDescription": "Impressum der Nordora Vital SIA: Pflichtangaben nach ISSPL und Komerclikums, Sitz in Ādaži, Lettland, Registernummer, USt-IdNr. und Kontaktdaten.",
     "title": "Impressum",
     "body": "[DE] Diese Seite wird die gesetzlich erforderlichen Anbieterkennzeichnungen enthalten (Firmendaten, Register, Vertretungsberechtigte, Kontakt).\n\nDer folgende Text ist nur ein Platzhalter und stellt keine rechtsgültige Angabe dar.\n\n—\n\nNordora Vital SIA · Beispielstraße 1 · LV-1010 Riga · Lettland · USt-IdNr.: LV12345678901"
   },
   "Privacy": {
     "metaTitle": "Datenschutzrichtlinie | Nordora Vital",
-    "metaDescription": "Wie wir Ihre personenbezogenen Daten erheben, verwenden und schützen — DSGVO-konforme Richtlinie.",
+    "metaDescription": "Wie Nordora Vital SIA personenbezogene Daten aus Kontakt-, Pilot- und Buchungsformularen erhebt, nutzt und schützt, und welche Rechte Sie nach der DSGVO haben.",
     "title": "Datenschutzerklärung",
     "body": "[DE] Diese Seite wird die vollständige Datenschutzerklärung mit Rechtsgrundlagen, Speicherfristen und Betroffenenrechten enthalten.\n\nDer folgende Text ist nur ein Platzhalter und beschreibt keine tatsächliche Verarbeitung.\n\nBitte kontaktieren Sie uns bei Fragen, bis die endgültige Fassung veröffentlicht ist."
   },
   "Terms": {
     "metaTitle": "Nutzungsbedingungen | Nordora Vital",
-    "metaDescription": "Nutzungsbedingungen für die Nordora-Vital-Website, anwendbares Recht: Lettland und EU.",
+    "metaDescription": "Nutzungsbedingungen der Nordora-Vital-Website: sanza Wellness-System, kein medizinischer Rat, Haftung und anwendbares Recht in Lettland und der EU.",
     "title": "Allgemeine Geschäftsbedingungen",
     "body": "[DE] Diese Seite wird die Allgemeinen Geschäftsbedingungen (Website-Nutzung, Bestellungen, Haftungsbeschränkungen) enthalten.\n\nDer folgende Text ist nur ein Platzhalter und begründet keine vertragliche Bindung.\n\nEine finale Fassung folgt nach rechtlicher Prüfung."
   },
@@ -332,6 +332,7 @@
   "Booking": {
     "title": "Terminanfrage",
     "description": "Senden Sie eine Anfrage — wir melden uns. Die Felder sind Platzhalter bis Ihr Prozess feststeht.",
+    "metaDescription": "Buchungsanfrage für sanza bei Nordora Vital: Wunschtermin und kurze Nachricht senden oder zuerst ein 15-minütiges Kennenlerngespräch vereinbaren.",
     "name": "Vollständiger Name",
     "email": "E-Mail",
     "phone": "Telefon",
@@ -343,7 +344,7 @@
   },
   "Contact": {
     "metaTitle": "Kontakt | Nordora Vital",
-    "metaDescription": "Nehmen Sie Kontakt mit Nordora Vital auf—für allgemeine Anfragen, Unternehmensdetails und unser Kontaktformular.",
+    "metaDescription": "Kontaktieren Sie Nordora Vital für allgemeine Anfragen über das Formular oder buchen Sie ein 15-minütiges Kennenlerngespräch, wo sanza in Ihre Praxis passt.",
     "title": "Kontakt",
     "lead": "Nutzen Sie das Formular für eine allgemeine Anfrage. Wir werden uns über Ihren bevorzugten Kanal und in Ihrer Sprache melden, soweit möglich.",
     "formTitle": "Anfrageformular",
@@ -615,7 +616,7 @@
     },
     "clinics": {
       "metaTitle": "Kliniken & Praxisinhaber | Nordora Vital",
-      "metaDescription": "Ergänzen Sie eine eigene Wohlfühl-Lounge oder eine hochwertige Komfortebene, ohne klinische Protokolle zu verändern.",
+      "metaDescription": "Eine eigene Wohlfühl-Lounge oder Komfortebene für Kliniken – mit ROI-Blick, Mitgliedschaften und Mitarbeiterwohl, ohne klinische Protokolle zu ändern.",
       "categoryLabel": "Kliniken & Praxisinhaber",
       "heroKicker": "Kliniken & Praxisinhaber",
       "heroTitle": "Eine Wohlfühlebene, die Ihre klinischen Abläufe nicht berührt.",

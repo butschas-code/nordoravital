@@ -13,7 +13,7 @@ export const russianLegalMeta: Record<
   "cookie-policy": {
     title: "Политика в отношении файлов cookie",
     subtitle: "Последнее обновление: апрель 2026 г.",
-    description: "Информация о том, как и почему мы используем файлы cookie на сайте Nordora Vital.",
+    description: "Как сайт Nordora Vital использует необходимые, функциональные и аналитические файлы cookie, сколько они хранятся и почему мы не используем их для рекламы.",
   },
   imprint: {
     title: "Правовая информация",

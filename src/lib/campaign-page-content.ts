@@ -624,7 +624,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "joga-meditacija": {
     segmentName: "Yoga & Meditation Studios",
     metaTitle: "Yoga & Meditation Studios | sanza × Nordora Vital",
-    metaDescription: "Grounding PEMF wellbeing technology for yoga and meditation studios where presence is the product.",
+    metaDescription: "sanza adds a quiet grounding layer to yoga and meditation studios, helping students arrive, soften, practise and leave calmer, without changing how you teach.",
     heroImage: "/images/campaign/yoga-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "For studios where presence is the product",
@@ -868,7 +868,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "vecu-cilveku-aprupe": {
     segmentName: "Nursing Homes & Senior Care Facilities",
     metaTitle: "Nursing Homes & Senior Care Facilities | sanza × Nordora Vital",
-    metaDescription: "A gentle, structured PEMF wellbeing experience for senior care environments where comfort and dignity matter every day.",
+    metaDescription: "A gentle, structured PEMF wellbeing experience for senior care, supporting relaxation and comfort. Non-invasive and easy for care staff to deliver.",
     heroKicker: "For facilities where comfort and dignity are the measure of quality",
     heroHeadline: "Comfort, calm, and dignity — for every resident, every day.",
     heroSubhead: "<strong>sanza</strong> brings a gentle, structured wellbeing experience to senior care environments — supporting relaxation, comfort, and a sense of being genuinely cared for. Safe, non-invasive, and easy for care staff to deliver.",
@@ -979,7 +979,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "spa-viesnicas": {
     segmentName: "Spa Hotels & Resorts",
     metaTitle: "Spa Hotels & Resorts | sanza × Nordora Vital",
-    metaDescription: "Premium PEMF wellbeing technology for spa hotels and resorts looking for a guest experience that stands apart.",
+    metaDescription: "Premium PEMF wellbeing technology for spa hotels and resorts: a calm, technology-led reset that adds a memorable, quietly different layer to your guest stay.",
     heroImage: "/images/campaign/spa-hotel-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "For properties that take the guest experience seriously",
@@ -1101,7 +1101,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "golfa-klubi": {
     segmentName: "Golf Clubs",
     metaTitle: "Golf Clubs | sanza × Nordora Vital",
-    metaDescription: "Premium PEMF wellbeing technology for golf clubs that want a post-round recovery ritual worthy of their members.",
+    metaDescription: "Premium PEMF wellbeing technology for golf clubs: a calm, technology-led recovery and relaxation moment that extends the member experience beyond the 18th hole.",
     heroImage: "/images/campaign/golf-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "For clubs where the member experience extends beyond the 18th hole",
@@ -1229,7 +1229,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "tenisa-klubi": {
     segmentName: "Tennis Clubs",
     metaTitle: "Tennis Clubs | sanza × Nordora Vital",
-    metaDescription: "Structured PEMF wellbeing technology for tennis clubs that want a post-match recovery offer members remember.",
+    metaDescription: "Structured PEMF wellbeing technology for tennis clubs: a premium post-match recovery offer that sets your facility apart and keeps members invested in the club.",
     heroImage: "/images/campaign/tennis-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "For facilities that understand member retention is earned between sessions",
@@ -1486,7 +1486,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   "gimenes-arsti": {
     segmentName: "General Practitioners",
     metaTitle: "General Practitioners | sanza × Nordora Vital",
-    metaDescription: "A premium, non-clinical wellbeing layer for family practices where patient trust is built visit by visit.",
+    metaDescription: "A structured, non-clinical wellbeing reset before or after the consultation for family practices, helping patients feel more present and more looked after.",
     heroImage: "/images/campaign/gp-hero.jpg",
     heroKicker: "For family practices where patient trust is built visit by visit",
     heroHeadline: "Make every appointment feel more complete.",
@@ -1730,7 +1730,7 @@ export const CAMPAIGN_PAGE_CONTENT: Partial<Record<CampaignSlug, CampaignPageCon
   poliklinika: {
     segmentName: "Polyclinics & Multi-Speciality Clinics",
     metaTitle: "Polyclinics & Multi-Speciality Clinics | sanza × Nordora Vital",
-    metaDescription: "A consistent, premium wellbeing layer for multi-speciality clinics where patient experience is a business asset.",
+    metaDescription: "A consistent, non-clinical wellbeing layer for polyclinics and multi-speciality clinics, giving patients a structured reset before or after visits.",
     heroImage: "/images/campaign/poliklinika-hero.jpg",
     heroKicker: "For clinic owners who know that patient experience is a business asset",
     heroHeadline: "Make your clinic feel as complete as the care you provide.",
@@ -2315,7 +2315,7 @@ export const CAMPAIGN_PAGE_CONTENT_DE: Partial<Record<CampaignSlug, CampaignPage
   "joga-meditacija": {
     segmentName: "Yoga- und Meditationsstudios",
     metaTitle: "Yoga- und Meditationsstudios | sanza × Nordora Vital",
-    metaDescription: "Erdende PEMF-Wellness-Technologie für Yoga- und Meditationsstudios, in denen Achtsamkeit das Produkt ist.",
+    metaDescription: "Erdende PEMF-Wellness-Technologie für Yoga- und Meditationsstudios: Teilnehmende kommen an, entspannen sich und gehen gelassener – Ihr Unterricht bleibt gleich.",
     heroImage: "/images/campaign/yoga-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "Für Studios, in denen Achtsamkeit das Produkt ist",
@@ -2670,7 +2670,7 @@ export const CAMPAIGN_PAGE_CONTENT_DE: Partial<Record<CampaignSlug, CampaignPage
   "spa-viesnicas": {
     segmentName: "Spa-Hotels & Resorts",
     metaTitle: "Spa-Hotels & Resorts | sanza × Nordora Vital",
-    metaDescription: "Hochwertige PEMF-Wellness-Technologie für Spa-Hotels und Resorts, die ein einzigartiges Gästeerlebnis bieten möchten.",
+    metaDescription: "Hochwertige PEMF-Wellness-Technologie für Spa-Hotels und Resorts: ein ruhiger, technologiegestützter Reset, der Ihr Gästeerlebnis besonders macht.",
     heroImage: "/images/campaign/spa-hotel-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "Für Häuser, denen das Gästeerlebnis am Herzen liegt",
@@ -2792,7 +2792,7 @@ export const CAMPAIGN_PAGE_CONTENT_DE: Partial<Record<CampaignSlug, CampaignPage
   "golfa-klubi": {
     segmentName: "Golf Clubs",
     metaTitle: "Golf Clubs | sanza × Nordora Vital",
-    metaDescription: "Premium PEMF wellbeing technology for golf clubs that want a post-round recovery ritual worthy of their members.",
+    metaDescription: "Hochwertige PEMF-Wellness-Technologie für Golfclubs: ein ruhiger, technologiegestützter Erholungsmoment, der das Cluberlebnis über Loch 18 hinaus verlängert.",
     heroImage: "/images/campaign/golf-hero.jpg",
     heroTextAlign: "left",
     heroKicker: "For clubs where the member experience extends beyond the 18th hole",
@@ -4246,7 +4246,7 @@ export const CAMPAIGN_PAGE_CONTENT_LV: Partial<Record<CampaignSlug, CampaignPage
   "vecu-cilveku-aprupe": {
     segmentName: "Pansionāti un aprūpes iestādes senioriem",
     metaTitle: "Pansionāti un aprūpes iestādes senioriem | sanza × Nordora Vital",
-    metaDescription: "Maiga, strukturēta PEMF labklājības pieredze aprūpes vidē senioriem, kur komfortam un cieņai ir nozīme ik dienu.",
+    metaDescription: "Maiga, strukturēta PEMF labklājības pieredze pansionātiem un senioru aprūpei, kas atbalsta relaksāciju un komfortu un ir viegli lietojama aprūpes personālam.",
     heroKicker: "Iestādēm, kur komfortu un cieņu uzskata par kvalitātes rādītāju",
     heroHeadline: "Komforts, miers un cieņa — katram iemītniekam, katru dienu.",
     heroSubhead: "<strong>sanza</strong> nodrošina maigu, strukturētu labsajūtas pieredzi aprūpes iestādēs senioriem — veicinot relaksāciju, komfortu un sajūtu, ka par viņiem patiesi rūpējas. Droša, neinvazīva un aprūpes personālam viegli lietojama.",
@@ -5108,7 +5108,7 @@ export const CAMPAIGN_PAGE_CONTENT_LV: Partial<Record<CampaignSlug, CampaignPage
   poliklinika: {
     segmentName: "Poliklīnikas un daudzprofilu klīnikas",
     metaTitle: "Poliklīnikas un daudzprofilu klīnikas | sanza × Nordora Vital",
-    metaDescription: "Vienots, augstākās kvalitātes labklājības risinājums daudzprofilu klīnikām, kur pacientu pieredze ir uzņēmuma vērtība.",
+    metaDescription: "Vienots, neklīnisks labsajūtas risinājums poliklīnikām un daudzprofilu klīnikām: strukturēta atslodze pacientiem pirms vai pēc vizītēm jebkurā nodaļā.",
     heroImage: "/images/campaign/poliklinika-hero.jpg",
     heroKicker: "Klīniku īpašniekiem, kuri apzinās, ka pacientu pieredze ir uzņēmuma vērtība",
     heroHeadline: "Padariet savu klīniku tikpat pilnvērtīgu kā jūsu sniegto aprūpi.",

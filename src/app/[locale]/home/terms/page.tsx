@@ -15,7 +15,7 @@ type Props = { params: Promise<{ locale: string }> };
 const pageCopy = {
   "en": {
     "metaTitle": "Terms | Nordora Vital Home",
-    "metaDescription": "Terms for using the Nordora Vital Home website and information about sanza home wellness content.",
+    "metaDescription": "Terms for using the Nordora Vital Home website: general wellness information on sanza home rituals, not medical advice, and notes on the external shop.",
     "eyebrow": "Terms",
     "title": "Terms of Use",
     "description": "These terms explain how you may use the Nordora Vital Home website and how to understand the wellness information presented here.",
@@ -66,7 +66,7 @@ const pageCopy = {
   },
   "de": {
     "metaTitle": "Nutzungsbedingungen | Nordora Vital Home",
-    "metaDescription": "Nutzungsbedingungen für die Website von Nordora Vital Home und Informationen zu den Wellness-Inhalten von sanza home.",
+    "metaDescription": "Nutzungsbedingungen der Website von Nordora Vital Home: Wellness-Informationen zu sanza home Ritualen, keine medizinische Beratung, Hinweise zum Shop.",
     "eyebrow": "Nutzungsbedingungen",
     "title": "Nutzungsbedingungen",
     "description": "Diese Bedingungen erläutern, wie Sie die Website von Nordora Vital Home nutzen dürfen und wie Sie die hier präsentierten Wellness-Informationen verstehen können.",
@@ -117,7 +117,7 @@ const pageCopy = {
   },
   "lv": {
     "metaTitle": "Noteikumi | Nordora Vital Home",
-    "metaDescription": "Noteikumi par Nordora Vital Home tīmekļa vietnes izmantošanu un informācija par sanza home wellness saturu.",
+    "metaDescription": "Nordora Vital Home vietnes lietošanas noteikumi: vispārīga wellness informācija par sanza home rituāliem, kas nav medicīnisks padoms, un norādes par veikalu.",
     "eyebrow": "Noteikumi",
     "title": "Lietošanas noteikumi",
     "description": "Šie noteikumi izskaidro, kā jūs varat izmantot Nordora Vital Home tīmekļa vietni un kā izprast šeit sniegto informāciju par veselību.",

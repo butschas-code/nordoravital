@@ -1234,7 +1234,7 @@ export const COMPARISONS_DATA: Record<ComparisonSlug, Record<"en" | "de" | "lv" 
       badge: "Prakses prasības un fizioloģija",
       metaTitle: "Frekvenču paklājs pret aukstuma vannām un krio | Salīdzinājums",
       metaDescription:
-        "Maiga nervu sistēmas nomierināšana uz kušetes pret termisko šoku un sarežģītām ūdens zonām. Tehniskais salīdzinājums.",
+        "Maiga atslodze apģērbā uz jebkuras kušetes pret termisko šoku, santehniku un pārģērbšanos aukstuma vannās. Tehniskais salīdzinājums praksēm un mājām.",
       heroHeadline: "Maiga atslodze uz kušetes pret termisko šoku.",
       heroSubhead:
         "Aukstuma vannas prasa santehniku, pārģērbšanos un piepūli. sanza nodrošina atjaunošanos apģērbā uz jebkuras procedūru kušetes.",
@@ -1292,7 +1292,7 @@ export const COMPARISONS_DATA: Record<ComparisonSlug, Record<"en" | "de" | "lv" 
       badge: "Эргономика и физиология",
       metaTitle: "Мат sanza против ледяных ванн и криотерапии | Сравнение",
       metaDescription:
-        "Мягкая релаксация на кушетке против температурного шока, душевых и водопровода. Сравнение для клиник и дома.",
+        "Мягкая релаксация в одежде на любой кушетке против температурного шока, душевых и водопровода ледяных ванн. Техническое сравнение для клиник и дома.",
       heroHeadline: "Мягкая разгрузка на кушетке против температурного шока.",
       heroSubhead:
         "Ледяные ванны требуют раздевалок, водопровода и преодоления стресса. sanza обеспечивает восстановление в одежде прямо на кушетке.",

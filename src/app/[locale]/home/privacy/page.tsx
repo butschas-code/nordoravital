@@ -16,7 +16,7 @@ type Props = { params: Promise<{ locale: string }> };
 const pageCopy = {
   "en": {
     "metaTitle": "Privacy Policy | Nordora Vital Home",
-    "metaDescription": "How Nordora Vital handles personal data for visitors and private users of the sanza home website.",
+    "metaDescription": "What personal data the Nordora Vital Home website collects when you browse, contact us or go to the external shop, why we use it, and what your rights are.",
     "eyebrow": "Privacy",
     "title": "Privacy Policy",
     "description": "This policy explains what personal data we collect when you use the Nordora Vital Home website, contact us, or move from our pages to the external shop.",
@@ -82,7 +82,7 @@ const pageCopy = {
   },
   "de": {
     "metaTitle": "Datenschutzerklärung | Nordora Vital Home",
-    "metaDescription": "Wie Nordora Vital mit personenbezogenen Daten von Besuchern und privaten Nutzern der sanza-Homepage umgeht.",
+    "metaDescription": "Welche personenbezogenen Daten die Website von Nordora Vital Home beim Besuch, bei Anfragen oder beim Wechsel in den externen Shop erhebt, und Ihre Rechte.",
     "eyebrow": "Datenschutz",
     "title": "Datenschutzerklärung",
     "description": "Diese Erklärung erläutert, welche personenbezogenen Daten wir erheben, wenn Sie die Nordora Vital Home-Website nutzen, uns kontaktieren oder von unseren Seiten zum externen Shop wechseln.",
@@ -148,7 +148,7 @@ const pageCopy = {
   },
   "lv": {
     "metaTitle": "Privātuma politika | Nordora Vital Home",
-    "metaDescription": "Kā Nordora Vital apstrādā apmeklētāju un sanza mājaslapas privāto lietotāju personas datus.",
+    "metaDescription": "Kādus personas datus Nordora Vital Home vietne apkopo, kad to apmeklējat, sazināties ar mums vai pārejat uz ārējo veikalu, kāpēc, un kādas ir jūsu tiesības.",
     "eyebrow": "Privātums",
     "title": "Privātuma politika",
     "description": "Šī politika izskaidro, kādus personas datus mēs vācam, kad jūs izmantojat Nordora Vital Home tīmekļa vietni, sazināties ar mums vai pāriet no mūsu lapām uz ārējo veikalu.",

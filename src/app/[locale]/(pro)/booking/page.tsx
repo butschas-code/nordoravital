@@ -8,7 +8,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Booking" });
-  return proPageMetadata(locale, "booking", `${t("title")} | Nordora Vital`, t("description"));
+  return proPageMetadata(locale, "booking", `${t("title")} | Nordora Vital`, t("metaDescription"));
 }
 
 export default async function BookingPage({ params }: Props) {

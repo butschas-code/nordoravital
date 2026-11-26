@@ -149,7 +149,7 @@ const pageCopy = {
   },
   "lv": {
     "metaTitle": "Nordora Vital Home | sanza PEMF mājās atjaunošanai un miegam",
-    "metaDescription": "Privāti sanza PEMF rituāli atjaunošanai, miegam un mieram. Nordora Vital ir sanza partneris mājām Latvijā un Baltijā.",
+    "metaDescription": "Privāti sanza PEMF rituāli atjaunošanai, miegam un ikdienas mieram. Nordora Vital ir sanza partneris privātām mājām Latvijā un visā Baltijā.",
     "eyebrow": "„sanza“ mājās",
     "headline": "Vienkāršs veids, kā ikdienā rūpēties par savu ķermeni.",
     "intro": "sanza ievieš modernas labsajūtas tehnoloģijas jūsu ikdienas rutīnā — atveseļošanai, mieram, līdzsvaram un brīžiem, kas palīdz jums justies labāk ikdienā. Lietojiet to pēc sporta, pirms miega, aizņemtajās nedēļās, pēc ceļojuma vai vienkārši kā regulāru veidu, kā atbalstīt savu ķermeni un rūpēties par sevi.",

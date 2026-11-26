@@ -18,7 +18,7 @@ const common = {
   en: {
     metaTitle: "Massage Practices | sanza × Nordora Vital",
     metaDescription:
-      "A calm, structured wellbeing layer for clinical, sports, Thai, Ayurveda and relaxation massage practices.",
+      "A calm, technology-led wellbeing layer before, during or after clinical, sports, Thai, Ayurveda and relaxation massage, with no change to your core technique.",
     segmentName: "Massage Practices",
     heroKicker: "For massage practices where every detail shapes the session",
     heroHeadline: "Help every massage begin calmer and end more completely.",
@@ -234,7 +234,7 @@ const common = {
   lv: {
     metaTitle: "Masāžas prakses | sanza × Nordora Vital",
     metaDescription:
-      "Mierīgs, strukturēts labsajūtas papildinājums ārstnieciskajai, sporta, taizemiešu, ājurvēdas un relaksējošajai masāžai.",
+      "Mierīgs, tehnoloģiju vadīts labsajūtas papildinājums pirms, laikā vai pēc ārstnieciskās, sporta, taizemiešu, ājurvēdas un relaksējošās masāžas.",
     segmentName: "Masāžas prakses",
     heroKicker: "Masāžas praksēm, kurās katra detaļa veido seansa pieredzi",
     heroHeadline: "Palīdziet katrai masāžai sākties mierīgāk un noslēgties pilnīgāk.",

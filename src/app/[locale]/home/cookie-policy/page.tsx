@@ -11,7 +11,7 @@ type Props = { params: Promise<{ locale: string }> };
 const pageCopy = {
   "en": {
     "metaTitle": "Cookie Policy | Nordora Vital Home",
-    "metaDescription": "Information about how Nordora Vital Home uses essential, preference and analytics cookies.",
+    "metaDescription": "How the Nordora Vital Home website uses cookies for language and consent choices and, if you allow it, aggregate analytics. No advertising or tracking cookies.",
     "eyebrow": "Cookies",
     "title": "Cookie Policy",
     "description": "This page explains how cookies support language preferences, consent choices and basic website measurement on the Nordora Vital Home website.",
@@ -71,7 +71,7 @@ const pageCopy = {
   },
   "de": {
     "metaTitle": "Cookie-Richtlinie | Nordora Vital Home",
-    "metaDescription": "Informationen darüber, wie Nordora Vital Home essentielle, Präferenz- und Analyse-Cookies verwendet.",
+    "metaDescription": "Wie die Website von Nordora Vital Home Cookies für Sprache und Einwilligung sowie, mit Ihrer Zustimmung, für Statistik nutzt. Keine Werbe-Cookies.",
     "eyebrow": "Cookies",
     "title": "Cookie-Richtlinie",
     "description": "Auf dieser Seite wird erläutert, wie Cookies Sprachpräferenzen, Einwilligungsentscheidungen und grundlegende Website-Messungen auf der Website von Nordora Vital Home unterstützen.",
@@ -131,7 +131,7 @@ const pageCopy = {
   },
   "lv": {
     "metaTitle": "Sīkdatņu politika | Nordora Vital Home",
-    "metaDescription": "Informācija par to, kā Nordora Vital Home izmanto nepieciešamās, preferenču un analītiskās sīkdatnes.",
+    "metaDescription": "Kā Nordora Vital Home vietne izmanto sīkdatnes valodas un piekrišanas izvēlēm un, ar jūsu atļauju, apkopotai analītikai. Bez reklāmas sīkdatnēm.",
     "eyebrow": "Sīkdatnes",
     "title": "Sīkdatņu politika",
     "description": "Šajā lapā ir izskaidrots, kā sīkdatnes atbalsta valodas iestatījumus, piekrišanas izvēles un pamata tīmekļa vietnes mērījumus Nordora Vital Home tīmekļa vietnē.",

@@ -400,19 +400,19 @@
   },
   "Imprint": {
     "metaTitle": "Juridiskais paziņojums | Nordora Vital",
-    "metaDescription": "Uzņēmuma reģistrācijas dati un juridiskā informācija par SIA „Nordora Vital“, kas reģistrēta Latvijā.",
+    "metaDescription": "SIA „Nordora Vital“ juridiskā informācija: juridiskā adrese Ādažos, Uzņēmumu reģistra un PVN numurs, kontaktinformācija un pilnvarotais pārstāvis.",
     "title": "Impressum",
     "body": "\"Šajā lapā tiks iekļauta jūsu jurisdikcijā likumā noteiktā informācija (uzņēmuma dati, reģistrācijas dati, pilnvarotie pārstāvji un kontaktinformācija).\n\nZemāk redzamais teksts ir tikai vietas aizpildītājs un nav uzskatāms par juridiski spēkā esošu informāciju.\n\n—\n\nNordora Vital SIA · Parauga iela 1 · LV-1010 Rīga · Latvija · PVN: LV12345678901\""
   },
   "Privacy": {
     "metaTitle": "Privacy Policy | Nordora Vital",
-    "metaDescription": "How we collect, use, and protect your personal data — GDPR-compliant policy for Nordora Vital SIA.",
+    "metaDescription": "Kā SIA „Nordora Vital“ apkopo, izmanto un aizsargā personas datus no kontaktu, izmēģinājuma un rezervācijas veidlapām, un jūsu tiesības saskaņā ar VDAR.",
     "title": "Privātuma politika",
     "body": "\"Šajā lapā tiks publicēta pilnā privātuma politika un informācija par datu aizsardzību apmeklētājiem un klientiem, tostarp par juridisko pamatu, datu glabāšanu un jūsu tiesībām.\n\nZemāk redzamais teksts ir tikai pagaidu saturs un neatspoguļo faktisko datu apstrādi.\n\nLūdzu, sazinieties ar mums, ja jums ir jautājumi, līdz tiks publicēta galīgā politika.\""
   },
   "Terms": {
     "metaTitle": "Lietošanas noteikumi | Nordora Vital",
-    "metaDescription": "Nordora Vital tīmekļa vietnes lietošanas noteikumi, kas regulēti saskaņā ar Latvijas un ES tiesību aktiem.",
+    "metaDescription": "Nordora Vital vietnes lietošanas noteikumi: informācija par sanza wellness sistēmu, kas nav medicīnisks padoms, atbildības ierobežojumi un ES tiesības.",
     "title": "Terms & Conditions",
     "body": "\"Šajā lapā tiks publicēti vispārējie noteikumi un nosacījumi (tostarp par tīmekļa vietnes izmantošanu, pasūtījumiem un atbildības ierobežojumiem), kas ir spēkā jūsu tirgū.\n\nZemāk redzamais teksts ir tikai provizorisks un neveido saistošu vienošanos.\n\nGalīgā versija tiks publicēta pēc juridiskās pārbaudes.\""
   },
@@ -455,6 +455,7 @@
   "Booking": {
     "title": "Rezervācijas pieprasījums",
     "description": "Nosūtiet pieprasījumu, un mēs ar jums sazināsimies. Lauki ir aizpildīti ar vietu aizvietotājiem, kamēr nav definēts jūsu process.",
+    "metaDescription": "Rezervācijas pieprasījums sanza pie Nordora Vital: norādiet vēlamo datumu un īsu ziņu vai vispirms piesakiet 15 minūšu iepazīšanās zvanu.",
     "name": "Vārds un uzvārds",
     "email": "E-pasts",
     "phone": "Tālrunis",
@@ -466,7 +467,7 @@
   },
   "Contact": {
     "metaTitle": "Kontakti | Nordora Vital",
-    "metaDescription": "Sazinieties ar Nordora Vital — vispārīgi jautājumi, uzņēmuma dati un mūsu kontaktu veidlapas.",
+    "metaDescription": "Sazinieties ar Nordora Vital par vispārīgiem jautājumiem, izmantojot veidlapu, vai piesakiet 15 minūšu iepazīšanās zvanu par to, kur sanza iederas jūsu praksē.",
     "title": "Kontakti",
     "lead": "Izmantojiet veidlapu, lai nosūtītu vispārīgu pieprasījumu. Mēs atbildēsim, izmantojot jūsu vēlamo saziņas kanālu un valodu, ja iespējams.",
     "formTitle": "Pieprasījuma veidlapa",

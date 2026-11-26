@@ -251,7 +251,7 @@
   },
   "Pilot": {
     "metaTitle": "14-day pilot programme | Nordora Vital",
-    "metaDescription": "Onboarding, setup, 14 days of trial use, then review and purchase options—see what’s included and apply for a pilot.",
+    "metaDescription": "Попробуйте sanza в своём пространстве 14 дней: вводный звонок, установка и обучение команды, реальные сеансы, затем совместный разбор и варианты покупки.",
     "heroTitle": "14-day pilot programme",
     "heroLead": "A structured trial so you can experience <strong>sanza</strong> in your space: we align configuration to your practice, support setup and training, then you run real sessions for two weeks before deciding on purchase and financing.",
     "timelineTitle": "Your pilot in four steps",
@@ -400,19 +400,19 @@
   },
   "Imprint": {
     "metaTitle": "Legal Notice | Nordora Vital",
-    "metaDescription": "Company registration details and legal information for Nordora Vital SIA, registered in Latvia.",
+    "metaDescription": "Правовая информация Nordora Vital SIA: адрес в Ādaži (Латвия), регистрационный номер, номер плательщика НДС, контакты и уполномоченный представитель.",
     "title": "Imprint",
     "body": "This page will contain the legally required imprint (company details, registration, authorised representatives, and contact information) for your jurisdiction.\n\nThe text below is a placeholder only and does not constitute a valid legal disclosure.\n\n—\n\nNordora Vital SIA · Example Street 1 · LV-1010 Riga · Latvia · VAT: LV12345678901"
   },
   "Privacy": {
     "metaTitle": "Privacy Policy | Nordora Vital",
-    "metaDescription": "How we collect, use, and protect your personal data — GDPR-compliant policy for Nordora Vital SIA.",
+    "metaDescription": "Как Nordora Vital SIA собирает, использует и защищает персональные данные из форм контакта, пилотного проекта и бронирования, и ваши права по GDPR.",
     "title": "Privacy Policy",
     "body": "This page will contain the full privacy policy and data protection information for visitors and customers, including legal bases, retention, and your rights.\n\nThe text below is a placeholder only and does not describe actual processing activities.\n\nPlease contact us if you have questions until the final policy is published."
   },
   "Terms": {
     "metaTitle": "Terms of Use | Nordora Vital",
-    "metaDescription": "Terms and conditions for using the Nordora Vital website, governed by Latvian and EU law.",
+    "metaDescription": "Условия использования сайта Nordora Vital: информация о wellness-системе sanza, отказ от медицинских советов, ограничение ответственности, право Латвии и ЕС.",
     "title": "Terms & Conditions",
     "body": "This page will contain the general terms and conditions (including website use, orders, and limitations of liability) as applicable in your market.\n\nThe text below is a placeholder only and does not form a binding agreement.\n\nA definitive version will be published after legal review."
   },
@@ -455,6 +455,7 @@
   "Booking": {
     "title": "Booking request",
     "description": "Send a request and we will get back to you. Fields are placeholders until your process is defined.",
+    "metaDescription": "Запрос на бронирование sanza у Nordora Vital: укажите удобную дату и короткое сообщение или сначала запишитесь на 15-минутный ознакомительный звонок.",
     "name": "Full name",
     "email": "Email",
     "phone": "Phone",
@@ -466,7 +467,7 @@
   },
   "Contact": {
     "metaTitle": "Contact | Nordora Vital",
-    "metaDescription": "Get in touch with Nordora Vital—general enquiries, company details, and our contact form.",
+    "metaDescription": "Свяжитесь с Nordora Vital по общим вопросам через форму или запишитесь на 15-минутный ознакомительный звонок о том, как sanza впишется в вашу практику.",
     "title": "Contact",
     "lead": "Use the form for a general enquiry. We will respond using your preferred channel and language where possible.",
     "formTitle": "Enquiry form",
