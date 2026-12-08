@@ -5,12 +5,15 @@ import { getIndexableOrigin, organizationJsonLd } from "@/lib/seo";
 export async function OrganizationJsonLd({
   locale,
   surface,
+  description,
 }: {
   locale: string;
   surface: "pro" | "home" | "root";
+  /** Overrides the sanza-focused `Meta.description`, e.g. for the umbrella site. */
+  description?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "Meta" });
-  const schema = organizationJsonLd(getIndexableOrigin(surface), t("description"));
+  const schema = organizationJsonLd(getIndexableOrigin(surface), description ?? t("description"));
   return (
     <script
       type="application/ld+json"

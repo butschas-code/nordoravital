@@ -12,6 +12,8 @@ import {
   getSiteSurface,
   type SiteSurface,
 } from "./lib/domains";
+import { ROOT_INTERNAL_SEGMENT, resolveRootPath } from "./lib/root-site";
+import { ROOT_INDEXABLE_ORIGIN } from "./lib/seo";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -130,7 +132,8 @@ function isRootGatewayInternalPath(pathname: string): boolean {
   return Boolean(
     parsed &&
       routing.locales.includes(parsed.locale as Locale) &&
-      parsed.rest === "/gateway",
+      (parsed.rest === `/${ROOT_INTERNAL_SEGMENT}` ||
+        parsed.rest.startsWith(`/${ROOT_INTERNAL_SEGMENT}/`)),
   );
 }
 
@@ -245,12 +248,26 @@ export default function proxy(request: NextRequest) {
   if (surface === "root") {
     if (pathname === "/" || pathname === "") {
       const locale = resolveDefaultLocale(request);
-      return rewriteToLocalePath(request, `/${locale}/gateway`, "root", locale, "/");
+      return rewriteToLocalePath(request, `/${locale}/${ROOT_INTERNAL_SEGMENT}`, "root", locale, "/");
     }
-    if (isRootGatewayInternalPath(pathname)) {
+
+    /** Umbrella-site URLs (/{locale}, /{locale}/energ-plus, …) stay on nordoravital.com. */
+    const rootDecision = resolveRootPath(pathname, resolveDefaultLocale(request));
+    if (rootDecision?.kind === "rewrite") {
+      return rewriteToLocalePath(
+        request,
+        rootDecision.internalPath,
+        "root",
+        rootDecision.locale,
+        pathname,
+      );
+    }
+    if (rootDecision?.kind === "redirect") {
       const url = request.nextUrl.clone();
-      url.pathname = "/";
-      return NextResponse.redirect(url, 301);
+      const [nextPath, hash] = rootDecision.location.split("#");
+      url.pathname = nextPath;
+      url.hash = hash ? `#${hash}` : "";
+      return NextResponse.redirect(url, rootDecision.status);
     }
 
     const locale = pathnameHasLocale(pathname)
@@ -275,7 +292,18 @@ export default function proxy(request: NextRequest) {
 
   if (surface === "local" && (pathname === "/" || pathname === "")) {
     const locale = resolveDefaultLocale(request);
-    return rewriteToLocalePath(request, `/${locale}/gateway`, "root", locale, "/");
+    return rewriteToLocalePath(request, `/${locale}/${ROOT_INTERNAL_SEGMENT}`, "root", locale, "/");
+  }
+
+  /** The umbrella namespace belongs to nordoravital.com, never to the pro or homeuse hosts. */
+  if ((surface === "pro" || surface === "home") && isRootGatewayInternalPath(pathname)) {
+    const parsed = pathnameWithoutLocalePrefix(pathname);
+    const url = request.nextUrl.clone();
+    url.protocol = "https:";
+    url.hostname = new URL(ROOT_INDEXABLE_ORIGIN).hostname;
+    url.port = "";
+    url.pathname = `/${parsed?.locale ?? "en"}`;
+    return NextResponse.redirect(url, 301);
   }
 
   if (surface === "home") {

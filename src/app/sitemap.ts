@@ -50,6 +50,9 @@ const HOME_PATHS = [
   ...HOME_SITE_SLUGS,
 ] as const;
 
+/** Umbrella pages on nordoravital.com. Add a path when its route ships (see LIVE_ROOT_SECTIONS). */
+const ROOT_PATHS = [""] as const;
+
 const LOW_PRIORITY = new Set(["privacy", "terms", "cookie-policy", "imprint"]);
 
 function entriesFor(origin: string, paths: readonly string[]): MetadataRoute.Sitemap {
@@ -87,11 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   return [
-    {
-      url: ROOT_INDEXABLE_ORIGIN,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+    ...entriesFor(ROOT_INDEXABLE_ORIGIN, ROOT_PATHS),
     ...entriesFor(originFor("pro"), PRO_PATHS),
     ...entriesFor(originFor("home"), HOME_PATHS),
   ];

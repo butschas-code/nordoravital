@@ -7,13 +7,19 @@ export const INDEXABLE_LOCALES = SITE_LOCALES;
 
 /**
  * Apex currently 307s to www at the Vercel edge, so Google should treat www
- * as the canonical host for the gateway. Pro and homeuse stay on their own hosts.
+ * as the canonical host for the umbrella site. Pro and homeuse stay on their own hosts.
  */
 export const ROOT_INDEXABLE_ORIGIN = "https://www.nordoravital.com";
 
 /** Default share images. Pages that set `openGraph` must include one, since it replaces the layout's. */
 export const PRO_SHARE_IMAGE = {
   url: "/images/professionals-hero.jpg",
+  width: 2752,
+  height: 1536,
+  alt: "Nordora Vital",
+};
+export const ROOT_SHARE_IMAGE = {
+  url: "/images/selector-pro-card.jpg",
   width: 2752,
   height: 1536,
   alt: "Nordora Vital",

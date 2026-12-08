@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import {
   HOME_SHARE_IMAGE,
   PRO_SHARE_IMAGE,
-  ROOT_INDEXABLE_ORIGIN,
+  ROOT_SHARE_IMAGE,
   getIndexableOrigin,
   localizedUrl,
   pageAlternates,
@@ -41,13 +41,14 @@ export function pageMetadata({
   description: string;
 }): Metadata {
   const origin = getIndexableOrigin(surface);
-  const url = surface === "root" ? ROOT_INDEXABLE_ORIGIN : localizedUrl(origin, locale, path);
-  const image = surface === "home" ? HOME_SHARE_IMAGE : PRO_SHARE_IMAGE;
+  const url = localizedUrl(origin, locale, path);
+  const image =
+    surface === "home" ? HOME_SHARE_IMAGE : surface === "root" ? ROOT_SHARE_IMAGE : PRO_SHARE_IMAGE;
 
   return {
     title,
     description,
-    alternates: surface === "root" ? { canonical: url } : pageAlternates(origin, locale, path),
+    alternates: pageAlternates(origin, locale, path),
     openGraph: {
       title,
       description,

@@ -75,15 +75,30 @@ for (const locale of LOCALES) {
   });
 }
 
-test("www.nordoravital.com serves the gateway, linking to both sites", async ({ request }) => {
-  const { res, html } = await get(request, "www.nordoravital.com", "/");
+test("www.nordoravital.com serves the umbrella homepage, linking to every path", async ({ request }) => {
+  const { res, html } = await get(request, "www.nordoravital.com", "/lv");
   expect(res.status()).toBe(200);
-  expect(attr(html, /<link rel="canonical" href="([^"]+)"/)).toBe(ROOT);
-  expect(organizationUrl(html)).toBe(ROOT);
-  expect(html).toContain(`href="${PRO}/`);
-  expect(html).toContain(`href="${HOME}/`);
-  const gateway = await get(request, "www.nordoravital.com", "/lv/gateway");
-  expect(gateway.res.status()).toBe(301);
+  expectPage(html, ROOT, "lv", "");
+  expect(html).toContain(`href="${PRO}/lv"`);
+  expect(html).toContain(`href="${HOME}/lv"`);
+  expect(html).toContain('id="energ-plus"');
+  expect(html.match(/<h1[\s>]/g)?.length).toBe(1);
+  expect(html).not.toMatch(/href="\/lv\/gateway/);
+
+  const negotiated = await get(request, "www.nordoravital.com", "/");
+  expect(negotiated.res.status()).toBe(200);
+
+  const internal = await get(request, "www.nordoravital.com", "/lv/gateway");
+  expect(internal.res.status()).toBe(301);
+  expect(internal.res.headers().location).toMatch(/\/lv$/);
+
+  const planned = await get(request, "www.nordoravital.com", "/en/energ-plus");
+  expect(planned.res.status()).toBe(307);
+  expect(planned.res.headers().location).toMatch(/\/en#energ-plus$/);
+
+  const onPro = await get(request, "pro.nordoravital.com", "/en/gateway");
+  expect(onPro.res.status()).toBe(301);
+  expect(onPro.res.headers().location).toBe(`${ROOT}/en`);
 });
 
 test("cross-domain redirects still apply", async ({ request }) => {

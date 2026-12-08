@@ -54,7 +54,9 @@ describe("sitemap.xml", () => {
   it("serves comprehensive sitemap on the root domain", async () => {
     host = "www.nordoravital.com";
     const urls = (await sitemap()).map((e) => e.url);
-    expect(urls).toContain("https://www.nordoravital.com");
+    expect(urls).toContain("https://www.nordoravital.com/en");
+    expect(urls).toContain("https://www.nordoravital.com/lv");
+    expect(urls.some((u) => u.includes("/gateway"))).toBe(false);
     expect(urls).toContain("https://pro.nordoravital.com/en/offers");
     expect(urls).toContain("https://homeuse.nordoravital.com/en/faq");
   });
