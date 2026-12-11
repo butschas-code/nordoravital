@@ -1,4 +1,5 @@
 import {
+  bookingConfirmation,
   bookingEmail,
   bookingSchema,
   enquiryLimiter,
@@ -16,6 +17,7 @@ export async function POST(request: Request) {
     kind: "booking",
     schema: bookingSchema,
     toEmail: bookingEmail,
+    confirmEmail: bookingConfirmation,
     deps: { env: process.env, limiter },
   });
 }

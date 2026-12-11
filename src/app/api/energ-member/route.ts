@@ -1,4 +1,5 @@
 import {
+  energMemberConfirmation,
   energMemberEmail,
   energMemberSchema,
   enquiryLimiter,
@@ -13,6 +14,7 @@ export async function POST(request: Request) {
     kind: "energ-member",
     schema: energMemberSchema,
     toEmail: energMemberEmail,
+    confirmEmail: energMemberConfirmation,
     deps: { env: process.env, limiter },
   });
 }

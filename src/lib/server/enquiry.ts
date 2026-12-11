@@ -2,7 +2,15 @@ import { z } from "zod";
 import { logEvent } from "./log";
 import { clientIp, createRateLimiter, type RateLimiter } from "./rate-limit";
 import { readJsonBody } from "./read-json";
-import { enquiryEmailHtml, sendEmail, type EmailMessage } from "./send-email";
+import {
+  confirmationHtml,
+  confirmationText,
+  ENQUIRY_CONFIRM,
+  ORDER_CONFIRM,
+  PARTNER_CONFIRM,
+  teamEmailHtml,
+} from "./email-templates";
+import { sendEmail, type EmailMessage } from "./send-email";
 
 const name = z.string().trim().min(2).max(120);
 const email = z.email().max(254);
@@ -103,7 +111,7 @@ export function contactEmail(data: ContactEnquiry, from: string, to: string): Em
     to: [to],
     replyTo: data.email,
     subject: `[Nordora] ${data.name} — contact`,
-    html: enquiryEmailHtml("Nordora Vital — contact enquiry", rows, data.email),
+    html: teamEmailHtml({ label: "New contact enquiry", name: data.name, email: data.email, phone: data.phone, summary: data.message, rows }),
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
   };
 }
@@ -132,16 +140,104 @@ export function bookingEmail(data: BookingEnquiry, from: string, to: string): Em
     to: [to],
     replyTo: data.email,
     subject: `[Nordora] ${data.name} — ${data.source ?? "booking"}`,
-    html: enquiryEmailHtml("Nordora Vital — booking enquiry", rows, data.email),
+    html: teamEmailHtml({ label: `New ${data.source ?? "booking"} request`, name: data.name, email: data.email, phone: data.phone, rows }),
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+  };
+}
+
+const PRODUCT_NAMES: Record<(typeof ENERG_ORDER_PRODUCTS)[number], string> = {
+  "power-socks-plus": "Power Socks Plus",
+  "power-pants": "Power Pants",
+  "power-shirt": "Power Shirt",
+};
+
+const INTEREST: Record<EnergMember["interest"], string> = {
+  prices: "Buying for myself",
+  business: "Sharing enerG+ and earning with it",
+  unsure: "Not sure yet, wants to hear more",
+};
+
+const SUMMARY_WORDS: Record<EnergOrder["locale"], { set: string; size: string; total: string }> = {
+  en: { set: "2-pair set", size: "size", total: "Indicative total, confirmed by email" },
+  de: { set: "2er-Set", size: "Größe", total: "Richtwert, Bestätigung per E-Mail" },
+  lv: { set: "2 pāru komplekts", size: "izmērs", total: "Orientējoša summa, apstiprināsim e-pastā" },
+  tr: { set: "2'li set", size: "beden", total: "Tahmini toplam, e-postayla onaylanır" },
+};
+
+function itemLines(data: EnergOrder, lang: EnergOrder["locale"] = "en") {
+  const w = SUMMARY_WORDS[lang];
+  return data.items.map(
+    (i) => `${i.quantity} × ${PRODUCT_NAMES[i.product]} · ${i.variant} · ${w.size} ${i.size}${i.bundle ? ` · ${w.set}` : ""}`,
+  );
+}
+
+function orderSummary(data: EnergOrder, lang: EnergOrder["locale"] = "en") {
+  const lines = itemLines(data, lang);
+  if (data.estimateEur) lines.push(`${SUMMARY_WORDS[lang].total}: ${data.estimateEur}`);
+  return lines.join("\n");
+}
+
+const SITE_INBOX = "info@nordoravital.com";
+
+/** Confirmation to the customer, in the language of the page they ordered from. */
+export function energOrderConfirmation(data: EnergOrder, from: string, inbox = SITE_INBOX): EmailMessage {
+  const copy = ORDER_CONFIRM[data.locale];
+  const summary = orderSummary(data, data.locale);
+  return {
+    from,
+    to: [data.email],
+    replyTo: inbox,
+    subject: copy.subject,
+    html: confirmationHtml(copy, data.locale, data.firstName, summary, true),
+    text: confirmationText(copy, data.locale, data.firstName, summary),
+  };
+}
+
+/** Confirmation to someone interested in sharing enerG+, in their page language. */
+export function energMemberConfirmation(data: EnergMember, from: string, inbox = SITE_INBOX): EmailMessage {
+  const copy = PARTNER_CONFIRM[data.locale];
+  return {
+    from,
+    to: [data.email],
+    replyTo: inbox,
+    subject: copy.subject,
+    html: confirmationHtml(copy, data.locale, data.firstName, undefined, true),
+    text: confirmationText(copy, data.locale, data.firstName),
+  };
+}
+
+/** Confirmation for the general contact form, in the first language they picked. */
+export function contactConfirmation(data: ContactEnquiry, from: string, inbox = SITE_INBOX): EmailMessage {
+  const lang = data.languages[0] ?? "en";
+  const copy = ENQUIRY_CONFIRM[lang];
+  const first = data.name.split(/\s+/)[0];
+  return {
+    from,
+    to: [data.email],
+    replyTo: inbox,
+    subject: copy.subject,
+    html: confirmationHtml(copy, lang, first),
+    text: confirmationText(copy, lang, first),
+  };
+}
+
+/** Confirmation for booking / pilot requests (no page language is sent, so English). */
+export function bookingConfirmation(data: BookingEnquiry, from: string, inbox = SITE_INBOX): EmailMessage {
+  const copy = ENQUIRY_CONFIRM.en;
+  const first = data.name.split(/\s+/)[0];
+  return {
+    from,
+    to: [data.email],
+    replyTo: inbox,
+    subject: copy.subject,
+    html: confirmationHtml(copy, "en", first),
+    text: confirmationText(copy, "en", first),
   };
 }
 
 export function energOrderEmail(data: EnergOrder, from: string, to: string): EmailMessage {
   const name = `${data.firstName} ${data.lastName}`;
-  const items = data.items
-    .map((i) => `${i.quantity} × ${i.product} · ${i.variant} · ${i.size}${i.bundle ? " · 2-pair set" : ""}`)
-    .join("\n");
+  const items = itemLines(data).join("\n");
   const rows: [string, string][] = [
     ["Name", name],
     ["Email", data.email],
@@ -160,7 +256,15 @@ export function energOrderEmail(data: EnergOrder, from: string, to: string): Ema
     to: [to],
     replyTo: data.email,
     subject: `[enerG+ order] ${name} — ${data.items.length} item(s)`,
-    html: enquiryEmailHtml("enerG+ order request", rows, data.email),
+    html: teamEmailHtml({
+      label: "New enerG+ order request",
+      name,
+      email: data.email,
+      phone: data.phone,
+      summary: orderSummary(data),
+      rows,
+      brand: "energ",
+    }),
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
   };
 }
@@ -182,8 +286,16 @@ export function energMemberEmail(data: EnergMember, from: string, to: string): E
     from,
     to: [to],
     replyTo: data.email,
-    subject: `[ECentra membership] ${name} — ${data.interest}`,
-    html: enquiryEmailHtml("ECentra membership request (enerG+)", rows, data.email),
+    subject: `[enerG+ partner] ${name} — ${INTEREST[data.interest]}`,
+    html: teamEmailHtml({
+      label: "New enerG+ partner request",
+      name,
+      email: data.email,
+      phone: data.phone,
+      summary: `Interest: ${INTEREST[data.interest]}\nCall language: ${data.language.toUpperCase()}`,
+      rows,
+      brand: "energ",
+    }),
     text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
   };
 }
@@ -207,11 +319,14 @@ export async function handleEnquiry<T>(
     kind,
     schema,
     toEmail,
+    confirmEmail,
     deps,
   }: {
     kind: "contact" | "booking" | "energ-order" | "energ-member";
     schema: z.ZodType<T>;
     toEmail: (data: T, from: string, to: string) => EmailMessage;
+    /** Optional confirmation to the sender. Its failure never fails the request. */
+    confirmEmail?: (data: T, from: string, inbox: string) => EmailMessage;
     deps: EnquiryDeps;
   },
 ): Promise<Response> {
@@ -260,6 +375,16 @@ export async function handleEnquiry<T>(
   }
 
   logEvent("info", `${kind}.sent`);
+
+  if (confirmEmail) {
+    const confirmed = await sendEmail(confirmEmail(parsed.data, from, to), {
+      apiKey,
+      fetchImpl: deps.fetchImpl,
+    });
+    if (confirmed.ok) logEvent("info", `${kind}.confirmation_sent`);
+    else logEvent("warn", `${kind}.confirmation_failed`, { reason: confirmed.reason, status: confirmed.status });
+  }
+
   return json({ ok: true });
 }
 

@@ -1,4 +1,5 @@
 import {
+  contactConfirmation,
   contactEmail,
   contactSchema,
   enquiryLimiter,
@@ -16,6 +17,7 @@ export async function POST(request: Request) {
     kind: "contact",
     schema: contactSchema,
     toEmail: contactEmail,
+    confirmEmail: contactConfirmation,
     deps: { env: process.env, limiter },
   });
 }
