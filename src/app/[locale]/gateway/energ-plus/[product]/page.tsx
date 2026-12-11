@@ -118,7 +118,7 @@ export default async function EnergProductPage({ params }: Props) {
       offerCount: product.variants.length,
       availability: "https://schema.org/PreOrder",
       url: `${localizedUrl(ROOT_INDEXABLE_ORIGIN, locale, ENERG_PATHS.order)}?product=${id}`,
-      seller: { "@type": "Organization", "@id": `${ROOT_INDEXABLE_ORIGIN}/#organization`, name: "Nordora Vital SIA" },
+      seller: { "@type": "Organization", name: "ECentra" },
     },
   };
 

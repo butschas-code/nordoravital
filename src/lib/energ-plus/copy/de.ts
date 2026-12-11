@@ -180,7 +180,7 @@ export const de: EnergCopy = {
     faq: [
       {
         q: "Was ist enerG+?",
-        a: "enerG+ ist eine Wellness-Kleidungslinie des malaysischen Unternehmens ECentra: Socken, Leggings und ein T-Shirt aus mit Graphen angereichertem Garn, ausgestattet mit kleinen Terahertz-Patches. Nordora Vital in Lettland beliefert Kundinnen und Kunden in der EU.",
+        a: "enerG+ ist eine Wellness-Kleidungslinie des malaysischen Unternehmens ECentra: Socken, Leggings und ein T-Shirt aus mit Graphen angereichertem Garn, ausgestattet mit kleinen Terahertz-Patches. Nordora Vital in Lettland ist unabhängiges ECentra-Mitglied: Wir beraten Sie und geben Ihre Bestellung für Sie bei ECentra auf, überall in der EU.",
       },
       {
         q: "Ist enerG+ ein Medizinprodukt?",
@@ -710,7 +710,7 @@ export const de: EnergCopy = {
           { q: "Kann ich ECentra-Mitglied werden?", a: "Ja, jede und jeder kann Mitglied werden. Wie es funktioniert, steht auf der Partnerseite; wir helfen Ihnen bei der Registrierung." },
           { q: "Kann ich direkt auf dieser Website kaufen?", a: "Noch nicht. Senden Sie eine Bestellanfrage; wir bestätigen Euro-Preis, Lieferung und Zahlung per E-Mail und bestellen dann für Sie bei ECentra." },
           { q: "Kann ich enerG+ zurückgeben?", a: "Aus hygienischen Gründen sind getragene Kleidungsstücke von der Rückgabe ausgeschlossen. Prüfen Sie daher vor der Bestellung die Größentabelle oder fragen Sie uns. Kommt ein Artikel fehlerhaft oder in falscher Größe oder Farbe an, melden Sie sich innerhalb von 7 Tagen nach Lieferung mit einem Foto, und wir organisieren über ECentra einen Ersatz." },
-          { q: "Liefern Sie auch außerhalb Lettlands?", a: "Wir beliefern Kundinnen und Kunden in der gesamten EU. Lieferzeit und -kosten bestätigen wir mit Ihrer Bestellung." },
+          { q: "Liefern Sie auch außerhalb Lettlands?", a: "Ja. Wir geben Bestellungen für Kundinnen und Kunden in der gesamten EU auf. Lieferzeit und -kosten bestätigen wir mit Ihrer Bestellung." },
         ],
       },
     ],

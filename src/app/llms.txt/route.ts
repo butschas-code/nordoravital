@@ -53,7 +53,7 @@ The site is available in English, German, Latvian and Russian (/en, /de, /lv, /r
 
 ## enerG+ wellness wear (${ROOT})
 
-enerG+ is a wellness-wear range by ECentra (Malaysia), sold in the EU by Nordora Vital SIA (Ādaži, Latvia), an independent ECentra member. It is everyday clothing, not a medical device, and is not intended to diagnose, treat or prevent any condition. Nordora Vital describes how the garments feel and what is built into them; it makes no health claims.
+enerG+ is a wellness-wear range by ECentra (Malaysia), available in the EU through Nordora Vital SIA (Ādaži, Latvia), an independent ECentra member that advises customers and places their orders with ECentra on their behalf. Nordora Vital is not a stockist or distributor. It is everyday clothing, not a medical device, and is not intended to diagnose, treat or prevent any condition. Nordora Vital describes how the garments feel and what is built into them; it makes no health claims.
 
 What is built in:
 - Graphene in the yarn (not a coating). Graphene conducts heat very well, so warmth spreads evenly; when warmed by the body it re-emits far-infrared energy back towards the skin. Ordinary warm clothing only insulates; a graphene fabric is an active, emissive textile.

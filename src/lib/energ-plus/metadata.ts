@@ -27,6 +27,6 @@ export function energMetadata({
     title,
     description,
     type,
-    image: { url: image, width: 1600, height: 1067, alt: imageAlt },
+    image: { url: image, width: 1200, height: 800, alt: imageAlt },
   });
 }

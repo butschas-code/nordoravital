@@ -180,7 +180,7 @@ export const lv: EnergCopy = {
     faq: [
       {
         q: "Kas ir enerG+?",
-        a: "enerG+ ir Malaizijas uzņēmuma ECentra labsajūtas apģērbu līnija: zeķes, legingi un T-krekls, adīti no dzijas ar grafēnu un aprīkoti ar nelieliem terahercu ielāpiem. Nordora Vital Latvijā to piegādā klientiem ES.",
+        a: "enerG+ ir Malaizijas uzņēmuma ECentra labsajūtas apģērbu līnija: zeķes, legingi un T-krekls, adīti no dzijas ar grafēnu un aprīkoti ar nelieliem terahercu ielāpiem. Nordora Vital Latvijā ir neatkarīgs ECentra biedrs: mēs jums palīdzam izvēlēties un noformējam pasūtījumu ECentra jūsu vārdā, jebkurā ES valstī.",
       },
       {
         q: "Vai enerG+ ir medicīnisks produkts?",
@@ -710,7 +710,7 @@ export const lv: EnergCopy = {
           { q: "Vai varu kļūt par ECentra biedru?", a: "Jā, pievienoties var ikviens. Kā tas notiek, skaidrots partneru lapā, un mēs palīdzam reģistrēties." },
           { q: "Vai varu nopirkt tieši šajā vietnē?", a: "Pagaidām nē. Nosūtiet pasūtījuma pieteikumu; mēs pa e-pastu apstiprināsim cenu eiro, piegādi un apmaksu un pēc tam pasūtīsim no ECentra jūsu vārdā." },
           { q: "Vai enerG+ var atgriezt?", a: "Higiēnas apsvērumu dēļ valkātus apģērbus atpakaļ nepieņemam, tāpēc pirms pasūtīšanas pārbaudiet izmēru tabulu vai jautājiet mums. Ja prece pienāk bojāta vai nepareizā izmērā vai krāsā, ziņojiet mums 7 dienu laikā pēc piegādes, pievienojot fotoattēlu, un mēs ar ECentra starpniecību nodrošināsim apmaiņu." },
-          { q: "Vai piegādājat ārpus Latvijas?", a: "Mēs piegādājam klientiem visā ES. Piegādes laiku un izmaksas apstiprinām kopā ar pasūtījumu." },
+          { q: "Vai piegādājat ārpus Latvijas?", a: "Jā. Mēs varam noformēt pasūtījumus klientiem jebkurā ES valstī. Piegādes laiku un izmaksas apstiprinām kopā ar pasūtījumu." },
         ],
       },
     ],

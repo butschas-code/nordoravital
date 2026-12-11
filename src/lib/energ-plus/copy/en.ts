@@ -180,7 +180,7 @@ export const en: EnergCopy = {
     faq: [
       {
         q: "What is enerG+?",
-        a: "enerG+ is a wellness-wear line from the Malaysian company ECentra: socks, pants and a t-shirt knitted with graphene-infused yarn and fitted with small terahertz patches. Nordora Vital in Latvia supplies it to customers in the EU.",
+        a: "enerG+ is a wellness-wear line from the Malaysian company ECentra: socks, pants and a t-shirt knitted with graphene-infused yarn and fitted with small terahertz patches. Nordora Vital in Latvia is an independent ECentra member: we advise you and place your order with ECentra for you, anywhere in the EU.",
       },
       {
         q: "Is enerG+ a medical product?",
@@ -710,7 +710,7 @@ export const en: EnergCopy = {
           { q: "Can I become an ECentra member?", a: "Yes, anyone can join. The partner page explains how it works, and we help you register." },
           { q: "Can I buy directly on this website?", a: "Not yet. Send an order request; we confirm the euro price, delivery and payment by email, then order from ECentra for you." },
           { q: "Can I return enerG+?", a: "For hygiene reasons, worn garments cannot be returned, so check the size guide or ask us before ordering. If something arrives faulty or in the wrong size or colour, tell us within 7 days of delivery, with a photo, and we arrange a replacement through ECentra." },
-          { q: "Do you deliver outside Latvia?", a: "We supply customers across the EU. Delivery time and cost are confirmed with your order." },
+          { q: "Do you deliver outside Latvia?", a: "Yes. We can place orders for customers anywhere in the EU. Delivery time and cost are confirmed with your order." },
         ],
       },
     ],

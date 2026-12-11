@@ -61,7 +61,7 @@ export function RootDoors({
       <div className="mx-auto max-w-[1320px] px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
         <div className="flex flex-col gap-3 lg:h-[min(78vh,760px)] lg:flex-row">
           {/* enerG+ door */}
-          <Reveal delay={0.2} className="door group/door relative flex flex-col min-h-[680px] overflow-hidden rounded-[28px] bg-[#1b1d1f] lg:min-h-0 lg:flex-[1.25] lg:hover:flex-[1.6]">
+          <Reveal delay={0.2} className="door group/door relative flex flex-col min-h-[680px] overflow-hidden rounded-[28px] bg-[#1b1d1f] lg:min-h-0 lg:flex-[1.25]">
             <article aria-labelledby="door-energ" className="flex flex-1 flex-col">
               <ParallaxImage
                 src={ENERG_SCENES.coastMorning.src}
@@ -107,7 +107,7 @@ export function RootDoors({
           </Reveal>
 
           {/* sanza door */}
-          <Reveal delay={0.32} className="door group/door relative flex flex-col min-h-[600px] overflow-hidden rounded-[28px] bg-[var(--brand-deep)] lg:min-h-0 lg:flex-1 lg:hover:flex-[1.45]">
+          <Reveal delay={0.32} className="door group/door relative flex flex-col min-h-[600px] overflow-hidden rounded-[28px] bg-[var(--brand-deep)] lg:min-h-0 lg:flex-1">
             <article aria-labelledby="door-sanza" className="flex flex-1 flex-col">
               <ParallaxImage
                 src="/images/professionals-hero.jpg"

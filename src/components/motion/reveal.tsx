@@ -23,6 +23,27 @@ function getObserver() {
   return observer;
 }
 
+/* While scrolling, mark <html> so CSS can pause hover effects (see .is-scrolling in globals.css). */
+let calmArmed = false;
+function armScrollCalm() {
+  if (calmArmed || typeof window === "undefined") return;
+  calmArmed = true;
+  let timer = 0;
+  const root = document.documentElement;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!timer) root.classList.add("is-scrolling");
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        root.classList.remove("is-scrolling");
+        timer = 0;
+      }, 160);
+    },
+    { passive: true },
+  );
+}
+
 /**
  * Arms a scroll reveal on an element that is still below the fold. Server HTML is always
  * fully visible: nothing is hidden unless JavaScript runs, motion is allowed, the tab is
@@ -31,6 +52,7 @@ function getObserver() {
 function useScrollReveal<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
+    armScrollCalm();
     const el = ref.current;
     const io = getObserver();
     if (!el || !io) return;

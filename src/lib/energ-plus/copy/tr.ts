@@ -180,7 +180,7 @@ export const tr: EnergCopy = {
     faq: [
       {
         q: "enerG+ nedir?",
-        a: "enerG+, Malezyalı ECentra şirketinin wellness giyim serisidir: grafen katkılı iplikle örülmüş ve küçük terahertz yamalarıyla donatılmış çoraplar, tayt ve tişört. Letonya'daki Nordora Vital, ürünleri AB'deki müşterilere sunar.",
+        a: "enerG+, Malezyalı ECentra şirketinin wellness giyim serisidir: grafen katkılı iplikle örülmüş ve küçük terahertz yamalarıyla donatılmış çoraplar, tayt ve tişört. Letonya'daki Letonya'daki Nordora Vital bağımsız bir ECentra üyesidir: size danışmanlık yapar ve siparişinizi AB'nin her yerinden sizin adınıza ECentra'ya iletiriz.",
       },
       {
         q: "enerG+ tıbbi bir ürün mü?",
@@ -710,7 +710,7 @@ export const tr: EnergCopy = {
           { q: "ECentra üyesi olabilir miyim?", a: "Evet, herkes üye olabilir. Nasıl işlediğini iş ortaklığı sayfasında bulabilirsiniz; kaydınızda size yardımcı oluyoruz." },
           { q: "Doğrudan bu web sitesinden satın alabilir miyim?", a: "Henüz değil. Bir sipariş talebi gönderin; euro fiyatını, teslimatı ve ödemeyi e-postayla teyit edip siparişi sizin adınıza ECentra'dan verelim." },
           { q: "enerG+ ürünlerini iade edebilir miyim?", a: "Hijyen nedeniyle giyilmiş ürünler iade alınamaz; bu yüzden sipariş vermeden önce beden rehberine bakın veya bize sorun. Bir ürün kusurlu ya da yanlış beden veya renkte gelirse, teslimattan itibaren 7 gün içinde fotoğrafla birlikte bize bildirin; ECentra üzerinden değişimini ayarlayalım." },
-          { q: "Letonya dışına teslimat yapıyor musunuz?", a: "AB genelindeki müşterilere hizmet veriyoruz. Teslimat süresi ve ücreti siparişinizle birlikte teyit edilir." },
+          { q: "Letonya dışına teslimat yapıyor musunuz?", a: "Evet. AB'nin her yerindeki müşteriler için sipariş verebiliriz. Teslimat süresi ve ücreti siparişinizle birlikte teyit edilir." },
         ],
       },
     ],
