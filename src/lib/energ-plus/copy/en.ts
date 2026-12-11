@@ -19,7 +19,7 @@ export const en: EnergCopy = {
     sizes: "Size guide",
     faq: "FAQ",
     order: "Order",
-    membership: "Membership",
+    membership: "Partner",
     journal: "Journal",
   },
   breadcrumbHome: "Nordora Vital",
@@ -34,7 +34,7 @@ export const en: EnergCopy = {
     viewProduct: "View product",
     orderCta: "Request an order",
     orderThis: "Order this",
-    memberCta: "Become a member",
+    memberCta: "Become a partner",
     readMore: "Read more",
     composition: "Fabric",
     colours: "Colours",
@@ -324,7 +324,7 @@ export const en: EnergCopy = {
         "Woman holding a low lunge in a bright studio in black enerG+ Power Pants",
         "Woman walking on a pine forest path in black enerG+ Power Pants",
         "Man Nordic walking on a frosty coastal morning in black enerG+ Power Pants under shorts",
-        "Black enerG+ Power Pants turned inside out, showing the honeycomb graphene print at knee and seat and the two patches at the waistband",
+        "Black enerG+ Power Pants folded on a table, the waistband turned down to show the two terahertz patches inside at the back",
       ],
       packAlt: "enerG+ Power Pants packaging",
       faq: [
@@ -436,14 +436,6 @@ export const en: EnergCopy = {
         "body": [
           "The terahertz patches in enerG+ are thin, soft, printed patches bonded flat into the garment at specific points: two at the shoulder points below the collar of the Power Shirt, two at the back waistband of the Power Pants and one on the sole of each Power Sock Plus.",
           "Terahertz science is a young and active research field. ECentra designs the patches to support everyday wellbeing; we describe what they are and where they sit, and we don't attach health promises to them."
-        ]
-      },
-      {
-        "id": "silky-cool",
-        "title": "What is Silky Cool fabric?",
-        "answer": "Silky Cool is ECentra's name for the smooth, cool-touch knit used in the Power Pants and Power Shirt: nylon with elastane, infused with graphene. It is lightweight and breathable, draws moisture away from the skin and has a soft, close fit.",
-        "body": [
-          "The high nylon content makes it smooth and durable; elastane gives the stretch, so you can move freely. The socks use LYCRA®, the branded elastane fibre from The LYCRA Company, with an antibacterial finish that keeps them fresh."
         ]
       },
       {
@@ -715,7 +707,7 @@ export const en: EnergCopy = {
         title: "Prices and ordering",
         items: [
           { q: "Why are prices shown in ringgit?", a: "ECentra is based in Malaysia and sets prices in MYR. We convert them to euro at the daily ECB reference rate and show the date and rate." },
-          { q: "Can I become an ECentra member?", a: "Yes, anyone can join. The membership page explains what it includes, and we help you register." },
+          { q: "Can I become an ECentra member?", a: "Yes, anyone can join. The partner page explains how it works, and we help you register." },
           { q: "Can I buy directly on this website?", a: "Not yet. Send an order request; we confirm the euro price, delivery and payment by email, then order from ECentra for you." },
           { q: "Can I return enerG+?", a: "For hygiene reasons, worn garments cannot be returned, so check the size guide or ask us before ordering. If something arrives faulty or in the wrong size or colour, tell us within 7 days of delivery, with a photo, and we arrange a replacement through ECentra." },
           { q: "Do you deliver outside Latvia?", a: "We supply customers across the EU. Delivery time and cost are confirmed with your order." },
@@ -797,32 +789,29 @@ export const en: EnergCopy = {
   },
   membership: {
     meta: {
-      title: "ECentra membership: enerG+ at member prices",
+      title: "Share enerG+ and earn with it: become a partner",
       description:
-        "Join ECentra through Nordora Vital and buy enerG+ graphene clothing at member prices, with personal support in English, German, Latvian and Turkish.",
+        "Love how enerG+ feels? Become an ECentra partner through Nordora Vital, recommend it to friends, family and clients, and earn with it. We help you get started.",
     },
-    eyebrow: "Membership",
-    title: "Member prices, and a community that keeps moving.",
-    lead: "ECentra sells through members. As a member you buy enerG+ at the member price, around 8–13% below retail. If you're interested, you can also recommend the products and build a business of your own. We register you and stay your contact.",
-    benefitsTitle: "What membership gives you",
-    benefits: [
-      { title: "Member prices", body: "For example Power Socks Plus at RM 138 instead of RM 158." },
-      { title: "Personal support", body: "One contact for sizing, orders and questions, in your language." },
-      { title: "An optional business", body: "Share enerG+ with others and earn according to ECentra's compensation plan, if and when you want." },
-    ],
+    eyebrow: "Become a partner",
+    title: "Share the joy of enerG+.",
+    lead: "Love how enerG+ feels? Recommend it to friends, family and clients, and earn with it as an ECentra partner. We register you personally and help you get started.",
+    cta: "Find out more",
     howTitle: "How it works",
     how: [
-      { title: "1. Tell us about yourself", body: "Send the form below; it takes two minutes." },
-      { title: "2. We call or write", body: "We explain the options and answer your questions, with no obligation." },
-      { title: "3. We register you", body: "With ECentra, together with your first order, with Nordora Vital as your sponsor. Members must be 18 or older, and you can cancel within 10 working days of registering." },
+      { title: "We register you", body: "Personally, with ECentra, with Nordora Vital as your sponsor." },
+      { title: "We stay your contact", body: "Questions, first orders, getting started: one person to talk to, in your language." },
+      { title: "You share what you enjoy", body: "Tell the people around you about the clothing you love, at your own pace." },
     ],
+    askTitle: "Find out more",
+    askLead: "Send us a few details and we'll get in touch for a relaxed, no-obligation chat.",
     form: {
-      title: "Membership request",
-      interest: "I'm interested in",
+      title: "Ask about becoming a partner",
+      interest: "I'd like to",
       interestOptions: {
-        prices: "Member prices for myself and my family",
-        business: "The business opportunity",
-        unsure: "Not sure yet, I'd like to talk",
+        prices: "Share enerG+ with friends and family",
+        business: "Recommend it to my clients too",
+        unsure: "Simply find out more for now",
       },
       sponsorNote: "Nordora Vital SIA will be registered as your sponsor with ECentra.",
       city: "City",
@@ -837,12 +826,12 @@ export const en: EnergCopy = {
       countryPlaceholder: "e.g. Latvia",
       message: "Questions or comments (optional)",
       messagePlaceholder: "",
-      consent: "I agree that Nordora Vital may use my details to contact me about ECentra membership.",
+      consent: "I agree that Nordora Vital may use my details to contact me about becoming an ECentra partner.",
       privacyLink: "Privacy policy",
-      submit: "Send membership request",
+      submit: "Find out more",
       sending: "Sending…",
       successTitle: "Thank you, we'll be in touch.",
-      successBody: "We'll contact you within one or two working days to talk through membership. No registration happens without your agreement.",
+      successBody: "We'll contact you within one or two working days to tell you more. Nothing is registered without your agreement.",
       errorBody: "Your request couldn't be sent. Please try again, or email us at info@nordoravital.com.",
       required: "required",
       errors: {
@@ -854,7 +843,7 @@ export const en: EnergCopy = {
         items: "",
       },
     },
-    note: "Income from an ECentra membership depends entirely on your own effort and is not guaranteed. Nordora Vital SIA is an independent ECentra member.",
+    note: "Nordora Vital SIA is an independent ECentra member. What you earn depends on your own sharing and isn't guaranteed. You can cancel within 10 working days of registering.",
   },
   journal: {
     meta: {

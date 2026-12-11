@@ -20,7 +20,7 @@ import {
   type JournalSlug,
 } from "@/lib/energ-plus";
 import { getMyrEurRate } from "@/lib/energ-plus/currency";
-import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
+import { ENERG_SCENES, wideVersion } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
@@ -112,7 +112,7 @@ export default async function JournalArticlePage({ params }: Props) {
     >
       <JsonLd data={ld} faq={a.faq.map((f) => ({ question: f.q, answer: f.a }))} />
       <article>
-        <EnergHero id="article-h" image={a.meta.image} imageAlt={a.imageAlt} eyebrow={a.kicker} titleLines={[a.title]} lead={a.description}
+        <EnergHero id="article-h" image={wideVersion(a.meta.image)} imageAlt={a.imageAlt} eyebrow={a.kicker} titleLines={[a.title]} lead={a.description}
           titleClassName="max-w-[22ch] font-heading text-[clamp(2.3rem,5.4vw,4.6rem)] font-bold leading-[1.02] tracking-[-0.03em] [text-wrap:balance]"
         >
           <p className="text-[0.92rem] font-medium text-white/85">
@@ -201,7 +201,7 @@ export default async function JournalArticlePage({ params }: Props) {
           </h2>
           <div className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {a.meta.products.map((p) => (
-              <ProductCard key={p} id={p} locale={locale} copy={copy} rate={rate} avoid={[...used]} />
+              <ProductCard key={p} id={p} locale={locale} copy={copy} rate={rate} />
             ))}
           </div>
         </Container>
@@ -225,7 +225,7 @@ export default async function JournalArticlePage({ params }: Props) {
               <Reveal as="li" key={r.slug} delay={i * 0.08}>
                 <a href={energHref(locale, ENERG_PATHS.article(r.slug))} className={`group block ${energFocus}`}>
                   <div className="energ-zoom lift relative aspect-[3/2] overflow-hidden rounded-[22px] bg-[var(--e-soft)]">
-                    <Image src={r.meta.image} alt={r.imageAlt} fill sizes="(max-width: 767px) 92vw, 400px" className="object-cover" />
+                    <Image src={wideVersion(r.meta.image)} alt={r.imageAlt} fill sizes="(max-width: 767px) 92vw, 400px" className="object-cover" />
                   </div>
                   <h3 className="mt-4 font-heading text-[1.15rem] font-semibold leading-snug text-[var(--e-ink)] group-hover:underline group-hover:underline-offset-4">
                     {r.title}

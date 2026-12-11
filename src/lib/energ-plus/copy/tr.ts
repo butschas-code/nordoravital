@@ -19,7 +19,7 @@ export const tr: EnergCopy = {
     sizes: "Beden rehberi",
     faq: "SSS",
     order: "Sipariş",
-    membership: "Üyelik",
+    membership: "İş ortaklığı",
     journal: "Blog",
   },
   breadcrumbHome: "Nordora Vital",
@@ -34,7 +34,7 @@ export const tr: EnergCopy = {
     viewProduct: "Ürünü görüntüle",
     orderCta: "Sipariş talebi gönderin",
     orderThis: "Bunu sipariş edin",
-    memberCta: "Üye olun",
+    memberCta: "İş ortağı olun",
     readMore: "Devamını okuyun",
     composition: "Kumaş",
     colours: "Renkler",
@@ -324,7 +324,7 @@ export const tr: EnergCopy = {
         "Bir kadın, siyah enerG+ Power Pants ile aydınlık bir stüdyoda alçak hamle pozisyonunda duruyor",
         "Siyah enerG+ Power Pants ile çam ormanında bir patikada yürüyen kadın",
         "Ayazlı bir kıyı sabahında şortun altına siyah enerG+ Power Pants giyerek Nordic walking yapan adam",
-        "Ters çevrilmiş siyah enerG+ Power Pants; dizde ve basende bal peteği desenli grafen baskı ile bel bandındaki iki yama görünüyor",
+        "Masada katlanmış siyah enerG+ Power Pants; aşağı kıvrılmış bel bandı arkada içteki iki terahertz yamasını gösteriyor",
       ],
       packAlt: "enerG+ Power Pants ambalajı",
       faq: [
@@ -436,14 +436,6 @@ export const tr: EnergCopy = {
         "body": [
           "enerG+'daki terahertz yamaları, giysiye belirli noktalarda düz biçimde yerleştirilmiş ince, yumuşak, baskılı yamalardır: Power Shirt'te yakanın altında omuz noktalarında iki, Power Pants'te bel arkasında iki ve her Power Socks Plus çorabının tabanında bir adet.",
           "Terahertz bilimi genç ve aktif bir araştırma alanıdır. ECentra yamaları günlük iyi oluşu desteklemek için tasarlar; biz ne olduklarını ve nerede durduklarını anlatırız, onlara sağlık vaatleri yüklemeyiz."
-        ]
-      },
-      {
-        "id": "silky-cool",
-        "title": "Silky Cool kumaş nedir?",
-        "answer": "Silky Cool, ECentra'nın Power Pants ve Power Shirt'te kullandığı pürüzsüz, serin dokunuşlu örgünün adıdır: grafen katkılı naylon ve elastan. Hafif ve nefes alır, nemi ciltten uzaklaştırır ve yumuşak, vücuda oturan bir kesime sahiptir.",
-        "body": [
-          "Yüksek naylon oranı onu pürüzsüz ve dayanıklı yapar; elastan esneklik verir, böylece özgürce hareket edersiniz. Çoraplarda The LYCRA Company'nin elastan lifi LYCRA® ve onları ferah tutan antibakteriyel bir apre kullanılır."
         ]
       },
       {
@@ -715,7 +707,7 @@ export const tr: EnergCopy = {
         title: "Fiyatlar ve sipariş",
         items: [
           { q: "Fiyatlar neden ringgit cinsinden gösteriliyor?", a: "ECentra'nın merkezi Malezya'dadır ve fiyatları MYR cinsinden belirler. Bunları günlük AMB referans kuruyla euroya çeviriyor, tarihi ve kuru da gösteriyoruz." },
-          { q: "ECentra üyesi olabilir miyim?", a: "Evet, herkes üye olabilir. Üyeliğin neleri kapsadığını üyelik sayfasında bulabilirsiniz; kaydınızda size yardımcı oluyoruz." },
+          { q: "ECentra üyesi olabilir miyim?", a: "Evet, herkes üye olabilir. Nasıl işlediğini iş ortaklığı sayfasında bulabilirsiniz; kaydınızda size yardımcı oluyoruz." },
           { q: "Doğrudan bu web sitesinden satın alabilir miyim?", a: "Henüz değil. Bir sipariş talebi gönderin; euro fiyatını, teslimatı ve ödemeyi e-postayla teyit edip siparişi sizin adınıza ECentra'dan verelim." },
           { q: "enerG+ ürünlerini iade edebilir miyim?", a: "Hijyen nedeniyle giyilmiş ürünler iade alınamaz; bu yüzden sipariş vermeden önce beden rehberine bakın veya bize sorun. Bir ürün kusurlu ya da yanlış beden veya renkte gelirse, teslimattan itibaren 7 gün içinde fotoğrafla birlikte bize bildirin; ECentra üzerinden değişimini ayarlayalım." },
           { q: "Letonya dışına teslimat yapıyor musunuz?", a: "AB genelindeki müşterilere hizmet veriyoruz. Teslimat süresi ve ücreti siparişinizle birlikte teyit edilir." },
@@ -797,32 +789,29 @@ export const tr: EnergCopy = {
   },
   membership: {
     meta: {
-      title: "ECentra üyeliği: enerG+ üye fiyatlarıyla",
+      title: "enerG+'yı paylaşın ve kazanın: iş ortağı olun",
       description:
-        "Nordora Vital aracılığıyla ECentra'ya katılın ve enerG+ grafen giysileri üye fiyatlarıyla alın; Türkçe, İngilizce, Almanca ve Letonca kişisel destekle birlikte.",
+        "enerG+'nın hissini seviyor musunuz? Nordora Vital aracılığıyla ECentra iş ortağı olun, arkadaşlarınıza, ailenize ve müşterilerinize önerin ve kazanın.",
     },
-    eyebrow: "Üyelik",
-    title: "Üye fiyatları ve hareket etmeyi bırakmayan bir topluluk.",
-    lead: "ECentra üyeleri aracılığıyla satış yapar. Üye olarak enerG+'yı perakende fiyatın yaklaşık %8–13 altındaki üye fiyatıyla satın alırsınız. İlgilenirseniz ürünleri tavsiye ederek kendi işinizi de kurabilirsiniz. Kaydınızı biz yapıyor ve muhatabınız olmaya devam ediyoruz.",
-    benefitsTitle: "Üyelik size ne sağlar?",
-    benefits: [
-      { title: "Üye fiyatları", body: "Örneğin Power Socks Plus, RM 158 yerine RM 138." },
-      { title: "Kişisel destek", body: "Beden, sipariş ve sorularınız için kendi dilinizde tek bir muhatap." },
-      { title: "İsteğe bağlı bir iş", body: "İsterseniz ve istediğiniz zaman, enerG+'yı başkalarıyla paylaşın ve ECentra'nın kazanç planına göre gelir elde edin." },
-    ],
+    eyebrow: "İş ortağı olun",
+    title: "enerG+'nın keyfini paylaşın.",
+    lead: "enerG+'nın hissini seviyor musunuz? Arkadaşlarınıza, ailenize ve müşterilerinize önerin ve ECentra iş ortağı olarak bununla kazanın. Kaydınızı bizzat yapıyor, başlarken yanınızda oluyoruz.",
+    cta: "Daha fazla bilgi alın",
     howTitle: "Nasıl işler?",
     how: [
-      { title: "1. Bize kendinizden bahsedin", body: "Aşağıdaki formu gönderin; iki dakikanızı alır." },
-      { title: "2. Sizi arar veya yazarız", body: "Seçenekleri açıklıyor ve sorularınızı herhangi bir yükümlülük olmadan yanıtlıyoruz." },
-      { title: "3. Kaydınızı yaparız", body: "İlk siparişinizle birlikte, sponsorunuz olarak Nordora Vital ile ECentra'ya. Üyelerin 18 yaşında veya daha büyük olması gerekir; kayıttan itibaren 10 iş günü içinde iptal edebilirsiniz." },
+      { title: "Kaydınızı biz yaparız", body: "Bizzat, ECentra'ya, sponsorunuz Nordora Vital olarak." },
+      { title: "Muhatabınız biz oluruz", body: "Sorular, ilk siparişler, başlangıç: kendi dilinizde konuşabileceğiniz tek bir kişi." },
+      { title: "Sevdiğinizi paylaşırsınız", body: "Sevdiğiniz giysileri çevrenizdeki insanlara kendi temponuzda anlatın." },
     ],
+    askTitle: "Daha fazla bilgi alın",
+    askLead: "Bize birkaç bilgi gönderin; rahat ve yükümlülüksüz bir sohbet için sizinle iletişime geçelim.",
     form: {
-      title: "Üyelik talebi",
-      interest: "İlgilendiğim konu",
+      title: "İş ortaklığı hakkında bilgi alın",
+      interest: "İstediğim",
       interestOptions: {
-        prices: "Kendim ve ailem için üye fiyatları",
-        business: "İş fırsatı",
-        unsure: "Henüz emin değilim, konuşmak istiyorum",
+        prices: "enerG+'yı arkadaşlarım ve ailemle paylaşmak",
+        business: "Müşterilerime de önermek",
+        unsure: "Şimdilik sadece daha fazla bilgi almak",
       },
       sponsorNote: "Nordora Vital SIA, ECentra'da sponsorunuz olarak kaydedilecektir.",
       city: "Şehir",
@@ -837,12 +826,12 @@ export const tr: EnergCopy = {
       countryPlaceholder: "ör. Letonya",
       message: "Sorular veya yorumlar (isteğe bağlı)",
       messagePlaceholder: "",
-      consent: "Nordora Vital'in ECentra üyeliği hakkında benimle iletişime geçmek için bilgilerimi kullanmasını kabul ediyorum.",
+      consent: "Nordora Vital'in ECentra iş ortaklığı hakkında benimle iletişime geçmek için bilgilerimi kullanmasını kabul ediyorum.",
       privacyLink: "Gizlilik politikası",
-      submit: "Üyelik talebini gönder",
+      submit: "Daha fazla bilgi alın",
       sending: "Gönderiliyor…",
       successTitle: "Teşekkür ederiz, sizinle iletişime geçeceğiz.",
-      successBody: "Üyeliği konuşmak için bir veya iki iş günü içinde sizinle iletişime geçeceğiz. Onayınız olmadan hiçbir kayıt yapılmaz.",
+      successBody: "Size daha fazlasını anlatmak için bir veya iki iş günü içinde sizinle iletişime geçeceğiz. Onayınız olmadan hiçbir kayıt yapılmaz.",
       errorBody: "Talebiniz gönderilemedi. Lütfen tekrar deneyin veya bize info@nordoravital.com adresinden e-posta gönderin.",
       required: "zorunlu",
       errors: {
@@ -854,7 +843,7 @@ export const tr: EnergCopy = {
         items: "",
       },
     },
-    note: "ECentra üyeliğinden elde edilen gelir tamamen kendi çabanıza bağlıdır ve garanti edilmez. Nordora Vital SIA bağımsız bir ECentra üyesidir.",
+    note: "Nordora Vital SIA bağımsız bir ECentra üyesidir. Ne kadar kazanacağınız kendi paylaşımınıza bağlıdır ve garanti edilmez. Kayıttan itibaren 10 iş günü içinde iptal edebilirsiniz.",
   },
   journal: {
     meta: {

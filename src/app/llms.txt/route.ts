@@ -64,7 +64,7 @@ What is built in:
 Products (retail prices; ECentra sets prices in Malaysian ringgit, euro amounts are indicative at the ECB reference rate of ${FALLBACK_RATE.date}; the site shows the live ECB rate):
 ${PRODUCT_LINES}
 
-Ordering: there is no web shop. Visitors send an order request at ${ROOT}/en/energ-plus/order; Nordora Vital confirms availability, the euro price and delivery personally by email, and payment is only taken after the customer confirms. Delivery across the EU. Replies in English, German, Latvian and Turkish. Member prices are available through ECentra membership (${ROOT}/en/energ-plus/membership). Seller of record: Nordora Vital SIA, Vēja iela 4-2, Ādaži, LV-2164, Latvia, info@nordoravital.com.
+Ordering: there is no web shop. Visitors send an order request at ${ROOT}/en/energ-plus/order; Nordora Vital confirms availability, the euro price and delivery personally by email, and payment is only taken after the customer confirms. Delivery across the EU. Replies in English, German, Latvian and Turkish. People who enjoy enerG+ and want to recommend it can become ECentra sales partners through Nordora Vital (${ROOT}/en/energ-plus/membership). Seller of record: Nordora Vital SIA, Vēja iela 4-2, Ādaži, LV-2164, Latvia, info@nordoravital.com.
 
 Pages (also in German /de, Latvian /lv and Turkish /tr):
 - [enerG+ overview](${ROOT}/en/energ-plus): the range, the benefits and how the fabric works
@@ -75,7 +75,7 @@ Pages (also in German /de, Latvian /lv and Turkish /tr):
 - [How to wear](${ROOT}/en/energ-plus/how-to-wear): routines for work, travel, training and sleep, first week, layering, care
 - [Size guide](${ROOT}/en/energ-plus/size-guide)
 - [FAQ](${ROOT}/en/energ-plus/faq)
-- [Order request](${ROOT}/en/energ-plus/order) and [ECentra membership](${ROOT}/en/energ-plus/membership)
+- [Order request](${ROOT}/en/energ-plus/order) and [Become an ECentra partner](${ROOT}/en/energ-plus/membership)
 
 ## Journal (${ROOT}/en/journal)
 

@@ -19,7 +19,7 @@ export const de: EnergCopy = {
     sizes: "Größentabelle",
     faq: "FAQ",
     order: "Bestellen",
-    membership: "Mitgliedschaft",
+    membership: "Partner",
     journal: "Journal",
   },
   breadcrumbHome: "Nordora Vital",
@@ -34,7 +34,7 @@ export const de: EnergCopy = {
     viewProduct: "Zum Produkt",
     orderCta: "Bestellung anfragen",
     orderThis: "Jetzt anfragen",
-    memberCta: "Mitglied werden",
+    memberCta: "Partner werden",
     readMore: "Weiterlesen",
     composition: "Material",
     colours: "Farben",
@@ -324,7 +324,7 @@ export const de: EnergCopy = {
         "Frau in einem tiefen Ausfallschritt in einem hellen Studio, in schwarzen enerG+ Power Pants",
         "Frau geht in schwarzen enerG+ Power Pants einen Waldweg zwischen Kiefern entlang",
         "Mann beim Nordic Walking an einem frostigen Morgen an der Küste, schwarze enerG+ Power Pants unter Shorts",
-        "Schwarze enerG+ Power Pants, auf links gedreht: innen der wabenförmige Graphen-Druck an Knie und Gesäß und die zwei Patches am Bund",
+        "Schwarze enerG+ Power Pants, gefaltet auf einem Tisch; der umgeschlagene Bund zeigt innen hinten die zwei Terahertz-Patches",
       ],
       packAlt: "Verpackung der enerG+ Power Pants",
       faq: [
@@ -436,14 +436,6 @@ export const de: EnergCopy = {
         "body": [
           "Die Terahertz-Patches in enerG+ sind dünne, weiche, bedruckte Patches, die flach an bestimmten Stellen in das Kleidungsstück eingearbeitet sind: zwei an den Schulterpunkten unter dem Kragen des Power Shirts, zwei am hinteren Bund der Power Pants und eine in der Sohle jeder Power Socks Plus.",
           "Terahertz-Forschung ist ein junges, aktives Feld. ECentra gestaltet die Patches zur Unterstützung des alltäglichen Wohlbefindens; wir beschreiben, was sie sind und wo sie sitzen, und verbinden sie nicht mit Gesundheitsversprechen."
-        ]
-      },
-      {
-        "id": "silky-cool",
-        "title": "Was ist Silky-Cool-Stoff?",
-        "answer": "Silky Cool ist ECentras Name für den glatten, kühlen Strick der Power Pants und des Power Shirts: Nylon mit Elasthan, mit Graphen angereichert. Er ist leicht und atmungsaktiv, leitet Feuchtigkeit von der Haut weg und sitzt weich und eng.",
-        "body": [
-          "Der hohe Nylonanteil macht ihn glatt und strapazierfähig; Elasthan sorgt für Dehnbarkeit, sodass Sie sich frei bewegen. Die Socken verwenden LYCRA®, die Elasthanfaser von The LYCRA Company, mit einer antibakteriellen Ausrüstung, die sie frisch hält."
         ]
       },
       {
@@ -715,7 +707,7 @@ export const de: EnergCopy = {
         title: "Preise und Bestellung",
         items: [
           { q: "Warum werden die Preise in Ringgit angezeigt?", a: "ECentra hat seinen Sitz in Malaysia und legt die Preise in MYR fest. Wir rechnen sie zum täglichen EZB-Referenzkurs in Euro um und nennen Datum und Kurs." },
-          { q: "Kann ich ECentra-Mitglied werden?", a: "Ja, jede und jeder kann Mitglied werden. Was die Mitgliedschaft umfasst, steht auf der Seite zur Mitgliedschaft; wir helfen Ihnen bei der Registrierung." },
+          { q: "Kann ich ECentra-Mitglied werden?", a: "Ja, jede und jeder kann Mitglied werden. Wie es funktioniert, steht auf der Partnerseite; wir helfen Ihnen bei der Registrierung." },
           { q: "Kann ich direkt auf dieser Website kaufen?", a: "Noch nicht. Senden Sie eine Bestellanfrage; wir bestätigen Euro-Preis, Lieferung und Zahlung per E-Mail und bestellen dann für Sie bei ECentra." },
           { q: "Kann ich enerG+ zurückgeben?", a: "Aus hygienischen Gründen sind getragene Kleidungsstücke von der Rückgabe ausgeschlossen. Prüfen Sie daher vor der Bestellung die Größentabelle oder fragen Sie uns. Kommt ein Artikel fehlerhaft oder in falscher Größe oder Farbe an, melden Sie sich innerhalb von 7 Tagen nach Lieferung mit einem Foto, und wir organisieren über ECentra einen Ersatz." },
           { q: "Liefern Sie auch außerhalb Lettlands?", a: "Wir beliefern Kundinnen und Kunden in der gesamten EU. Lieferzeit und -kosten bestätigen wir mit Ihrer Bestellung." },
@@ -797,32 +789,29 @@ export const de: EnergCopy = {
   },
   membership: {
     meta: {
-      title: "ECentra-Mitgliedschaft: enerG+ zum Mitgliederpreis",
+      title: "enerG+ weiterempfehlen und damit verdienen: Partner werden",
       description:
-        "Werden Sie über Nordora Vital ECentra-Mitglied und kaufen Sie enerG+ Graphen-Kleidung zum Mitgliederpreis, mit persönlicher Betreuung auf Deutsch und Englisch.",
+        "Sie lieben, wie sich enerG+ anfühlt? Werden Sie über Nordora Vital ECentra-Partner, empfehlen Sie es Freunden, Familie und Kunden und verdienen Sie damit.",
     },
-    eyebrow: "Mitgliedschaft",
-    title: "Mitgliederpreise und eine Gemeinschaft, die in Bewegung bleibt.",
-    lead: "ECentra verkauft über Mitglieder. Als Mitglied kaufen Sie enerG+ zum Mitgliederpreis, etwa 8–13 % unter dem Verkaufspreis. Wenn Sie möchten, können Sie die Produkte auch weiterempfehlen und ein eigenes Geschäft aufbauen. Wir registrieren Sie und bleiben Ihr Ansprechpartner.",
-    benefitsTitle: "Was Ihnen die Mitgliedschaft bietet",
-    benefits: [
-      { title: "Mitgliederpreise", body: "Zum Beispiel Power Socks Plus für RM 138 statt RM 158." },
-      { title: "Persönliche Betreuung", body: "Ein Ansprechpartner für Größen, Bestellungen und Fragen, in Ihrer Sprache." },
-      { title: "Ein optionales Geschäft", body: "Empfehlen Sie enerG+ weiter und verdienen Sie nach dem Vergütungsplan von ECentra – wenn und wann Sie möchten." },
-    ],
+    eyebrow: "Partner werden",
+    title: "Teilen Sie die Freude an enerG+.",
+    lead: "Sie lieben, wie sich enerG+ anfühlt? Empfehlen Sie es Freunden, Familie und Kunden weiter und verdienen Sie als ECentra-Partner damit. Wir registrieren Sie persönlich und helfen Ihnen beim Start.",
+    cta: "Mehr erfahren",
     howTitle: "So funktioniert es",
     how: [
-      { title: "1. Erzählen Sie uns von sich", body: "Senden Sie das Formular unten; das dauert zwei Minuten." },
-      { title: "2. Wir rufen an oder schreiben", body: "Wir erklären die Möglichkeiten und beantworten Ihre Fragen, unverbindlich." },
-      { title: "3. Wir registrieren Sie", body: "Bei ECentra, zusammen mit Ihrer ersten Bestellung, mit Nordora Vital als Ihrem Sponsor. Mitglieder müssen mindestens 18 Jahre alt sein, und Sie können innerhalb von 10 Werktagen nach der Registrierung kündigen." },
+      { title: "Wir registrieren Sie", body: "Persönlich bei ECentra, mit Nordora Vital als Ihrem Sponsor." },
+      { title: "Wir bleiben Ihr Kontakt", body: "Fragen, erste Bestellungen, der Einstieg: eine feste Ansprechperson, in Ihrer Sprache." },
+      { title: "Sie teilen, was Ihnen Freude macht", body: "Erzählen Sie den Menschen um Sie herum von der Kleidung, die Sie lieben, ganz in Ihrem Tempo." },
     ],
+    askTitle: "Mehr erfahren",
+    askLead: "Schicken Sie uns ein paar Angaben, und wir melden uns für ein entspanntes, unverbindliches Gespräch.",
     form: {
-      title: "Anfrage zur Mitgliedschaft",
-      interest: "Ich interessiere mich für",
+      title: "Anfrage zur Partnerschaft",
+      interest: "Ich möchte",
       interestOptions: {
-        prices: "Mitgliederpreise für mich und meine Familie",
-        business: "Die Geschäftsmöglichkeit",
-        unsure: "Noch unsicher, ich möchte gern sprechen",
+        prices: "enerG+ mit Freunden und Familie teilen",
+        business: "es auch meinen Kunden empfehlen",
+        unsure: "erst einmal mehr erfahren",
       },
       sponsorNote: "Nordora Vital SIA wird bei ECentra als Ihr Sponsor eingetragen.",
       city: "Ort",
@@ -837,12 +826,12 @@ export const de: EnergCopy = {
       countryPlaceholder: "z. B. Deutschland",
       message: "Fragen oder Anmerkungen (optional)",
       messagePlaceholder: "",
-      consent: "Ich bin einverstanden, dass Nordora Vital meine Daten verwendet, um mich zur ECentra-Mitgliedschaft zu kontaktieren.",
+      consent: "Ich bin einverstanden, dass Nordora Vital meine Daten verwendet, um mich zur Partnerschaft bei ECentra zu kontaktieren.",
       privacyLink: "Datenschutzerklärung",
-      submit: "Anfrage zur Mitgliedschaft senden",
+      submit: "Mehr erfahren",
       sending: "Wird gesendet…",
       successTitle: "Vielen Dank, wir melden uns.",
-      successBody: "Wir kontaktieren Sie innerhalb von ein bis zwei Werktagen, um über die Mitgliedschaft zu sprechen. Ohne Ihre Zustimmung erfolgt keine Registrierung.",
+      successBody: "Wir melden uns innerhalb von ein bis zwei Werktagen und erzählen Ihnen mehr. Ohne Ihre Zustimmung erfolgt keine Registrierung.",
       errorBody: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@nordoravital.com.",
       required: "Pflichtfeld",
       errors: {
@@ -854,7 +843,7 @@ export const de: EnergCopy = {
         items: "",
       },
     },
-    note: "Einkünfte aus einer ECentra-Mitgliedschaft hängen ausschließlich von Ihrem eigenen Einsatz ab und sind nicht garantiert. Nordora Vital SIA ist ein unabhängiges ECentra-Mitglied.",
+    note: "Nordora Vital SIA ist ein unabhängiges ECentra-Mitglied. Was Sie verdienen, hängt davon ab, wie viel Sie selbst weiterempfehlen, und ist nicht garantiert. Sie können innerhalb von 10 Werktagen nach der Registrierung kündigen.",
   },
   journal: {
     meta: {

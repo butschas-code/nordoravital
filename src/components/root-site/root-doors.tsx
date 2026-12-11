@@ -3,8 +3,7 @@ import { ParallaxImage } from "@/components/motion/living";
 import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
 import { LineReveal, Reveal } from "@/components/motion/reveal";
 import { ENERG_PATHS, energHref, getEnergCopy } from "@/lib/energ-plus";
-import { ENERG_PRODUCT_IDS, ENERG_PRODUCTS } from "@/lib/energ-plus/catalog";
-import { formatEur, formatMyr, myrToEur, type MyrEurRate } from "@/lib/energ-plus/currency";
+import { ENERG_PRODUCT_IDS } from "@/lib/energ-plus/catalog";
 import type { RootRoutingCopy } from "@/lib/root-routing";
 
 const focus =
@@ -25,18 +24,15 @@ function Arrow({ className = "" }: { className?: string }) {
 export function RootDoors({
   copy,
   locale,
-  rate,
   proHref,
   homeHref,
 }: {
   copy: RootRoutingCopy;
   locale: string;
-  rate: MyrEurRate;
   proHref: string;
   homeHref: string;
 }) {
   const energ = getEnergCopy(locale);
-  const fromMyr = Math.min(...ENERG_PRODUCT_IDS.flatMap((id) => ENERG_PRODUCTS[id].variants.map((v) => v.retailMyr)));
   const energLinks = [
     { href: energHref(locale, ENERG_PATHS.hub), label: energ.nav.overview },
     ...ENERG_PRODUCT_IDS.map((id) => ({ href: energHref(locale, ENERG_PATHS.product(id)), label: energ.products[id].name })),
@@ -90,11 +86,6 @@ export function RootDoors({
                     {copy.energ.cta}
                     <Arrow className="transition-transform duration-300 group-hover/cta:translate-x-1" />
                   </a>
-                  <p className="text-[0.95rem] text-white/80 first-letter:uppercase">
-                    {copy.energ.fromLabel}{" "}
-                    <strong className="font-semibold text-white">{formatEur(myrToEur(fromMyr, rate), locale)}</strong>{" "}
-                    <span className="text-white/65">({formatMyr(fromMyr, locale)})</span>
-                  </p>
                 </div>
                 <nav aria-label={energ.nav.label} className="mt-7 border-t border-white/20 pt-5">
                   <ul className="flex flex-wrap gap-x-1 gap-y-1">

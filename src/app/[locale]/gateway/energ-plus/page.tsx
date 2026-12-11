@@ -5,7 +5,6 @@ import {
   Arrow,
   Container,
   FaqList,
-  FeatureGrid,
   ProductCard,
   RateNote,
   SectionHead,
@@ -26,19 +25,11 @@ import { ENERG_PATHS, energHref, getEnergCopy, getJournal } from "@/lib/energ-pl
 import { ENERG_LIFESTYLE, ENERG_PRODUCT_IDS, ENERG_PRODUCTS } from "@/lib/energ-plus/catalog";
 import { getMyrEurRate } from "@/lib/energ-plus/currency";
 import { getEnergStory } from "@/lib/energ-plus/story";
-import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
+import { ENERG_SCENES, wideVersion } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
 const L = "/images/energ-plus/lifestyle";
-/** One photograph per moment of the day, in the order of `hub.day`. */
-const DAY_IMAGES = [
-  { src: `${L}/band-kitchen-dance-v3.webp`, pos: "object-[50%_center]" },
-  { src: `${L}/socks-desk-v3.webp`, pos: "object-center" },
-  { src: `${L}/band-travel-v3.webp`, pos: "object-[88%_center]" },
-  { src: `${L}/park-walk-v3.webp`, pos: "object-[45%_center]" },
-  { src: `${L}/winter-window-v3.webp`, pos: "object-[60%_center]" },
-];
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -156,7 +147,7 @@ export default async function EnergHubPage({ params }: Props) {
               images={[
                 { src: ENERG_SCENES.greenhouse.src, alt: copy.sceneAlts.greenhouse },
                 { src: `${L}/shirt-cycling-v3.webp`, alt: copy.products["power-shirt"].imageAlts[3] ?? "" },
-                { src: `${L}/pants-nordic-walk-v3.webp`, alt: copy.products["power-pants"].imageAlts[2] ?? "" },
+                { src: `${L}/pants-arrival-v3.webp`, alt: "" },
                 { src: ENERG_SCENES.sleep.src, alt: copy.sceneAlts.sleep },
                 { src: `${L}/shirt-gym-v3.webp`, alt: copy.products["power-shirt"].imageAlts[2] ?? "" },
                 { src: ENERG_PRODUCTS["power-shirt"].images.inside ?? ENERG_LIFESTYLE.macro, alt: copy.products["power-shirt"].imageAlts[4] ?? "" },
@@ -184,32 +175,6 @@ export default async function EnergHubPage({ params }: Props) {
           </div>
         </Container>
       </LivingSection>
-
-      {/* A day in enerG+: horizontal rail of moments. */}
-      <section aria-labelledby="energ-day" className="overflow-hidden py-14 sm:py-20">
-        <Container>
-          <Reveal>
-            <h2 id="energ-day" className="energ-display max-w-[18ch] text-[clamp(2.2rem,4.8vw,4rem)] text-[var(--e-ink)]">
-              {story.day.title}
-            </h2>
-            <p className="mt-5 max-w-[52ch] text-[1.12rem] leading-[1.7] text-[var(--e-muted)]">{story.day.lead}</p>
-          </Reveal>
-        </Container>
-        <ol className="energ-rail mt-12 flex gap-4 overflow-x-auto px-4 pb-4 sm:px-6 lg:px-[max(2rem,calc((100vw-1320px)/2+2rem))]">
-          {hub.day.map((d, i) => (
-            <Reveal as="li" key={d.time} delay={i * 0.08} className="w-[78vw] shrink-0 sm:w-[340px]">
-              <div className="energ-zoom lift relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[var(--e-soft)]">
-                <Image src={DAY_IMAGES[i % DAY_IMAGES.length].src} alt="" fill sizes="(max-width: 639px) 78vw, 340px" className={`object-cover ${DAY_IMAGES[i % DAY_IMAGES.length].pos}`} />
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 font-heading text-[0.85rem] font-semibold tabular-nums text-[var(--e-ink)] backdrop-blur">
-                  {d.time}
-                </span>
-              </div>
-              <h3 className="mt-5 font-heading text-[1.3rem] font-semibold text-[var(--e-ink)]">{d.title}</h3>
-              <p className="mt-2 text-[1rem] leading-[1.65] text-[var(--e-muted)]">{d.body}</p>
-            </Reveal>
-          ))}
-        </ol>
-      </section>
 
       <ParallaxBand image={ENERG_SCENES.forestFriends.src} alt={copy.sceneAlts.forestFriends} line={story.bands.hub} imagePosition={ENERG_SCENES.forestFriends.position} />
 
@@ -244,16 +209,6 @@ export default async function EnergHubPage({ params }: Props) {
           </div>
         </Container>
       </section>
-
-      {/* Trust */}
-      <LivingSection tone="sky" aria-labelledby="energ-trust" className="py-14 sm:py-20">
-        <Container>
-          <SectionHead id="energ-trust" title={hub.trustTitle} />
-          <div className="mt-12">
-            <FeatureGrid items={hub.trust} columns={3} />
-          </div>
-        </Container>
-      </LivingSection>
 
       {/* Closing call to action over a living photograph. */}
       <section aria-labelledby="energ-order" className="relative isolate overflow-hidden text-white">
@@ -306,7 +261,7 @@ export default async function EnergHubPage({ params }: Props) {
               <Reveal as="li" key={a.slug} delay={i * 0.1}>
                 <a href={energHref(locale, ENERG_PATHS.article(a.slug))} className={`group block ${energFocus}`}>
                   <div className="energ-zoom lift relative aspect-[3/2] overflow-hidden rounded-[20px] bg-[var(--e-soft)]">
-                    <Image src={a.meta.image} alt={a.imageAlt} fill sizes="(max-width: 767px) 92vw, 400px" className="object-cover" />
+                    <Image src={wideVersion(a.meta.image)} alt={a.imageAlt} fill sizes="(max-width: 767px) 92vw, 400px" className="object-cover" />
                   </div>
                   <h3 className="mt-5 font-heading text-[1.2rem] font-semibold leading-snug text-[var(--e-ink)] group-hover:underline group-hover:decoration-[var(--e-celadon)] group-hover:underline-offset-4">
                     {a.title}

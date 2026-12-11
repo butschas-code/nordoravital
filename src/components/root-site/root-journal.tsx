@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { wideVersion } from "@/lib/energ-plus/scenes";
 import { Aurora } from "@/components/motion/ambient";
 import { Reveal } from "@/components/motion/reveal";
 import { ENERG_PATHS, energHref, getEnergCopy, getJournal } from "@/lib/energ-plus";
@@ -39,7 +40,7 @@ export function RootJournal({ locale }: { locale: string }) {
                 className="group block rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-strong)]"
               >
                 <div className="energ-zoom lift relative aspect-[4/3] overflow-hidden rounded-[22px] bg-[var(--surface)]">
-                  <Image src={a.meta.image} alt={a.imageAlt} fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" className="object-cover" />
+                  <Image src={wideVersion(a.meta.image)} alt={a.imageAlt} fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" className="object-cover" />
                 </div>
                 <p className="mt-4 text-[0.8rem] font-semibold uppercase tracking-[0.12em] text-[var(--brand-strong)]">
                   {a.kicker}

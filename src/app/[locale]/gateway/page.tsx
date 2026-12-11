@@ -4,7 +4,6 @@ import { RootContact } from "@/components/root-site/root-contact";
 import { RootDoors, RootPromises } from "@/components/root-site/root-doors";
 import { RootJournal } from "@/components/root-site/root-journal";
 import { RootFrame } from "@/components/root-site/root-frame";
-import { getMyrEurRate } from "@/lib/energ-plus/currency";
 import { pageMetadata } from "@/lib/page-metadata";
 import { ROOT_ANCHORS, homeSiteHref, proSiteHref } from "@/lib/root-site";
 import { getRootRoutingCopy } from "@/lib/root-routing";
@@ -32,7 +31,6 @@ export default async function RootHomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const copy = getRootHomeCopy(locale);
-  const rate = await getMyrEurRate();
   const routing = getRootRoutingCopy(locale);
 
   return (
@@ -40,7 +38,6 @@ export default async function RootHomePage({ params }: Props) {
       <RootDoors
         copy={routing}
         locale={locale}
-        rate={rate}
         proHref={proSiteHref(locale)}
         homeHref={homeSiteHref(locale)}
       />

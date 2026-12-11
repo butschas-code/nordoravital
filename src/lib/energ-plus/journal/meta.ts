@@ -75,7 +75,7 @@ export const JOURNAL_META: Record<JournalSlug, JournalArticleMeta> = {
     published: "2026-12-11",
     updated: "2026-12-11",
     minutes: 5,
-    image: `${L}/pants-forest-v3.webp`,
+    image: `${L}/band-forest-friends-v3.webp`,
     products: ["power-pants", "power-socks-plus"],
     sources: [NHS_VARICOSE, NHS_DVT],
   },

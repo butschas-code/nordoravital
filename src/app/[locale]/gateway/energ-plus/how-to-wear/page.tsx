@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Container, FeatureGrid, Spark } from "@/components/energ-plus/energ-parts";
-import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
-import { FabricStory } from "@/components/energ-plus/energ-story";
+import { EnergHero, LivingSection } from "@/components/energ-plus/energ-hero";
 import { Aurora } from "@/components/motion/ambient";
 import { ParallaxImage, ScrollLine } from "@/components/motion/living";
 import { Reveal } from "@/components/motion/reveal";
-import { getEnergStory } from "@/lib/energ-plus/story";
 import { EnergShell } from "@/components/energ-plus/energ-shell";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ENERG_PATHS, getEnergCopy } from "@/lib/energ-plus";
 import { ENERG_LIFESTYLE } from "@/lib/energ-plus/catalog";
-import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
@@ -38,7 +35,6 @@ export default async function EnergHowToWearPage({ params }: Props) {
   setRequestLocale(locale);
   const copy = getEnergCopy(locale);
   const h = copy.howToWear;
-  const story = getEnergStory(locale);
 
   const howTo = {
     "@context": "https://schema.org",
@@ -74,28 +70,6 @@ export default async function EnergHowToWearPage({ params }: Props) {
         titleLines={[h.title]}
         lead={h.lead}
       />
-
-      {/* Routines as a sticky scroll story. */}
-      <LivingSection tone="sunrise" aria-labelledby="routines-h" className="pb-10 pt-14 sm:pt-20">
-        <Container>
-          <Reveal>
-            <h2 id="routines-h" className="energ-display text-[clamp(2.2rem,4.8vw,4rem)] text-[var(--e-ink)]">
-              {h.routinesTitle}
-            </h2>
-          </Reveal>
-          <FabricStory
-            points={h.routines.map((r) => ({ title: r.title, body: r.body, kicker: r.product }))}
-            images={[
-              { src: `${L}/socks-desk-v3.webp`, alt: "" },
-              { src: `${L}/socks-travel-v3.webp`, alt: "" },
-              { src: `${L}/shirt-run-v3.webp`, alt: "" },
-              { src: ENERG_SCENES.sleep.src, alt: "" },
-            ]}
-          />
-        </Container>
-      </LivingSection>
-
-      <ParallaxBand image={ENERG_SCENES.coastMorning.src} alt={copy.sceneAlts.coastMorning} line={story.bands.howToWear} imagePosition={ENERG_SCENES.coastMorning.position} />
 
       {/* First week as a timeline whose spine draws itself with the scroll. */}
       <LivingSection tone="sky" wash="band-mint" aria-labelledby="week-h" className="py-14 sm:py-20">

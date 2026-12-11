@@ -23,12 +23,12 @@ const L = "/images/energ-plus/lifestyle";
 const RESEARCH_SLUGS: string[] = ["what-is-graphene-clothing", "far-infrared-clothing-what-science-says", "terahertz-patch-in-clothing"];
 /** Photographs for "why you'll care", in the order of `technology.whyCare.items`. */
 const CARE_IMAGES = [
-  `${L}/socks-kitchen-v3.webp`,
-  `${L}/pants-forest-v3.webp`,
+  `${L}/band-kitchen-dance-v3.webp`,
+  `${L}/park-walk-v3.webp`,
   `${L}/shirt-run-v3.webp`,
-  `${L}/shirt-cycling-v3.webp`,
+  `${L}/shirt-cycling-v3-wide.webp`,
   `${L}/evening-sofa-v3.webp`,
-  `${L}/shirt-gym-v3.webp`,
+  `${L}/shirt-gym-v3-wide.webp`,
 ];
 const focusLight = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -59,7 +59,6 @@ export default async function EnergTechnologyPage({ params }: Props) {
     { src: `${L}/pants-inside-v3.webp`, alt: copy.products["power-pants"].imageAlts[3] ?? "" },
     { src: ENERG_LIFESTYLE.winter, alt: copy.howToWear.winterAlt },
     { src: `${L}/socks-detail-v3.webp`, alt: copy.products["power-socks-plus"].imageAlts[2] ?? "" },
-    { src: `${L}/shirt-terrace-v3.webp`, alt: copy.products["power-shirt"].imageAlts[1] ?? "" },
     { src: `${L}/pants-nordic-walk-v3.webp`, alt: copy.products["power-pants"].imageAlts[2] ?? "" },
   ];
 
@@ -156,8 +155,26 @@ export default async function EnergTechnologyPage({ params }: Props) {
               {t.difference.title}
             </h2>
           </Reveal>
-          <Reveal delay={0.1} className="mt-10 overflow-x-auto rounded-[24px] bg-white/90 ring-1 ring-[var(--e-line)]">
-            <table className="w-full min-w-[34rem] border-collapse text-left">
+          {/* Phones: one card per row, enerG+ answer highlighted. */}
+          <Reveal delay={0.1} className="mt-10 sm:hidden">
+            <ul className="grid gap-3">
+              {t.difference.rows.map((r) => (
+                <li key={r.label} className="overflow-hidden rounded-[20px] bg-white/90 ring-1 ring-[var(--e-line)]">
+                  <p className="px-5 pt-4 font-heading text-[1.05rem] font-semibold text-[var(--e-ink)]">{r.label}</p>
+                  <div className="px-5 pb-3 pt-2">
+                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--e-muted)]">{t.difference.plain}</p>
+                    <p className="mt-1 text-[0.98rem] leading-[1.55] text-[var(--e-muted)]">{r.plain}</p>
+                  </div>
+                  <div className="bg-[#eef3ef] px-5 py-3">
+                    <p className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-[var(--e-celadon-deep)]">{t.difference.energ}</p>
+                    <p className="mt-1 text-[0.98rem] font-medium leading-[1.55] text-[var(--e-ink)]">{r.energ}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10 hidden overflow-hidden rounded-[24px] bg-white/90 ring-1 ring-[var(--e-line)] sm:block">
+            <table className="w-full border-collapse text-left">
               <thead>
                 <tr className="border-b border-[var(--e-line)]">
                   <th scope="col" className="p-5 text-[0.85rem] font-semibold uppercase tracking-[0.12em] text-[var(--e-muted)]">
@@ -193,7 +210,7 @@ export default async function EnergTechnologyPage({ params }: Props) {
             {t.whyCare.items.map((item, i) => (
               <Reveal as="li" key={item.title} delay={(i % 3) * 0.08}>
                 <div className="energ-zoom lift relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[var(--e-soft)]">
-                  <Image src={CARE_IMAGES[i % CARE_IMAGES.length]} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px" className="object-cover" />
+                  <Image src={CARE_IMAGES[i % CARE_IMAGES.length]} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px" className="object-cover object-[50%_25%]" />
                 </div>
                 <h3 className="mt-5 font-heading text-[1.3rem] font-semibold text-[var(--e-ink)]">{item.title}</h3>
                 <p className="mt-2 text-[1rem] leading-[1.65] text-[var(--e-graphite)]">{item.body}</p>

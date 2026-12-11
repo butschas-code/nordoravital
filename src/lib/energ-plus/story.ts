@@ -18,7 +18,7 @@ export type EnergStory = {
   day: { title: string; lead: string };
   closing: { title: string; body: string; reassurance: string };
   /** One emotional line per page, set over a full-bleed parallax photograph. */
-  bands: Record<"hub" | "hubAfter" | "product" | "technology" | "howToWear" | "journal" | "sizes" | "faq" | "order" | "membership", string>;
+  bands: Record<"hub" | "hubAfter" | "product" | "technology" | "howToWear" | "journal" | "sizes" | "faq" | "order", string>;
 };
 
 const en: EnergStory = {
@@ -56,7 +56,6 @@ const en: EnergStory = {
     sizes: "The right fit feels like nothing at all.",
     faq: "Straight answers, so you can get back to your day.",
     order: "A few details, a personal reply, and you're on your way.",
-    membership: "Closer to the people who make it.",
   },
 };
 
@@ -95,7 +94,6 @@ const lv: EnergStory = {
     sizes: "Pareizais izmērs gandrīz nav jūtams.",
     faq: "Skaidras atbildes, lai varat turpināt savu dienu.",
     order: "Dažas ziņas, personīga atbilde, un varat doties.",
-    membership: "Tuvāk cilvēkiem, kas to rada.",
   },
 };
 
@@ -134,7 +132,6 @@ const de: EnergStory = {
     sizes: "Die richtige Passform spürt man kaum.",
     faq: "Klare Antworten, damit Ihr Tag weitergehen kann.",
     order: "Ein paar Angaben, eine persönliche Antwort, und los geht's.",
-    membership: "Näher an den Menschen, die es machen.",
   },
 };
 
@@ -173,7 +170,6 @@ const tr: EnergStory = {
     sizes: "Doğru beden neredeyse hissedilmez.",
     faq: "Gününüze dönebilmeniz için net yanıtlar.",
     order: "Birkaç bilgi, kişisel bir yanıt ve yola çıkıyorsunuz.",
-    membership: "Onu üretenlere daha yakın.",
   },
 };
 

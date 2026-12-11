@@ -19,7 +19,7 @@ export const lv: EnergCopy = {
     sizes: "Izmēru tabula",
     faq: "BUJ",
     order: "Pasūtīt",
-    membership: "Dalība",
+    membership: "Partneriem",
     journal: "Raksti",
   },
   breadcrumbHome: "Nordora Vital",
@@ -34,7 +34,7 @@ export const lv: EnergCopy = {
     viewProduct: "Skatīt produktu",
     orderCta: "Pieteikt pasūtījumu",
     orderThis: "Pasūtīt šo",
-    memberCta: "Kļūt par biedru",
+    memberCta: "Kļūt par partneri",
     readMore: "Lasīt vairāk",
     composition: "Audums",
     colours: "Krāsas",
@@ -324,7 +324,7 @@ export const lv: EnergCopy = {
         "Sieviete gaišā studijā izpilda zemu izklupienu melnos enerG+ Power Pants legingos",
         "Sieviete iet pa priežu meža taku melnos enerG+ Power Pants legingos",
         "Vīrietis salnā piekrastes rītā nūjo melnos enerG+ Power Pants legingos zem šortiem",
-        "Melnās enerG+ Power Pants, izgrieztas uz kreiso pusi: iekšpusē šūnveida grafēna apdruka pie ceļgaliem un sēžas un divi ielāpi jostasvietā",
+        "Melnās enerG+ Power Pants, salocītas uz galda; atlocītā josta rāda divus terahercu ielāpus iekšpusē aizmugurē",
       ],
       packAlt: "enerG+ Power Pants iepakojums",
       faq: [
@@ -436,14 +436,6 @@ export const lv: EnergCopy = {
         "body": [
           "Terahercu ielāpi enerG+ ir plāni, mīksti, apdrukāti plāksteri, kas plakaniski iestrādāti apģērbā noteiktās vietās: divi Power Shirt plecu punktos zem apkakles, divi Power Pants jostasvietā aizmugurē un viens katras Power Socks Plus zeķes pēdā.",
           "Terahercu zinātne ir jauna un aktīva pētniecības joma. ECentra ielāpus veido ikdienas labsajūtas atbalstam; mēs aprakstām, kas tie ir un kur atrodas, un nesaistām tos ar veselības solījumiem."
-        ]
-      },
-      {
-        "id": "silky-cool",
-        "title": "Kas ir Silky Cool audums?",
-        "answer": "Silky Cool ir ECentra nosaukums gludam, vēsam adījumam, ko izmanto Power Pants un Power Shirt: neilons ar elastānu, bagātināts ar grafēnu. Tas ir viegls un elpojošs, novada mitrumu no ādas un mīksti, cieši pieguļ.",
-        "body": [
-          "Lielais neilona īpatsvars padara to gludu un izturīgu; elastāns dod stiepjamību, lai jūs kustētos brīvi. Zeķēs izmantota LYCRA® – The LYCRA Company elastāna šķiedra – ar antibakteriālu apdari, kas saglabā svaigumu."
         ]
       },
       {
@@ -715,7 +707,7 @@ export const lv: EnergCopy = {
         title: "Cenas un pasūtīšana",
         items: [
           { q: "Kāpēc cenas norādītas ringitos?", a: "ECentra atrodas Malaizijā un cenas nosaka MYR. Mēs tās pārrēķinām eiro pēc ECB dienas atsauces kursa un norādām datumu un kursu." },
-          { q: "Vai varu kļūt par ECentra biedru?", a: "Jā, pievienoties var ikviens. Ko ietver dalība, skaidrots dalības lapā, un mēs palīdzam reģistrēties." },
+          { q: "Vai varu kļūt par ECentra biedru?", a: "Jā, pievienoties var ikviens. Kā tas notiek, skaidrots partneru lapā, un mēs palīdzam reģistrēties." },
           { q: "Vai varu nopirkt tieši šajā vietnē?", a: "Pagaidām nē. Nosūtiet pasūtījuma pieteikumu; mēs pa e-pastu apstiprināsim cenu eiro, piegādi un apmaksu un pēc tam pasūtīsim no ECentra jūsu vārdā." },
           { q: "Vai enerG+ var atgriezt?", a: "Higiēnas apsvērumu dēļ valkātus apģērbus atpakaļ nepieņemam, tāpēc pirms pasūtīšanas pārbaudiet izmēru tabulu vai jautājiet mums. Ja prece pienāk bojāta vai nepareizā izmērā vai krāsā, ziņojiet mums 7 dienu laikā pēc piegādes, pievienojot fotoattēlu, un mēs ar ECentra starpniecību nodrošināsim apmaiņu." },
           { q: "Vai piegādājat ārpus Latvijas?", a: "Mēs piegādājam klientiem visā ES. Piegādes laiku un izmaksas apstiprinām kopā ar pasūtījumu." },
@@ -797,32 +789,29 @@ export const lv: EnergCopy = {
   },
   membership: {
     meta: {
-      title: "ECentra dalība: enerG+ par biedru cenām",
+      title: "Dalieties ar enerG+ un nopelniet: kļūstiet par partneri",
       description:
-        "Pievienojieties ECentra caur Nordora Vital un pērciet enerG+ grafēna apģērbu par biedru cenām, ar personīgu atbalstu latviešu, angļu, vācu un turku valodā.",
+        "Jums patīk, kā enerG+ jūtas? Kļūstiet par ECentra partneri caur Nordora Vital, iesakiet to draugiem, ģimenei un klientiem un nopelniet ar to. Palīdzēsim sākt.",
     },
-    eyebrow: "Dalība",
-    title: "Biedru cenas un kopiena, kas turpina kustēties.",
-    lead: "ECentra pārdod caur saviem biedriem. Kā biedrs jūs pērkat enerG+ par biedra cenu, kas ir aptuveni par 8–13% zemāka nekā mazumtirdzniecības cena. Ja vēlaties, varat arī ieteikt produktus citiem un veidot savu biznesu. Mēs jūs reģistrējam un paliekam jūsu kontaktpersona.",
-    benefitsTitle: "Ko jums dod dalība",
-    benefits: [
-      { title: "Biedru cenas", body: "Piemēram, Power Socks Plus par RM 138 RM 158 vietā." },
-      { title: "Personīgs atbalsts", body: "Viena kontaktpersona jautājumos par izmēriem, pasūtījumiem un citiem jautājumiem – jūsu valodā." },
-      { title: "Bizness pēc izvēles", body: "Iesakiet enerG+ citiem un pelniet saskaņā ar ECentra atlīdzības plānu – ja un kad vēlaties." },
-    ],
+    eyebrow: "Kļūt par partneri",
+    title: "Dalieties ar enerG+ prieku.",
+    lead: "Jums patīk, kā enerG+ jūtas? Iesakiet to draugiem, ģimenei un klientiem un nopelniet ar to kā ECentra partneris. Mēs jūs personīgi reģistrējam un palīdzam uzsākt.",
+    cta: "Uzzināt vairāk",
     howTitle: "Kā tas notiek",
     how: [
-      { title: "1. Pastāstiet par sevi", body: "Aizpildiet zemāk esošo veidlapu; tas aizņem divas minūtes." },
-      { title: "2. Mēs piezvanām vai uzrakstām", body: "Izskaidrojam iespējas un atbildam uz jautājumiem, bez jebkādām saistībām." },
-      { title: "3. Mēs jūs reģistrējam", body: "ECentra sistēmā kopā ar jūsu pirmo pasūtījumu, ar Nordora Vital kā jūsu sponsoru. Biedriem jābūt vismaz 18 gadus veciem, un 10 darba dienu laikā pēc reģistrācijas varat atteikties." },
+      { title: "Mēs jūs reģistrējam", body: "Personīgi, ECentra sistēmā, ar Nordora Vital kā jūsu sponsoru." },
+      { title: "Mēs paliekam jūsu kontaktpersona", body: "Jautājumi, pirmie pasūtījumi, sākums: viens cilvēks, ar ko runāt, jūsu valodā." },
+      { title: "Jūs dalāties ar to, kas jums patīk", body: "Pastāstiet apkārtējiem par apģērbu, kuru mīlat, savā tempā." },
     ],
+    askTitle: "Uzzināt vairāk",
+    askLead: "Atsūtiet mums dažas ziņas par sevi, un mēs sazināsimies, lai mierīgi aprunātos, bez jebkādām saistībām.",
     form: {
-      title: "Dalības pieteikums",
-      interest: "Mani interesē",
+      title: "Jautājiet par partnerību",
+      interest: "Es vēlos",
       interestOptions: {
-        prices: "Biedru cenas sev un ģimenei",
-        business: "Biznesa iespēja",
-        unsure: "Vēl neesmu izlēmis, gribētu aprunāties",
+        prices: "Dalīties ar enerG+ ar draugiem un ģimeni",
+        business: "Ieteikt to arī saviem klientiem",
+        unsure: "Pagaidām vienkārši uzzināt vairāk",
       },
       sponsorNote: "Nordora Vital SIA tiks reģistrēts ECentra kā jūsu sponsors.",
       city: "Pilsēta",
@@ -837,12 +826,12 @@ export const lv: EnergCopy = {
       countryPlaceholder: "piem., Latvija",
       message: "Jautājumi vai komentāri (nav obligāti)",
       messagePlaceholder: "",
-      consent: "Piekrītu, ka Nordora Vital izmanto manus datus, lai sazinātos ar mani par ECentra dalību.",
+      consent: "Piekrītu, ka Nordora Vital izmanto manus datus, lai sazinātos ar mani par kļūšanu par ECentra partneri.",
       privacyLink: "Privātuma politika",
-      submit: "Nosūtīt dalības pieteikumu",
+      submit: "Uzzināt vairāk",
       sending: "Sūta…",
       successTitle: "Paldies, mēs sazināsimies.",
-      successBody: "Sazināsimies ar jums vienas vai divu darba dienu laikā, lai pārrunātu dalību. Bez jūsu piekrišanas reģistrācija netiek veikta.",
+      successBody: "Sazināsimies ar jums vienas vai divu darba dienu laikā un pastāstīsim vairāk. Bez jūsu piekrišanas reģistrācija netiek veikta.",
       errorBody: "Pieteikumu neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet mums uz info@nordoravital.com.",
       required: "obligāti",
       errors: {
@@ -854,7 +843,7 @@ export const lv: EnergCopy = {
         items: "",
       },
     },
-    note: "Ienākumi no ECentra dalības ir pilnībā atkarīgi no jūsu pašu ieguldītajām pūlēm un nav garantēti. Nordora Vital SIA ir neatkarīgs ECentra biedrs.",
+    note: "Nordora Vital SIA ir neatkarīgs ECentra biedrs. Tas, ko nopelnāt, ir atkarīgs no tā, cik daudz paši iesakāt, un nav garantēts. 10 darba dienu laikā pēc reģistrācijas varat atteikties.",
   },
   journal: {
     meta: {

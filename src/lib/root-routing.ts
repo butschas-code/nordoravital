@@ -6,7 +6,7 @@
 export type RootRoutingCopy = {
   titleLines: string[];
   lead: string;
-  energ: { tagline: string; cta: string; fromLabel: string };
+  energ: { tagline: string; cta: string };
   sanza: { tagline: string; pro: string; proNote: string; home: string; homeNote: string };
   promises: { title: string; body: string }[];
 };
@@ -17,7 +17,6 @@ const en: RootRoutingCopy = {
   energ: {
     tagline: "Wellness wear with graphene. Feel light, warm and full of energy, all day.",
     cta: "Discover enerG+",
-    fromLabel: "from",
   },
   sanza: {
     tagline: "Calm and comfort, for the rooms where people take care of themselves.",
@@ -39,7 +38,6 @@ const lv: RootRoutingCopy = {
   energ: {
     tagline: "Labsajūtas apģērbs ar grafēnu. Vieglums, siltums un enerģija visu dienu.",
     cta: "Iepazīt enerG+",
-    fromLabel: "no",
   },
   sanza: {
     tagline: "Miers un komforts telpās, kur cilvēki rūpējas par sevi.",
@@ -61,7 +59,6 @@ const de: RootRoutingCopy = {
   energ: {
     tagline: "Wellness-Kleidung mit Graphen. Leicht, warm und voller Energie, den ganzen Tag.",
     cta: "enerG+ entdecken",
-    fromLabel: "ab",
   },
   sanza: {
     tagline: "Ruhe und Komfort für die Räume, in denen Menschen auf sich achten.",
@@ -83,7 +80,6 @@ const ru: RootRoutingCopy = {
   energ: {
     tagline: "Одежда с графеном. Лёгкость, тепло и энергия весь день.",
     cta: "Открыть enerG+",
-    fromLabel: "от",
   },
   sanza: {
     tagline: "Спокойствие и комфорт там, где люди заботятся о себе.",

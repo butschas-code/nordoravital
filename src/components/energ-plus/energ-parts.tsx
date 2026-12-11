@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { coverFocus } from "@/lib/energ-plus/scenes";
 import { Reveal } from "@/components/motion/reveal";
 import {
   COLOUR_SWATCH,
@@ -110,7 +111,7 @@ export function EurPrice({
   );
 }
 
-/** Lowest retail price of a product, in MYR. Member prices appear only on the membership page. */
+/** Lowest retail price of a product, in MYR. */
 export function lowestRetailMyr(id: EnergProductId) {
   return Math.min(...ENERG_PRODUCTS[id].variants.map((v) => v.retailMyr));
 }
@@ -121,18 +122,14 @@ export function ProductCard({
   copy,
   rate,
   priority = false,
-  avoid = [],
 }: {
   id: EnergProductId;
   locale: string;
   copy: EnergCopy;
   rate: MyrEurRate;
   priority?: boolean;
-  /** Images already shown elsewhere on the page; the hover image skips them. */
-  avoid?: string[];
 }) {
   const product = ENERG_PRODUCTS[id];
-  const hoverImage = product.images.gallery.find((src, i) => i > 0 && !avoid.includes(src) && src !== product.images.lifestyle);
   const pc = copy.products[id];
   const href = energHref(locale, ENERG_PATHS.product(id));
   const from = lowestRetailMyr(id);
@@ -146,17 +143,8 @@ export function ProductCard({
             fill
             priority={priority}
             sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 420px"
-            className="object-cover"
+            className={`object-cover ${coverFocus(product.images.lifestyle)}`}
           />
-          {hoverImage && (
-            <Image
-              src={hoverImage}
-              alt=""
-              fill
-              sizes="(max-width: 767px) 92vw, (max-width: 1279px) 46vw, 420px"
-              className="object-cover opacity-0 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-100 group-focus-within:opacity-100 motion-reduce:transition-none"
-            />
-          )}
           <span
             aria-hidden
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(0deg,rgba(47,125,107,0.35),transparent)] opacity-0 transition-opacity duration-700 group-hover:opacity-100"
@@ -169,7 +157,7 @@ export function ProductCard({
           </span>
         </div>
       </a>
-      <div className="mt-5 flex items-start justify-between gap-4">
+      <div className="mt-5">
         <div>
           <h3 className="font-heading text-[1.4rem] font-bold tracking-tight text-[var(--e-ink)]">
             <a href={href} className={energFocus}>
@@ -178,18 +166,6 @@ export function ProductCard({
           </h3>
           <p className="mt-1.5 text-[0.98rem] leading-relaxed text-[var(--e-muted)]">{pc.summary}</p>
         </div>
-        <ul className="mt-2 flex shrink-0 gap-1.5" aria-label={copy.ui.colours}>
-          {product.variants.map((v) => (
-            <li key={v.id}>
-              <span
-                title={copy.colours[v.colour]}
-                className="block h-4 w-4 rounded-full border border-black/10"
-                style={{ background: COLOUR_SWATCH[v.colour] }}
-              />
-              <span className="sr-only">{copy.colours[v.colour]}</span>
-            </li>
-          ))}
-        </ul>
       </div>
       <p className="mt-3 text-[0.95rem] text-[var(--e-ink)] first-letter:uppercase">
         <span className="text-[var(--e-muted)]">{copy.price.from} </span>
@@ -271,13 +247,13 @@ export function FaqList({ items, headingLevel = "h3" }: { items: QA[]; headingLe
   );
 }
 
-const th = "px-4 py-3 text-left font-semibold text-[var(--e-ink)]";
-const td = "px-4 py-3 text-[var(--e-muted)]";
+const th = "px-2.5 py-3 text-left font-semibold text-[var(--e-ink)] sm:px-4";
+const td = "px-2.5 py-3 text-[var(--e-muted)] sm:px-4";
 
 function TableFrame({ caption, children }: { caption: string; children: React.ReactNode }) {
   return (
     <div className="overflow-x-auto rounded-[16px] border border-[var(--e-line)]">
-      <table className="w-full min-w-[28rem] border-collapse text-[0.95rem]">
+      <table className="w-full border-collapse text-[0.88rem] sm:text-[0.95rem]">
         <caption className="sr-only">{caption}</caption>
         {children}
       </table>

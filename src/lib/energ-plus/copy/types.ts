@@ -208,10 +208,11 @@ export type EnergCopy = {
     eyebrow: string;
     title: string;
     lead: string;
-    benefitsTitle: string;
-    benefits: Feature[];
+    cta: string;
     howTitle: string;
     how: Feature[];
+    askTitle: string;
+    askLead: string;
     form: MemberFormCopy;
     note: string;
   };

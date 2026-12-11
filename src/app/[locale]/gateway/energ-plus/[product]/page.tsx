@@ -34,7 +34,7 @@ import {
 } from "@/lib/energ-plus/catalog";
 import { getMyrEurRate, myrToEur } from "@/lib/energ-plus/currency";
 import { getEnergStory } from "@/lib/energ-plus/story";
-import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
+import { ENERG_SCENES, coverFocus } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
@@ -197,7 +197,7 @@ export default async function EnergProductPage({ params }: Props) {
                   alt={pc.imageAlts[0]}
                   fill
                   sizes="(max-width: 1023px) 92vw, 680px"
-                  className="object-cover"
+                  className={`object-cover ${coverFocus(lead)}`}
                 />
               </div>
               <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
@@ -218,7 +218,7 @@ export default async function EnergProductPage({ params }: Props) {
                         fill
                         sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 340px"
                         className={
-                          isProductShot ? "object-contain p-3" : "object-cover"
+                          isProductShot ? "object-contain p-3" : `object-cover ${coverFocus(src)}`
                         }
                       />
                     </figure>
@@ -362,7 +362,7 @@ export default async function EnergProductPage({ params }: Props) {
               return (
                 <Reveal as="li" key={m.title} delay={i * 0.08}>
                   <div className="energ-zoom lift relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[var(--e-soft)]">
-                    <Image src={src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" className="object-cover" />
+                    <Image src={src} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 300px" className={`object-cover ${coverFocus(src)}`} />
                   </div>
                   <h3 className="mt-5 font-heading text-[1.3rem] font-semibold leading-snug text-[var(--e-ink)]">{m.title}</h3>
                   <p className="mt-2 text-[1rem] leading-[1.65] text-[var(--e-graphite)]">{m.body}</p>
