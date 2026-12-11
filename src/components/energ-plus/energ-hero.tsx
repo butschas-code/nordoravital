@@ -42,7 +42,7 @@ export function EnergHero({
         src={image}
         alt={imageAlt}
         priority
-        sizes="100vw"
+        sizes="(max-width: 1023px) 300vw, 100vw"
         distance={160}
         className="absolute inset-0 -z-30"
         imgClassName={`object-cover ${imagePosition}`}
@@ -111,7 +111,7 @@ export function ParallaxBand({
       <ParallaxImage
         src={image}
         alt={alt}
-        sizes="100vw"
+        sizes="(max-width: 1023px) 300vw, 100vw"
         distance={180}
         className="absolute inset-0 -z-20"
         imgClassName={`object-cover ${imagePosition}`}

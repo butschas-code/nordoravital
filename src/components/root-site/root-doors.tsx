@@ -67,7 +67,8 @@ export function RootDoors({
                 src={ENERG_SCENES.coastMorning.src}
                 alt=""
                 priority
-                sizes="(max-width: 1023px) 100vw, 60vw"
+                sizes="(max-width: 1023px) 280vw, 100vw"
+                // Height-bound cover crop plus parallax zoom: the photo renders far wider than the door.
                 distance={90}
                 className="absolute inset-0"
                 imgClassName="door-img object-cover object-[28%_center]"
@@ -111,7 +112,7 @@ export function RootDoors({
               <ParallaxImage
                 src="/images/professionals-hero.jpg"
                 alt=""
-                sizes="(max-width: 1023px) 100vw, 45vw"
+                sizes="(max-width: 1023px) 330vw, 110vw"
                 distance={90}
                 className="absolute inset-0"
                 imgClassName="door-img object-cover object-[58%_center]"

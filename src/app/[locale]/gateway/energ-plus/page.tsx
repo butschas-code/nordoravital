@@ -215,7 +215,7 @@ export default async function EnergHubPage({ params }: Props) {
         <ParallaxImage
           src={ENERG_SCENES.lakeStretch.src}
           alt=""
-          sizes="100vw"
+          sizes="(max-width: 1023px) 300vw, 100vw"
           className="absolute inset-0 -z-20"
         />
         <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />

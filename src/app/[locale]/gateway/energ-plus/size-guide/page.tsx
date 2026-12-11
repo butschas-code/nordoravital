@@ -109,7 +109,7 @@ export default async function EnergSizeGuidePage({ params }: Props) {
         </LivingSection>
       ))}
       <section className="relative isolate overflow-hidden text-white">
-        <ParallaxImage src={ENERG_LIFESTYLE.parkWalk} alt="" sizes="100vw" className="absolute inset-0 -z-20" />
+        <ParallaxImage src={ENERG_LIFESTYLE.parkWalk} alt="" sizes="(max-width: 1023px) 300vw, 100vw" className="absolute inset-0 -z-20" />
         <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />
         <Container className="flex min-h-[46svh] flex-col justify-end gap-6 py-14 lg:flex-row lg:items-end lg:justify-between">
           <div>
