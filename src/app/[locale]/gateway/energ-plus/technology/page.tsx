@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import Image from "next/image";
-import { Arrow, Container, energBtnBright, energBtnDark, energFocus } from "@/components/energ-plus/energ-parts";
+import { Arrow, Container, energBtnBright, energFocus } from "@/components/energ-plus/energ-parts";
 import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
 import { DiscMark, FabricStory } from "@/components/energ-plus/energ-story";
 import { Aurora } from "@/components/motion/ambient";
@@ -21,15 +20,6 @@ const PATH = ENERG_PATHS.technology;
 const L = "/images/energ-plus/lifestyle";
 /** Journal articles that go deeper into the science. */
 const RESEARCH_SLUGS: string[] = ["what-is-graphene-clothing", "far-infrared-clothing-what-science-says", "terahertz-patch-in-clothing"];
-/** Photographs for "why you'll care", in the order of `technology.whyCare.items`. */
-const CARE_IMAGES = [
-  `${L}/band-kitchen-dance-v3.webp`,
-  `${L}/park-walk-v3.webp`,
-  `${L}/shirt-run-v3.webp`,
-  `${L}/shirt-cycling-v3-wide.webp`,
-  `${L}/evening-sofa-v3.webp`,
-  `${L}/shirt-gym-v3-wide.webp`,
-];
 const focusLight = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -197,33 +187,6 @@ export default async function EnergTechnologyPage({ params }: Props) {
           </Reveal>
         </Container>
       </LivingSection>
-
-      {/* Why you'll care: feelings, each with a photograph. */}
-      <section aria-labelledby="care-h" className="py-14 sm:py-20">
-        <Container>
-          <Reveal>
-            <h2 id="care-h" className="energ-display text-[clamp(2.1rem,4.4vw,3.6rem)] text-[var(--e-ink)]">
-              {t.whyCare.title}
-            </h2>
-          </Reveal>
-          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {t.whyCare.items.map((item, i) => (
-              <Reveal as="li" key={item.title} delay={(i % 3) * 0.08}>
-                <div className="energ-zoom lift relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[var(--e-soft)]">
-                  <Image src={CARE_IMAGES[i % CARE_IMAGES.length]} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px" className="object-cover object-[50%_25%]" />
-                </div>
-                <h3 className="mt-5 font-heading text-[1.3rem] font-semibold text-[var(--e-ink)]">{item.title}</h3>
-                <p className="mt-2 text-[1rem] leading-[1.65] text-[var(--e-graphite)]">{item.body}</p>
-              </Reveal>
-            ))}
-          </ul>
-          <div className="mt-10">
-            <a href={energHref(locale, ENERG_PATHS.hub) + "#range"} className={energBtnDark}>
-              {story.hero.primaryCta} <Arrow />
-            </a>
-          </div>
-        </Container>
-      </section>
 
       {/* What research says: neutral, cited, about far infrared in general. */}
       <LivingSection tone="sky" wash="band-mint" id="research" aria-labelledby="research-h" className="scroll-mt-24 py-14 sm:py-20">

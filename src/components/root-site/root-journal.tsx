@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo";
 import { wideVersion } from "@/lib/energ-plus/scenes";
 import { Aurora } from "@/components/motion/ambient";
 import { Reveal } from "@/components/motion/reveal";

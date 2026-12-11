@@ -119,7 +119,8 @@ export async function SiteFooter({ localeOverride }: { localeOverride?: string }
             <Link href="/" className="group mb-4 inline-flex min-h-11 items-center">
               <span className="relative block h-9 w-[132px] sm:h-10 sm:w-[148px]">
                 <Image
-                  src={IMAGE_PATHS.brand.logo}
+                  src={IMAGE_PATHS.brand.logoCrisp}
+              unoptimized
                   alt={tNav("brandLabel")}
                   fill
                   className="object-contain object-left brightness-0 invert opacity-[0.92]"

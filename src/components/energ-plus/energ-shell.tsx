@@ -63,7 +63,7 @@ export function EnergShell({
     <EnergHeader
       homeHref={rootHomeHref(locale)}
       homeLabel={rn.homeLabel}
-      logoSrc={IMAGE_PATHS.brand.logo}
+      logoSrc={IMAGE_PATHS.brand.logoCrisp}
       hubHref={energHref(locale, ENERG_PATHS.hub)}
       navLabel={n.label}
       links={items.map((i) => ({ key: i.key, label: i.label, href: energHref(locale, i.path) }))}

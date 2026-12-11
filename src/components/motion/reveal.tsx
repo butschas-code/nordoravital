@@ -18,7 +18,7 @@ function getObserver() {
         observer?.unobserve(entry.target);
       }
     },
-    { rootMargin: "0px 0px -10% 0px", threshold: 0.01 },
+    { rootMargin: "0px 0px 15% 0px", threshold: 0 },
   );
   return observer;
 }
@@ -47,7 +47,7 @@ function useScrollReveal<T extends HTMLElement>() {
 export function Reveal({
   children,
   delay = 0,
-  y = 28,
+  y = 16,
   className,
   as = "div",
 }: {
@@ -63,7 +63,7 @@ export function Reveal({
     <Tag
       ref={ref as React.RefObject<HTMLDivElement>}
       className={`rv ${className ?? ""}`}
-      style={{ "--rv-d": `${delay}s`, "--rv-y": `${y}px` } as React.CSSProperties}
+      style={{ "--rv-d": `${(delay * 0.6).toFixed(2)}s`, "--rv-y": `${y}px` } as React.CSSProperties}
     >
       {children}
     </Tag>

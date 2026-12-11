@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { Container, FeatureGrid, Spark } from "@/components/energ-plus/energ-parts";
 import { EnergHero, LivingSection } from "@/components/energ-plus/energ-hero";
-import { Aurora } from "@/components/motion/ambient";
 import { ParallaxImage, ScrollLine } from "@/components/motion/living";
 import { Reveal } from "@/components/motion/reveal";
 import { EnergShell } from "@/components/energ-plus/energ-shell";
@@ -108,42 +107,31 @@ export default async function EnergHowToWearPage({ params }: Props) {
         </Container>
       </LivingSection>
 
+      {/* Care: photo and guidance side by side. */}
       <section aria-labelledby="care-h" className="py-14 sm:py-20">
-        <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
+        <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <Reveal className="lg:order-2">
             <h2 id="care-h" className="energ-display text-[clamp(2.2rem,4.6vw,3.8rem)] text-[var(--e-ink)]">
               {h.careTitle}
             </h2>
-            <p className="mt-4 text-[1.04rem] leading-[1.7] text-[var(--e-muted)]">{h.careLead}</p>
-            <ul className="mt-6 space-y-2">
+            <p className="mt-4 max-w-[46ch] text-[1.06rem] leading-[1.7] text-[var(--e-muted)]">{h.careLead}</p>
+            <ul className="mt-8 divide-y divide-[var(--e-line)] border-y border-[var(--e-line)]">
               {copy.careList.map((c) => (
-                <li key={c} className="flex gap-3 text-[0.98rem] leading-[1.65] text-[var(--e-muted)]">
-                  <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--e-celadon-deep)]" />
+                <li key={c} className="flex gap-4 py-4 text-[1rem] leading-[1.6] text-[var(--e-graphite)]">
+                  <span aria-hidden className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-[var(--e-celadon-deep)]" />
                   {c}
                 </li>
               ))}
             </ul>
+          </Reveal>
+          <Reveal delay={0.1} className="lg:order-1">
             <ParallaxImage
               src={ENERG_LIFESTYLE.travel}
               alt={h.travelAlt}
-              sizes="(max-width: 1023px) 92vw, 560px"
+              sizes="(max-width: 1023px) 130vw, 760px"
               distance={70}
-              className="relative mt-10 aspect-[3/2] rounded-[28px]"
+              className="relative aspect-[4/3] rounded-[28px] shadow-[0_40px_80px_-50px_rgba(23,38,31,0.55)]"
             />
-          </Reveal>
-          <Reveal delay={0.12} className="lg:self-start">
-            <div className="band-mint relative isolate overflow-hidden rounded-[28px] p-8 sm:p-10">
-              <Aurora tone="sky" />
-              <h2 className="font-heading text-[1.6rem] font-bold text-[var(--e-ink)]">{h.whenNotTitle}</h2>
-              <ul className="mt-5 space-y-3">
-                {h.whenNot.map((w) => (
-                  <li key={w} className="flex gap-3 text-[0.98rem] leading-[1.65] text-[var(--e-graphite)]">
-                    <span aria-hidden className="mt-[0.65em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--e-ink)]" />
-                    {w}
-                  </li>
-                ))}
-              </ul>
-            </div>
           </Reveal>
         </Container>
       </section>

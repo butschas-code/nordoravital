@@ -54,6 +54,7 @@ export function EnergHeader(props: EnergHeaderProps) {
         <a href={homeHref} aria-label={homeLabel} className={`inline-flex min-h-11 shrink-0 items-center rounded-[10px] ${focus}`}>
           <Image
             src={logoSrc}
+            unoptimized
             alt=""
             width={1229}
             height={1127}

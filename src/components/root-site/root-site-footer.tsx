@@ -91,7 +91,8 @@ export function RootSiteFooter({
               className="inline-flex rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-secondary)]"
             >
               <Image
-                src={IMAGE_PATHS.brand.logo}
+                src={IMAGE_PATHS.brand.logoCrisp}
+              unoptimized
                 alt=""
                 width={1229}
                 height={1127}

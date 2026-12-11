@@ -85,7 +85,8 @@ export async function HomeSiteNav({ locale }: { locale: string }) {
         >
           <span className="relative block h-[60px] w-[220px] shrink-0 min-[400px]:w-[280px] sm:h-[80px] sm:w-[420px] md:w-[460px] lg:w-[220px] min-[1360px]:w-[280px]">
             <Image
-              src={IMAGE_PATHS.brand.logo}
+              src={IMAGE_PATHS.brand.logoCrisp}
+              unoptimized
               alt=""
               fill
               priority

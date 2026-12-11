@@ -3018,11 +3018,10 @@ h1, h2, h3 {
   width: min(70vmax, 1100px);
   aspect-ratio: 1;
   border-radius: 9999px;
-  will-change: transform;
 }
-.aurora-blob--a { left: -20%; top: -35%; background: radial-gradient(circle, var(--l-haze) 0%, transparent 62%); animation: aurora-a 48s ease-in-out infinite alternate; }
-.aurora-blob--b { right: -25%; top: -15%; background: radial-gradient(circle, var(--l-haze-soft) 0%, transparent 62%); animation: aurora-b 56s ease-in-out infinite alternate; }
-.aurora-blob--c { left: 25%; bottom: -55%; background: radial-gradient(circle, var(--l-haze-soft) 0%, transparent 60%); animation: aurora-c 64s ease-in-out infinite alternate; }
+.aurora-blob--a { left: -20%; top: -35%; background: radial-gradient(circle, var(--l-haze) 0%, transparent 62%); }
+.aurora-blob--b { right: -25%; top: -15%; background: radial-gradient(circle, var(--l-haze-soft) 0%, transparent 62%); }
+.aurora-blob--c { left: 25%; bottom: -55%; background: radial-gradient(circle, var(--l-haze-soft) 0%, transparent 60%); }
 .aurora-blob--d { display: none; }
 /* Deep sections: a soft glow of light on forest green. */
 .aurora--deep .aurora-blob--a { background: radial-gradient(circle, rgba(201, 220, 203, 0.16) 0%, transparent 60%); }
@@ -3060,11 +3059,11 @@ h1, h2, h3 {
 @keyframes rise-in { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 
 /* Scroll reveals: armed by JS only for elements still below the fold. */
-.rv { transition: opacity 0.95s var(--ease-expo) var(--rv-d, 0s), transform 1.15s var(--ease-expo) var(--rv-d, 0s); }
-.door.rv { transition: flex-grow 900ms var(--ease-expo), opacity 0.95s var(--ease-expo) var(--rv-d, 0s), transform 1.15s var(--ease-expo) var(--rv-d, 0s); }
-[data-rv="wait"]:not([data-rv-lines]) { opacity: 0; transform: translate3d(0, var(--rv-y, 28px), 0); }
+.rv { transition: opacity 0.55s var(--ease-expo) var(--rv-d, 0s), transform 0.7s var(--ease-expo) var(--rv-d, 0s); }
+.door.rv { transition: flex-grow 900ms var(--ease-expo), opacity 0.55s var(--ease-expo) var(--rv-d, 0s), transform 0.7s var(--ease-expo) var(--rv-d, 0s); }
+[data-rv="wait"]:not([data-rv-lines]) { opacity: 0; transform: translate3d(0, var(--rv-y, 16px), 0); }
 .lr { display: block; overflow: hidden; padding-bottom: 0.08em; }
-.lr > span { display: block; transition: transform 1.15s var(--ease-expo); transition-delay: calc(var(--i, 0) * 120ms + 80ms); }
+.lr > span { display: block; transition: transform 0.75s var(--ease-expo); transition-delay: calc(var(--i, 0) * 80ms); }
 [data-rv="wait"] .lr > span { transform: translateY(105%); }
 
 /* Cards: lift, tinted shadow, image zoom. */

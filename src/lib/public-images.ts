@@ -7,6 +7,8 @@ export const IMAGE_PATHS = {
   brand: {
     /** Source: Brand/nordora_logo_trans_02.png */
     logo: "/images/brand/nordora_logo_trans_02.png",
+    /** Pre-sized (192px tall, Lanczos + light sharpen) for headers and footers; served as-is. */
+    logoCrisp: "/images/brand/nordora-logo-192.png",
     logoPlaceholder: "/images/brand/logo-placeholder.svg",
   },
   hero: {

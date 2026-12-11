@@ -94,7 +94,7 @@ export function FabricStory({
                 <ParallaxImage
                   src={wideVersion(image.src)}
                   alt={image.alt}
-                  sizes="(max-width: 767px) 92vw, 620px"
+                  sizes="(max-width: 767px) 125vw, 760px"
                   distance={80}
                   className="energ-zoom relative aspect-[5/4] rounded-[28px] bg-[var(--e-soft)] shadow-[0_40px_80px_-50px_rgba(23,38,31,0.55)]"
                 />

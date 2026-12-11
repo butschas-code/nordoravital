@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { setRequestLocale } from "next-intl/server";
 import {
   Arrow,
@@ -11,8 +10,6 @@ import {
   energBtnBright,
   energBtnDark,
   energBtnGlass,
-  energBtnLight,
-  energFocus,
 } from "@/components/energ-plus/energ-parts";
 import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
 import { Aurora } from "@/components/motion/ambient";
@@ -21,11 +18,11 @@ import { EnergShell } from "@/components/energ-plus/energ-shell";
 import { DiscMark, FabricStory } from "@/components/energ-plus/energ-story";
 import { LineReveal, Reveal } from "@/components/motion/reveal";
 import { JsonLd } from "@/components/seo/json-ld";
-import { ENERG_PATHS, energHref, getEnergCopy, getJournal } from "@/lib/energ-plus";
+import { ENERG_PATHS, energHref, getEnergCopy } from "@/lib/energ-plus";
 import { ENERG_LIFESTYLE, ENERG_PRODUCT_IDS, ENERG_PRODUCTS } from "@/lib/energ-plus/catalog";
 import { getMyrEurRate } from "@/lib/energ-plus/currency";
 import { getEnergStory } from "@/lib/energ-plus/story";
-import { ENERG_SCENES, wideVersion } from "@/lib/energ-plus/scenes";
+import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
@@ -53,7 +50,6 @@ export default async function EnergHubPage({ params }: Props) {
   const copy = getEnergCopy(locale);
   const hub = copy.hub;
   const rate = await getMyrEurRate();
-  const articles = getJournal(locale).slice(0, 3);
   const story = getEnergStory(locale);
 
   const itemList = {
@@ -97,7 +93,7 @@ export default async function EnergHubPage({ params }: Props) {
             <ParallaxImage
               src={ENERG_SCENES.coastMorning.src}
               alt={copy.sceneAlts.coastMorning}
-              sizes="(max-width: 767px) 92vw, 680px"
+              sizes="(max-width: 767px) 135vw, 960px"
               distance={90}
               className="energ-zoom relative aspect-[5/4] rounded-[32px] shadow-[0_40px_80px_-50px_rgba(23,38,31,0.55)]"
             />
@@ -187,7 +183,7 @@ export default async function EnergHubPage({ params }: Props) {
               <ParallaxImage
                 src={`${L}/pants-inside-v3.webp`}
                 alt={copy.products["power-pants"].imageAlts[3] ?? copy.technology.macroAlt}
-                sizes="(max-width: 1023px) 92vw, 600px"
+                sizes="(max-width: 1023px) 130vw, 760px"
                 distance={90}
                 className="relative aspect-[3/2] rounded-[28px]"
               />
@@ -245,33 +241,6 @@ export default async function EnergHubPage({ params }: Props) {
             </a>
           </Reveal>
         </div>
-      </section>
-
-      {/* Journal */}
-      <section aria-labelledby="energ-journal" className="py-14 sm:py-20">
-        <Container>
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHead id="energ-journal" title={hub.journalTitle} lead={hub.journalLead} />
-            <a href={energHref(locale, ENERG_PATHS.journal)} className={`${energBtnLight}`}>
-              {copy.ui.explore} <Arrow />
-            </a>
-          </div>
-          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-            {articles.map((a, i) => (
-              <Reveal as="li" key={a.slug} delay={i * 0.1}>
-                <a href={energHref(locale, ENERG_PATHS.article(a.slug))} className={`group block ${energFocus}`}>
-                  <div className="energ-zoom lift relative aspect-[3/2] overflow-hidden rounded-[20px] bg-[var(--e-soft)]">
-                    <Image src={wideVersion(a.meta.image)} alt={a.imageAlt} fill sizes="(max-width: 767px) 92vw, 400px" className="object-cover" />
-                  </div>
-                  <h3 className="mt-5 font-heading text-[1.2rem] font-semibold leading-snug text-[var(--e-ink)] group-hover:underline group-hover:decoration-[var(--e-celadon)] group-hover:underline-offset-4">
-                    {a.title}
-                  </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--e-muted)]">{a.description}</p>
-                </a>
-              </Reveal>
-            ))}
-          </ul>
-        </Container>
       </section>
 
       {/* FAQ */}

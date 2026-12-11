@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/photo";
 import { coverFocus } from "@/lib/energ-plus/scenes";
 import { Reveal } from "@/components/motion/reveal";
 import {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/photo";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import {

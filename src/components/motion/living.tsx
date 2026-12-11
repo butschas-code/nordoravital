@@ -10,13 +10,14 @@ import {
   useSpring,
   useTransform,
 } from "motion/react";
-import Image from "next/image";
+import Image from "@/components/photo";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * A photograph that drifts and slowly un-zooms with the scroll. `mode="hero"` tracks the
- * hero leaving the top of the viewport; `mode="band"` tracks a band passing through it.
- * Transform only; reduced motion gets the still image.
+ * A photograph that drifts with the scroll. `mode="hero"` tracks the hero leaving the top of
+ * the viewport; `mode="band"` tracks a band passing through it. The image layer is made taller
+ * than the frame instead of scaled up, so the browser draws the photo at its real size and it
+ * stays sharp (a scaled `will-change` layer is upscaled as a bitmap). Reduced motion gets the still image.
  */
 export function ParallaxImage({
   src,
@@ -37,7 +38,7 @@ export function ParallaxImage({
   imgClassName?: string;
   mode?: "hero" | "band";
   distance?: number;
-  /** 0 keeps the whole photo visible (only a gentle drift); 1 is the full parallax zoom. */
+  /** 0 keeps the whole photo visible (only a gentle drift); 1 is the full parallax drift. */
   zoom?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -46,13 +47,15 @@ export function ParallaxImage({
     target: ref,
     offset: mode === "hero" ? ["start start", "end start"] : ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], mode === "hero" ? [0, distance] : [-distance / 2, distance / 2]);
-  const scale = useTransform(scrollYProgress, [0, 1], mode === "hero" ? [1 + 0.02 * zoom, 1 + 0.12 * zoom] : [1.04 + 0.14 * zoom, 1.04 + 0.02 * zoom]);
+  const travel = distance * (0.35 + 0.65 * zoom);
+  const y = useTransform(scrollYProgress, [0, 1], mode === "hero" ? [0, travel] : [-travel / 2, travel / 2]);
+  // Extra image above and below the frame, just enough that the drift never shows an edge.
+  const over = Math.ceil(mode === "hero" ? travel : travel / 2) + 2;
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.div
-        className="relative h-full w-full will-change-transform"
-        style={reduce ? { scale: 1.02 } : { y, scale }}
+        className="absolute inset-x-0 will-change-transform"
+        style={reduce ? { top: 0, bottom: 0 } : { top: -over, bottom: mode === "hero" ? -2 : -over, y }}
       >
         <Image src={src} alt={alt} fill priority={priority} sizes={sizes} quality={90} className={imgClassName} />
       </motion.div>

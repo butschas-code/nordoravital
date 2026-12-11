@@ -32,7 +32,8 @@ export function RootSiteHeader({
           className="inline-flex min-h-11 shrink-0 items-center rounded-[10px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-strong)]"
         >
           <Image
-            src={IMAGE_PATHS.brand.logo}
+            src={IMAGE_PATHS.brand.logoCrisp}
+              unoptimized
             alt=""
             width={1229}
             height={1127}

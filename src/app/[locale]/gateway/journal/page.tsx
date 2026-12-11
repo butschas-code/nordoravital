@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image from "@/components/photo";
 import { setRequestLocale } from "next-intl/server";
 import { Container, energFocus } from "@/components/energ-plus/energ-parts";
 import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
