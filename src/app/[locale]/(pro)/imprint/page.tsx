@@ -64,6 +64,11 @@ function ContentEN() {
       <p>
         All content on this website — including text, images, graphics, logos, and multimedia — is protected by applicable intellectual property and copyright laws. Any reproduction or use beyond the bounds of copyright law requires the prior written consent of Nordora Vital SIA.
       </p>
+
+      <h2>8. ECentra and enerG+</h2>
+      <p>
+        Nordora Vital SIA is an independent, registered member of ECentra and offers enerG+ products in that capacity. ECentra, enerG+ and the product names Power Socks Plus, Power Pants and Power Shirt are trademarks of ECentra. Product photographs, size charts and technical information about enerG+ come from ECentra and are used under this membership. Other images on the enerG+ pages are illustrations commissioned by Nordora Vital. This website is not an official ECentra website.
+      </p>
     </>
   );
 }
@@ -113,6 +118,11 @@ function ContentDE() {
       <h2>7. Urheberrecht</h2>
       <p>
         Alle Inhalte dieser Website — Texte, Bilder, Grafiken, Logos und Medien — sind durch geltendes Urheberrecht geschützt. Eine Vervielfältigung oder Verwertung, die über die Grenzen des Urheberrechts hinausgeht, bedarf der vorherigen schriftlichen Zustimmung der Nordora Vital SIA.
+      </p>
+
+      <h2>8. ECentra und enerG+</h2>
+      <p>
+        Nordora Vital SIA ist ein unabhängiges, registriertes Mitglied von ECentra und bietet enerG+ Produkte als solches an. ECentra, enerG+ sowie die Produktnamen Power Socks Plus, Power Pants und Power Shirt sind Marken von ECentra. Produktfotos, Größentabellen und technische Angaben zu enerG+ stammen von ECentra und werden im Rahmen dieser Mitgliedschaft verwendet. Die übrigen Bilder auf den enerG+ Seiten sind Illustrationen im Auftrag von Nordora Vital. Diese Website ist keine offizielle Website von ECentra.
       </p>
     </>
   );
@@ -164,6 +174,11 @@ function ContentLV() {
       <p>
         Visi šīs vietnes saturā ietvertie elementi — teksti, attēli, grafika, logotipi un multivide — ir aizsargāti ar piemērojamiem intelektuālā īpašuma un autortiesību likumiem. Saturu reproducēt vai izmantot ārpus autortiesību robežām var tikai ar Nordora Vital SIA iepriekšēju rakstisku piekrišanu.
       </p>
+
+      <h2>8. ECentra un enerG+</h2>
+      <p>
+        Nordora Vital SIA ir neatkarīgs, reģistrēts ECentra biedrs un piedāvā enerG+ produktus šajā statusā. ECentra, enerG+ un produktu nosaukumi Power Socks Plus, Power Pants un Power Shirt ir ECentra preču zīmes. enerG+ produktu fotogrāfijas, izmēru tabulas un tehniskā informācija ir no ECentra un tiek izmantotas saskaņā ar šo dalību. Pārējie attēli enerG+ lapās ir Nordora Vital pasūtītas ilustrācijas. Šī vietne nav oficiāla ECentra vietne.
+      </p>
     </>
   );
 }
@@ -173,15 +188,15 @@ function ContentLV() {
 const meta = {
   en: {
     title: "Legal Notice",
-    subtitle: "Imprint — company details and legal disclosures · Last updated: April 2026",
+    subtitle: "Imprint — company details and legal disclosures · Last updated: December 2026",
   },
   de: {
     title: "Impressum",
-    subtitle: "Pflichtangaben gemäß lettischem Recht · Stand: April 2026",
+    subtitle: "Pflichtangaben gemäß lettischem Recht · Stand: Dezember 2026",
   },
   lv: {
     title: "Impressums",
-    subtitle: "Obligātā informācija saskaņā ar Latvijas tiesību aktiem · Pēdējo reizi atjaunināts: 2026. gada aprīlī",
+    subtitle: "Obligātā informācija saskaņā ar Latvijas tiesību aktiem · Pēdējo reizi atjaunināts: 2026. gada decembrī",
   },
 } as const;
 

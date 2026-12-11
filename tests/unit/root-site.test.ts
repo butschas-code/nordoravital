@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ROOT_SECTIONS, resolveRootPath } from "@/lib/root-site";
+import { LIVE_ROOT_SECTIONS, ROOT_SECTIONS, resolveRootPath, rootPageHref } from "@/lib/root-site";
 import { getRootHomeCopy } from "@/lib/root-site-content";
 import { pageMetadata } from "@/lib/page-metadata";
 
@@ -22,25 +22,57 @@ describe("resolveRootPath (nordoravital.com)", () => {
     });
   });
 
-  it("keeps planned umbrella sections on the root domain, landing on the homepage section until built", () => {
+  it("serves the live enerG+ and journal sections from the internal namespace", () => {
     expect(resolveRootPath("/en/energ-plus", "lv")).toEqual({
-      kind: "redirect",
-      location: "/en#energ-plus",
-      status: 307,
+      kind: "rewrite",
+      locale: "en",
+      internalPath: "/en/gateway/energ-plus",
     });
     expect(resolveRootPath("/lv/energ-plus/power-pants", "en")).toEqual({
-      kind: "redirect",
-      location: "/lv#energ-plus",
-      status: 307,
+      kind: "rewrite",
+      locale: "lv",
+      internalPath: "/lv/gateway/energ-plus/power-pants",
     });
-    expect(resolveRootPath("/energ-plus", "lv")).toEqual({
-      kind: "redirect",
-      location: "/lv#energ-plus",
-      status: 307,
+    expect(resolveRootPath("/de/journal/what-is-graphene-clothing", "en")).toEqual({
+      kind: "rewrite",
+      locale: "de",
+      internalPath: "/de/gateway/journal/what-is-graphene-clothing",
     });
-    for (const section of Object.keys(ROOT_SECTIONS)) {
+  });
+
+  it("adds the locale to unprefixed live sections", () => {
+    expect(resolveRootPath("/energ-plus", "lv")).toEqual({ kind: "redirect", location: "/lv/energ-plus", status: 301 });
+  });
+
+  it("serves enerG+ and the journal in Turkish but not in Russian", () => {
+    expect(resolveRootPath("/tr/energ-plus", "en")).toEqual({
+      kind: "rewrite",
+      locale: "tr",
+      internalPath: "/tr/gateway/energ-plus",
+    });
+    expect(resolveRootPath("/tr/journal", "lv")).toEqual({ kind: "rewrite", locale: "tr", internalPath: "/tr/gateway/journal" });
+    expect(resolveRootPath("/ru/energ-plus/power-pants", "en")).toEqual({
+      kind: "redirect",
+      location: "/en/energ-plus/power-pants",
+      status: 301,
+    });
+    expect(resolveRootPath("/energ-plus", "ru")).toEqual({ kind: "redirect", location: "/en/energ-plus", status: 301 });
+    // The homepage keeps its own languages: Russian yes, Turkish no.
+    expect(resolveRootPath("/ru", "en")).toEqual({ kind: "rewrite", locale: "ru", internalPath: "/ru/gateway" });
+    expect(resolveRootPath("/tr", "en")).toEqual({ kind: "redirect", location: "/en", status: 301 });
+  });
+
+  it("links to English when an enerG+ page has no version in the visitor's language", () => {
+    expect(rootPageHref("ru", "energ-plus/order")).toMatch(/^\/en\//);
+    expect(rootPageHref("tr", "energ-plus")).toMatch(/^\/tr\//);
+    expect(rootPageHref("ru", "")).toMatch(/^\/ru/);
+  });
+
+  it("keeps planned umbrella sections on the root domain, landing on the homepage section", () => {
+    for (const section of Object.keys(ROOT_SECTIONS).filter((s) => !LIVE_ROOT_SECTIONS.includes(s as never))) {
       expect(resolveRootPath(`/en/${section}`, "en")?.kind, section).toBe("redirect");
     }
+    expect(resolveRootPath("/en/about", "en")).toEqual({ kind: "redirect", location: "/en#about", status: 307 });
   });
 
   it("leaves professional and homeuse paths to the cross-domain redirects", () => {

@@ -1,3 +1,4 @@
+import { Aurora } from "@/components/motion/ambient";
 import { RootEnquiryForm } from "@/components/root-site/root-enquiry-form";
 import {
   CONTACT_EMAIL,
@@ -24,8 +25,9 @@ export function RootContact({
     <section
       id={ROOT_ANCHORS.contact}
       aria-labelledby="root-contact-title"
-      className="border-t border-[var(--border)] bg-[var(--panel)] px-4 py-20 sm:px-6 lg:px-8 lg:py-28"
+      className="band-mint relative isolate overflow-hidden px-4 py-16 sm:px-6 lg:px-8 lg:py-20"
     >
+      <Aurora tone="sky" />
       <div className="mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         <div>
           <h2

@@ -8,10 +8,10 @@ import {
 } from "@/lib/locale-cookie-constants";
 import { getCampaignPathnameForLocale } from "@/lib/campaign-slugs";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing, SITE_LOCALES, type Locale } from "@/i18n/routing";
+import { localesForPath, routing, type Locale } from "@/i18n/routing";
 
 function localesForPathname(pathname: string): Locale[] {
-  return pathname === "/deck" ? [...routing.locales] : [...SITE_LOCALES];
+  return pathname === "/deck" ? [...routing.locales] : [...localesForPath(pathname)];
 }
 
 function setLocaleCookie(loc: Locale) {

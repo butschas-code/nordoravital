@@ -1,6 +1,6 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
-import { routing, isDeckOnlyLocale, type Locale } from "./i18n/routing";
+import { routing, isDeckOnlyLocale, isEnergPath, type Locale } from "./i18n/routing";
 import {
   LOCALE_COOKIE_MAX_AGE_SECONDS,
   LOCALE_COOKIE_NAME,
@@ -38,6 +38,10 @@ function redirectDeckOnlyLocaleFromNonDeck(pathname: string): string | null {
   }
   const segments = parsed.rest.split("/").filter(Boolean);
   if (segments[0] === "deck" || segments[0] === "flyers") {
+    return null;
+  }
+  // enerG+ and the journal are published in Turkish.
+  if (isEnergPath(parsed.rest)) {
     return null;
   }
   return `/en/${segments.join("/")}`;

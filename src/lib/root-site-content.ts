@@ -348,7 +348,7 @@ const en: RootHomeCopy = {
 const lv: RootHomeCopy = {
   metaTitle: "Nordora Vital | Sanza un enerG+ Latvijā un Eiropā",
   metaDescription:
-    "Sanza labsajūtas sistēmas profesionālām telpām un mājām, kā arī enerG+ valkājami produkti ikdienas kustībai un komfortam. Informācija un pieprasījumi Latvijā un Eiropā.",
+    "Sanza labsajūtas sistēmas profesionālām telpām un mājām un enerG+ grafēna apģērbs ikdienas labsajūtai. Informācija un pieprasījumi Latvijā un Eiropā.",
   orgDescription:
     "Nordora Vital SIA atlasa un piedāvā labsajūtas tehnoloģijas profesionālai un privātai lietošanai: sanza sistēmas praksēm un mājām, kā arī enerG+ produktu informāciju kā neatkarīgs ECentra biedrs.",
   nav: {
@@ -560,7 +560,7 @@ const lv: RootHomeCopy = {
 const de: RootHomeCopy = {
   metaTitle: "Nordora Vital | Sanza und enerG+ in Lettland und Europa",
   metaDescription:
-    "Sanza Wellness-Systeme für professionelle Räume und das Zuhause sowie tragbare enerG+ Produkte für Bewegung und Komfort im Alltag. Information und Anfragen für Lettland und Europa.",
+    "Sanza Wellness-Systeme für Praxis und Zuhause und enerG+ Graphen-Kleidung für mehr Wohlgefühl im Alltag. Information und Anfragen für Lettland und Europa.",
   orgDescription:
     "Nordora Vital SIA wählt Wellness-Technologien für die professionelle und private Nutzung aus: sanza Systeme für Praxen und das Zuhause sowie enerG+ Produktinformationen als unabhängiges ECentra-Mitglied.",
   nav: {
@@ -771,7 +771,61 @@ const de: RootHomeCopy = {
 
 const ROOT_HOME_COPY = { en, lv, de } as const;
 
+/**
+ * Turkish exists only for the enerG+ section, so only the header, footer and organisation text
+ * that frame those pages are translated; the umbrella homepage itself is not published in Turkish.
+ */
+const trChrome: RootHomeCopy = {
+  ...en,
+  orgDescription:
+    "Nordora Vital SIA, profesyonel ve kişisel kullanım için sağlıklı yaşam teknolojileri sunar: uygulama alanları ve evler için sanza sistemleri ile bağımsız bir ECentra üyesi olarak enerG+ ürün bilgileri.",
+  nav: {
+    homeLabel: "Nordora Vital, ana sayfa",
+    mainLabel: "Ana menü",
+    solutions: "Çözümler",
+    sanzaPro: "Profesyoneller için sanza",
+    sanzaProNote: "Klinikler, uygulamalar, spa ve toparlanma alanları",
+    sanzaHome: "Ev için sanza",
+    sanzaHomeNote: "Kişisel kullanım için programlar ve ekipman",
+    energPlus: "enerG+ ürünleri",
+    energPlusNote: "Günlük kullanım için giyilebilir ürünler ve kişisel bakım",
+    guides: "Rehberler",
+    about: "Hakkımızda",
+    contact: "İletişim",
+    openMenu: "Menüyü aç",
+    closeMenu: "Menüyü kapat",
+    menuTitle: "Menü",
+  },
+  footer: {
+    tagline: "Profesyonel alanlar ve günlük yaşam için sağlıklı yaşam teknolojisi.",
+    sanzaPro: "sanza Professional",
+    sanzaProLinks: {
+      site: "Profesyonel site",
+      howItWorks: "sanza nasıl çalışır",
+      offers: "Uygulamalar için teklifler",
+      contact: "Tanıtım randevusu alın",
+    },
+    sanzaHome: "sanza Home",
+    sanzaHomeLinks: { site: "Evde kullanım sitesi", programs: "Programlar", faq: "SSS" },
+    energ: "enerG+",
+    energLinks: { range: "enerG+ ürün yelpazesi", guides: "Rehberler", availability: "Stok durumunu sorun" },
+    company: "Nordora Vital",
+    companyLinks: { about: "Hakkımızda", contact: "İletişim" },
+    legal: "Yasal",
+    legalLinks: {
+      imprint: "Künye",
+      privacy: "Gizlilik politikası",
+      terms: "Kullanım koşulları",
+      cookies: "Çerez politikası",
+      cookieSettings: "Çerez ayarları",
+    },
+    language: "Dil",
+    rights: "© {year} Nordora Vital SIA. Tüm hakları saklıdır.",
+  },
+};
+
 export function getRootHomeCopy(locale: string): RootHomeCopy {
+  if (locale === "tr") return trChrome;
   return mergeRussianContent(locale, "root/home", ROOT_HOME_COPY[homeLocale(locale)]);
 }
 

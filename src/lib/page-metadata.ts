@@ -33,17 +33,23 @@ export function pageMetadata({
   path,
   title,
   description,
+  image: imageOverride,
+  type = "website",
 }: {
   surface: IndexableSurface;
   locale: string;
   path: string;
   title: string;
   description: string;
+  /** Page-specific share image; defaults to the surface's image. */
+  image?: { url: string; width: number; height: number; alt: string };
+  type?: "website" | "article";
 }): Metadata {
   const origin = getIndexableOrigin(surface);
   const url = localizedUrl(origin, locale, path);
   const image =
-    surface === "home" ? HOME_SHARE_IMAGE : surface === "root" ? ROOT_SHARE_IMAGE : PRO_SHARE_IMAGE;
+    imageOverride ??
+    (surface === "home" ? HOME_SHARE_IMAGE : surface === "root" ? ROOT_SHARE_IMAGE : PRO_SHARE_IMAGE);
 
   return {
     title,
@@ -55,7 +61,7 @@ export function pageMetadata({
       url,
       siteName: siteNameFor(surface),
       locale: OG_LOCALE[locale] ?? "en_US",
-      type: "website",
+      type,
       images: [image],
     },
     twitter: {

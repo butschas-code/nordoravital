@@ -11,6 +11,7 @@ import {
   homeSiteHref,
   proSiteHref,
   rootHomeHref,
+  rootPageHref,
 } from "@/lib/root-site";
 import type { RootHomeCopy } from "@/lib/root-site-content";
 
@@ -18,7 +19,15 @@ import type { RootHomeCopy } from "@/lib/root-site-content";
  * Footer for nordoravital.com: one column per path (sanza Professional, sanza Home, enerG+),
  * company and legal links. Social profiles are left out until real profile URLs exist.
  */
-export function RootSiteFooter({ locale, copy }: { locale: string; copy: RootHomeCopy }) {
+export function RootSiteFooter({
+  locale,
+  copy,
+  switcherPathname = ROOT_HOME_SWITCHER_PATHNAME,
+}: {
+  locale: string;
+  copy: RootHomeCopy;
+  switcherPathname?: string;
+}) {
   const f = copy.footer;
   const year = new Date().getFullYear();
   const linkClass =
@@ -30,9 +39,9 @@ export function RootSiteFooter({ locale, copy }: { locale: string; copy: RootHom
     {
       title: f.energ,
       links: [
-        { href: rootHomeHref(locale, ROOT_ANCHORS.energPlus), label: f.energLinks.range },
-        { href: rootHomeHref(locale, ROOT_ANCHORS.guides), label: f.energLinks.guides },
-        { href: rootHomeHref(locale, ROOT_ANCHORS.contact), label: f.energLinks.availability },
+        { href: rootPageHref(locale, "energ-plus"), label: f.energLinks.range },
+        { href: rootPageHref(locale, "journal"), label: f.energLinks.guides },
+        { href: rootPageHref(locale, "energ-plus/order"), label: f.energLinks.availability },
       ],
     },
     {
@@ -72,7 +81,7 @@ export function RootSiteFooter({ locale, copy }: { locale: string; copy: RootHom
   ];
 
   return (
-    <footer className="bg-[#082721] text-[#f6f1ea]">
+    <footer className="bg-[#082721] text-[#f3f6f4]">
       <div className="mx-auto max-w-[1240px] px-4 pb-10 pt-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2.4fr] lg:gap-16">
           <div>
@@ -95,7 +104,7 @@ export function RootSiteFooter({ locale, copy }: { locale: string; copy: RootHom
               <p className={headingClass}>
                 {f.language}
               </p>
-              <LanguageSwitcher appearance="onDark" pathnameOverride={ROOT_HOME_SWITCHER_PATHNAME} />
+              <LanguageSwitcher appearance="onDark" pathnameOverride={switcherPathname} />
             </div>
           </div>
 

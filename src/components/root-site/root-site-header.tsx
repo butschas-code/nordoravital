@@ -7,11 +7,21 @@ import {
   homeSiteHref,
   proSiteHref,
   rootHomeHref,
+  rootPageHref,
 } from "@/lib/root-site";
 import type { RootHomeCopy } from "@/lib/root-site-content";
 
 /** Header for the nordoravital.com umbrella site. The pro and homeuse sites keep their own headers. */
-export function RootSiteHeader({ locale, copy: fullCopy }: { locale: string; copy: RootHomeCopy }) {
+export function RootSiteHeader({
+  locale,
+  copy: fullCopy,
+  switcherPathname = ROOT_HOME_SWITCHER_PATHNAME,
+}: {
+  locale: string;
+  copy: RootHomeCopy;
+  /** Pathname the language switcher localizes; defaults to the homepage. */
+  switcherPathname?: string;
+}) {
   const copy = fullCopy.nav;
   return (
     <header className="sticky top-0 z-[90] border-b border-[var(--border)] bg-[var(--brand-header-bg)] backdrop-blur-md">
@@ -34,16 +44,16 @@ export function RootSiteHeader({ locale, copy: fullCopy }: { locale: string; cop
         <RootSiteNav
           solutionsLabel={copy.solutions}
           solutions={[
-            { href: rootHomeHref(locale, ROOT_ANCHORS.energPlus), label: copy.energPlus, note: copy.energPlusNote },
+            { href: rootPageHref(locale, "energ-plus"), label: copy.energPlus, note: copy.energPlusNote },
             { href: proSiteHref(locale), label: copy.sanzaPro, note: copy.sanzaProNote },
             { href: homeSiteHref(locale), label: copy.sanzaHome, note: copy.sanzaHomeNote },
           ]}
           links={[
-            { href: rootHomeHref(locale, ROOT_ANCHORS.guides), label: copy.guides },
+            { href: rootPageHref(locale, "journal"), label: copy.guides },
             { href: rootHomeHref(locale, ROOT_ANCHORS.about), label: copy.about },
           ]}
           contact={{ href: rootHomeHref(locale, ROOT_ANCHORS.contact), label: copy.contact }}
-          switcherPathname={ROOT_HOME_SWITCHER_PATHNAME}
+          switcherPathname={switcherPathname}
           labels={{
             main: copy.mainLabel,
             openMenu: copy.openMenu,

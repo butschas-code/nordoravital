@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_LOCALES } from "@/i18n/routing";
+import { localesForPath, SITE_LOCALES } from "@/i18n/routing";
 import { getOriginForSurface, type SiteSurface } from "@/lib/domains";
 
 /** Locales that should be indexed. Turkish stays deck-only. */
@@ -57,7 +57,7 @@ export function localizedUrl(origin: string, locale: string, path = "") {
 
 export function languageAlternates(origin: string, path = ""): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const locale of INDEXABLE_LOCALES) {
+  for (const locale of localesForPath(path)) {
     languages[locale] = localizedUrl(origin, locale, path);
   }
   languages["x-default"] = localizedUrl(origin, "en", path);
@@ -79,6 +79,7 @@ export function organizationJsonLd(origin: string, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${origin}/#organization`,
     name: "Nordora Vital SIA",
     url: origin,
     description,
@@ -96,5 +97,19 @@ export function organizationJsonLd(origin: string, description: string) {
       { "@type": "Country", name: "Estonia" },
       { "@type": "Country", name: "Lithuania" },
     ],
+  };
+}
+
+/** WebSite schema for the umbrella site (nordoravital.com), one per language. */
+export function websiteJsonLd(origin: string, locale: string, description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${origin}/${locale}#website`,
+    name: "Nordora Vital",
+    url: `${origin}/${locale}`,
+    description,
+    inLanguage: locale,
+    publisher: { "@id": `${origin}/#organization` },
   };
 }

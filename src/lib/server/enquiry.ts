@@ -35,6 +35,56 @@ export const bookingSchema = z.object({
   source: z.string().trim().max(80).optional(),
 });
 
+const personName = z.string().trim().min(1).max(80);
+const country = z.string().trim().min(2).max(80);
+
+export const ENERG_ORDER_PRODUCTS = ["power-socks-plus", "power-pants", "power-shirt"] as const;
+
+export const energOrderSchema = z.object({
+  firstName: personName,
+  lastName: personName,
+  email,
+  phone: z.string().trim().max(40).optional(),
+  country,
+  address: z.string().trim().max(400).optional(),
+  memberStatus: z.enum(["none", "member", "join"]),
+  memberId: z.string().trim().max(40).optional(),
+  items: z
+    .array(
+      z.object({
+        product: z.enum(ENERG_ORDER_PRODUCTS),
+        variant: z.string().trim().min(1).max(40),
+        size: z.string().trim().min(1).max(10),
+        quantity: z.number().int().min(1).max(20),
+        bundle: z.boolean().optional(),
+      }),
+    )
+    .min(1)
+    .max(12),
+  estimateEur: z.string().trim().max(40).optional(),
+  message: longText.optional(),
+  locale: z.enum(["en", "lv", "de", "tr"]),
+  consent: z.literal(true),
+});
+
+export const energMemberSchema = z.object({
+  firstName: personName,
+  lastName: personName,
+  email,
+  phone: z.string().trim().min(5).max(40),
+  country,
+  city: z.string().trim().max(80).optional(),
+  birthYear: z.string().trim().regex(/^(19|20)\d{2}$/).optional(),
+  interest: z.enum(["prices", "business", "unsure"]),
+  language: z.enum(["en", "lv", "de", "tr"]),
+  message: longText.optional(),
+  locale: z.enum(["en", "lv", "de", "tr"]),
+  consent: z.literal(true),
+});
+
+export type EnergOrder = z.infer<typeof energOrderSchema>;
+export type EnergMember = z.infer<typeof energMemberSchema>;
+
 export type ContactEnquiry = z.infer<typeof contactSchema>;
 export type BookingEnquiry = z.infer<typeof bookingSchema>;
 
@@ -87,6 +137,57 @@ export function bookingEmail(data: BookingEnquiry, from: string, to: string): Em
   };
 }
 
+export function energOrderEmail(data: EnergOrder, from: string, to: string): EmailMessage {
+  const name = `${data.firstName} ${data.lastName}`;
+  const items = data.items
+    .map((i) => `${i.quantity} × ${i.product} · ${i.variant} · ${i.size}${i.bundle ? " · 2-pair set" : ""}`)
+    .join("\n");
+  const rows: [string, string][] = [
+    ["Name", name],
+    ["Email", data.email],
+    ...(data.phone ? ([["Phone", data.phone]] as [string, string][]) : []),
+    ["Country", data.country],
+    ...(data.address ? ([["Delivery address", data.address]] as [string, string][]) : []),
+    ["ECentra membership", data.memberStatus],
+    ...(data.memberId ? ([["Member ID", data.memberId]] as [string, string][]) : []),
+    ["Items", items],
+    ...(data.estimateEur ? ([["Indicative total (EUR)", data.estimateEur]] as [string, string][]) : []),
+    ["Language", data.locale],
+    ...(data.message ? ([["Message", data.message]] as [string, string][]) : []),
+  ];
+  return {
+    from,
+    to: [to],
+    replyTo: data.email,
+    subject: `[enerG+ order] ${name} — ${data.items.length} item(s)`,
+    html: enquiryEmailHtml("enerG+ order request", rows, data.email),
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+  };
+}
+
+export function energMemberEmail(data: EnergMember, from: string, to: string): EmailMessage {
+  const name = `${data.firstName} ${data.lastName}`;
+  const rows: [string, string][] = [
+    ["Name", name],
+    ["Email", data.email],
+    ["Phone", data.phone],
+    ["Country", data.country],
+    ...(data.city ? ([["City", data.city]] as [string, string][]) : []),
+    ...(data.birthYear ? ([["Year of birth", data.birthYear]] as [string, string][]) : []),
+    ["Interest", data.interest],
+    ["Call language", data.language],
+    ...(data.message ? ([["Message", data.message]] as [string, string][]) : []),
+  ];
+  return {
+    from,
+    to: [to],
+    replyTo: data.email,
+    subject: `[ECentra membership] ${name} — ${data.interest}`,
+    html: enquiryEmailHtml("ECentra membership request (enerG+)", rows, data.email),
+    text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
+  };
+}
+
 export type EnquiryDeps = {
   env: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
@@ -108,7 +209,7 @@ export async function handleEnquiry<T>(
     toEmail,
     deps,
   }: {
-    kind: "contact" | "booking";
+    kind: "contact" | "booking" | "energ-order" | "energ-member";
     schema: z.ZodType<T>;
     toEmail: (data: T, from: string, to: string) => EmailMessage;
     deps: EnquiryDeps;

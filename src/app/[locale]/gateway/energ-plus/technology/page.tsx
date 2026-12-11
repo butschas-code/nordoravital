@@ -1,0 +1,308 @@
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+import Image from "next/image";
+import { Arrow, Container, energBtnBright, energBtnDark, energFocus } from "@/components/energ-plus/energ-parts";
+import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
+import { DiscMark, FabricStory } from "@/components/energ-plus/energ-story";
+import { Aurora } from "@/components/motion/ambient";
+import { Magnetic } from "@/components/motion/living";
+import { Reveal } from "@/components/motion/reveal";
+import { getEnergStory } from "@/lib/energ-plus/story";
+import { EnergShell } from "@/components/energ-plus/energ-shell";
+import { JsonLd } from "@/components/seo/json-ld";
+import { ENERG_PATHS, energHref, getEnergCopy, getJournal } from "@/lib/energ-plus";
+import { ENERG_LIFESTYLE } from "@/lib/energ-plus/catalog";
+import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
+import { energMetadata } from "@/lib/energ-plus/metadata";
+import { localizedUrl, ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
+
+type Props = { params: Promise<{ locale: string }> };
+const PATH = ENERG_PATHS.technology;
+const L = "/images/energ-plus/lifestyle";
+/** Journal articles that go deeper into the science. */
+const RESEARCH_SLUGS: string[] = ["what-is-graphene-clothing", "far-infrared-clothing-what-science-says", "terahertz-patch-in-clothing"];
+/** Photographs for "why you'll care", in the order of `technology.whyCare.items`. */
+const CARE_IMAGES = [
+  `${L}/socks-kitchen-v3.webp`,
+  `${L}/pants-forest-v3.webp`,
+  `${L}/shirt-run-v3.webp`,
+  `${L}/shirt-cycling-v3.webp`,
+  `${L}/evening-sofa-v3.webp`,
+  `${L}/shirt-gym-v3.webp`,
+];
+const focusLight = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getEnergCopy(locale).technology;
+  return energMetadata({
+    locale,
+    path: PATH,
+    title: t.meta.title,
+    description: t.meta.description,
+    image: "/images/energ-plus/og/fabric-macro-v3.jpg",
+    imageAlt: t.macroAlt,
+  });
+}
+
+/** The active fabric explained: graphene, far infrared, terahertz patches, lining, with a glossary. */
+export default async function EnergTechnologyPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const copy = getEnergCopy(locale);
+  const t = copy.technology;
+  const url = localizedUrl(ROOT_INDEXABLE_ORIGIN, locale, PATH);
+  const story = getEnergStory(locale);
+  const terahertzIndex = t.sections.findIndex((s) => s.id === "terahertz");
+  /** One photograph per section: the fabric, the print inside, the patch on the sole, warmth on the move. */
+  const STORY_IMAGES = [
+    { src: `${L}/pants-inside-v3.webp`, alt: copy.products["power-pants"].imageAlts[3] ?? "" },
+    { src: ENERG_LIFESTYLE.winter, alt: copy.howToWear.winterAlt },
+    { src: `${L}/socks-detail-v3.webp`, alt: copy.products["power-socks-plus"].imageAlts[2] ?? "" },
+    { src: `${L}/shirt-terrace-v3.webp`, alt: copy.products["power-shirt"].imageAlts[1] ?? "" },
+    { src: `${L}/pants-nordic-walk-v3.webp`, alt: copy.products["power-pants"].imageAlts[2] ?? "" },
+  ];
+
+  const articles = getJournal(locale).filter((a) => RESEARCH_SLUGS.includes(a.slug));
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: t.title,
+      description: t.meta.description,
+      url,
+      inLanguage: locale,
+      image: `${ROOT_INDEXABLE_ORIGIN}${ENERG_LIFESTYLE.macro}`,
+      author: { "@type": "Organization", name: "Nordora Vital SIA" },
+      publisher: { "@type": "Organization", name: "Nordora Vital SIA", url: ROOT_INDEXABLE_ORIGIN },
+      about: ["Graphene", "Far infrared", "Terahertz radiation", "Functional textiles"].map((name) => ({ "@type": "Thing", name })),
+      dateModified: "2026-12-11",
+      citation: t.research.sources.map((src) => ({ "@type": "CreativeWork", name: src.label, url: src.url })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: t.sections.map((s) => ({
+        "@type": "Question",
+        name: s.title,
+        acceptedAnswer: { "@type": "Answer", text: s.answer },
+      })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "DefinedTermSet",
+      name: t.glossaryTitle,
+      url: `${url}#glossary`,
+      hasDefinedTerm: t.glossary.map((g) => ({ "@type": "DefinedTerm", name: g.term, description: g.definition })),
+    },
+  ];
+
+  return (
+    <EnergShell
+      locale={locale}
+      path={PATH}
+      active="technology"
+      crumbs={[
+        { name: "enerG+", path: ENERG_PATHS.hub },
+        { name: copy.nav.technology, path: PATH },
+      ]}
+    >
+      <JsonLd data={ld} />
+      <EnergHero
+        id="tech-h"
+        image={ENERG_LIFESTYLE.macro}
+        imageAlt={t.macroAlt}
+        imagePosition="object-[55%_center]"
+        eyebrow={t.eyebrow}
+        titleLines={[t.title]}
+        lead={t.lead}
+        below={
+          <nav aria-label={copy.ui.onThisPage}>
+            <ul className="flex flex-wrap gap-2">
+              {t.sections.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className={`inline-flex min-h-11 items-center rounded-full border border-white/35 bg-[#17261f]/40 px-4 text-[0.9rem] font-medium text-white transition-colors hover:bg-[#17261f]/60 ${focusLight}`}
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        }
+      />
+
+      {/* Sticky scroll story: the image stays, each layer of the fabric scrolls past it. */}
+      <LivingSection tone="fresh" aria-label={t.title} className="pb-14 pt-12 sm:pb-20">
+        <Container>
+          <FabricStory
+            headingLevel="h2"
+            overlay={terahertzIndex >= 0 ? terahertzIndex : undefined}
+            points={t.sections.map((s) => ({ id: s.id, title: s.title, answer: s.answer, body: s.body[0] ?? "", more: s.body.slice(1) }))}
+            images={t.sections.map((_, i) => STORY_IMAGES[i % STORY_IMAGES.length])}
+          />
+        </Container>
+      </LivingSection>
+
+      <ParallaxBand image={ENERG_SCENES.lakeStretch.src} alt={copy.sceneAlts.lakeStretch} line={story.bands.technology} imagePosition={ENERG_SCENES.lakeStretch.position} align="right" />
+
+      {/* enerG+ versus an ordinary warm layer: the one table that explains the difference. */}
+      <LivingSection tone="fresh" aria-labelledby="diff-h" className="py-14 sm:py-20">
+        <Container>
+          <Reveal>
+            <h2 id="diff-h" className="energ-display max-w-[22ch] text-[clamp(2.1rem,4.4vw,3.6rem)] text-[var(--e-ink)]">
+              {t.difference.title}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="mt-10 overflow-x-auto rounded-[24px] bg-white/90 ring-1 ring-[var(--e-line)]">
+            <table className="w-full min-w-[34rem] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-[var(--e-line)]">
+                  <th scope="col" className="p-5 text-[0.85rem] font-semibold uppercase tracking-[0.12em] text-[var(--e-muted)]">
+                    <span className="sr-only">{t.difference.title}</span>
+                  </th>
+                  <th scope="col" className="p-5 font-heading text-[1.05rem] font-semibold text-[var(--e-muted)]">{t.difference.plain}</th>
+                  <th scope="col" className="bg-[#eef3ef] p-5 font-heading text-[1.05rem] font-semibold text-[var(--e-ink)]">{t.difference.energ}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.difference.rows.map((r) => (
+                  <tr key={r.label} className="border-b border-[var(--e-line)] last:border-0">
+                    <th scope="row" className="p-5 align-top font-semibold text-[var(--e-ink)]">{r.label}</th>
+                    <td className="p-5 align-top text-[var(--e-muted)]">{r.plain}</td>
+                    <td className="bg-[#eef3ef] p-5 align-top font-medium text-[var(--e-ink)]">{r.energ}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Reveal>
+        </Container>
+      </LivingSection>
+
+      {/* Why you'll care: feelings, each with a photograph. */}
+      <section aria-labelledby="care-h" className="py-14 sm:py-20">
+        <Container>
+          <Reveal>
+            <h2 id="care-h" className="energ-display text-[clamp(2.1rem,4.4vw,3.6rem)] text-[var(--e-ink)]">
+              {t.whyCare.title}
+            </h2>
+          </Reveal>
+          <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {t.whyCare.items.map((item, i) => (
+              <Reveal as="li" key={item.title} delay={(i % 3) * 0.08}>
+                <div className="energ-zoom lift relative aspect-[4/3] overflow-hidden rounded-[24px] bg-[var(--e-soft)]">
+                  <Image src={CARE_IMAGES[i % CARE_IMAGES.length]} alt="" fill sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 400px" className="object-cover" />
+                </div>
+                <h3 className="mt-5 font-heading text-[1.3rem] font-semibold text-[var(--e-ink)]">{item.title}</h3>
+                <p className="mt-2 text-[1rem] leading-[1.65] text-[var(--e-graphite)]">{item.body}</p>
+              </Reveal>
+            ))}
+          </ul>
+          <div className="mt-10">
+            <a href={energHref(locale, ENERG_PATHS.hub) + "#range"} className={energBtnDark}>
+              {story.hero.primaryCta} <Arrow />
+            </a>
+          </div>
+        </Container>
+      </section>
+
+      {/* What research says: neutral, cited, about far infrared in general. */}
+      <LivingSection tone="sky" wash="band-mint" id="research" aria-labelledby="research-h" className="scroll-mt-24 py-14 sm:py-20">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+            <Reveal>
+              <h2 id="research-h" className="energ-display text-[clamp(2.1rem,4.4vw,3.6rem)] text-[var(--e-ink)]">
+                {t.research.title}
+              </h2>
+              <p className="mt-5 max-w-[50ch] text-[1.1rem] leading-[1.7] text-[var(--e-graphite)]">{t.research.lead}</p>
+              <p className="mt-6 max-w-[50ch] rounded-[18px] bg-white/85 p-5 text-[0.98rem] leading-[1.65] text-[var(--e-ink)] ring-1 ring-[var(--e-line)]">
+                {t.research.disclaimer}
+              </p>
+              <div className="mt-8">
+                <p className="font-heading text-[1.05rem] font-semibold text-[var(--e-ink)]">{t.researchCta}</p>
+                <ul className="mt-3 space-y-2">
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <a href={energHref(locale, ENERG_PATHS.article(a.slug))} className={`inline-flex items-center gap-2 font-semibold text-[var(--e-celadon-deep)] underline-offset-4 hover:underline ${energFocus}`}>
+                        {a.title} <Arrow />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+            <div>
+              <ul className="divide-y divide-[var(--e-line)] border-y border-[var(--e-line)]">
+                {t.research.items.map((item, i) => (
+                  <Reveal as="li" key={item.title} delay={i * 0.05} className="py-5">
+                    <h3 className="font-heading text-[1.15rem] font-semibold text-[var(--e-ink)]">{item.title}</h3>
+                    <p className="mt-2 text-[1rem] leading-[1.7] text-[var(--e-graphite)]">{item.body}</p>
+                  </Reveal>
+                ))}
+              </ul>
+              <h3 className="mt-8 font-heading text-[1.05rem] font-semibold text-[var(--e-ink)]">{t.research.sourcesTitle}</h3>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-[0.9rem] leading-[1.6] text-[var(--e-muted)]">
+                {t.research.sources.map((src) => (
+                  <li key={src.url}>
+                    <a href={src.url} rel="noopener noreferrer" target="_blank" className={`underline decoration-[var(--e-line)] underline-offset-4 hover:text-[var(--e-ink)] ${energFocus}`}>
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </Container>
+      </LivingSection>
+
+      <LivingSection tone="sky" wash="band-mint" id="glossary" aria-labelledby="glossary-h" className="scroll-mt-24 py-14 sm:py-20">
+        <Container>
+          <Reveal>
+            <h2 id="glossary-h" className="energ-display text-[clamp(2.2rem,4.6vw,3.8rem)] text-[var(--e-ink)]">
+              {t.glossaryTitle}
+            </h2>
+          </Reveal>
+          <dl className="mt-10 grid gap-4 md:grid-cols-2">
+            {t.glossary.map((g, i) => (
+              <Reveal key={g.term} delay={(i % 2) * 0.08} className="h-full">
+                <div className="lift h-full rounded-[24px] border border-white/70 bg-white/90 p-6 sm:p-7">
+                  <dt className="font-heading text-[1.15rem] font-semibold text-[var(--e-ink)]">{g.term}</dt>
+                  <dd className="mt-2 text-[0.98rem] leading-[1.65] text-[var(--e-muted)]">{g.definition}</dd>
+                </div>
+              </Reveal>
+            ))}
+          </dl>
+        </Container>
+      </LivingSection>
+
+      <section aria-labelledby="not-h" className="grain band-deep relative isolate overflow-hidden py-20 text-white sm:py-28">
+        <Aurora tone="deep" />
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <Reveal>
+            <DiscMark className="mb-6 w-24" />
+            <h2 id="not-h" className="energ-display text-[clamp(2rem,4vw,3.2rem)]">
+              {t.notTitle}
+            </h2>
+          </Reveal>
+          <Reveal delay={0.12}>
+            <ul className="space-y-3">
+              {t.notList.map((n) => (
+                <li key={n} className="flex gap-3 text-[1.02rem] leading-[1.7] text-white/85">
+                  <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#c9dccb]" />
+                  {n}
+                </li>
+              ))}
+            </ul>
+            <Magnetic className="mt-10">
+              <a href={energHref(locale, ENERG_PATHS.hub) + "#range"} className={energBtnBright}>
+                {copy.hub.primaryCta} <Arrow />
+              </a>
+            </Magnetic>
+          </Reveal>
+        </Container>
+      </section>
+    </EnergShell>
+  );
+}

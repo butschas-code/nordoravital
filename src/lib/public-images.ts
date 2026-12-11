@@ -33,15 +33,7 @@ export const IMAGE_PATHS = {
     pathwayPro: "/images/selector-pro-card.jpg",
     pathwayHome: "/images/homeuse-home-hero.jpg",
   },
-  /**
-   * enerG+ product shots from ECentra's member product pages (ecentra.com.my), cropped to
-   * remove the Malaysian price badges. Replace with ECentra-approved European assets when available.
-   */
-  energPlus: {
-    powerPants: "/images/energ-plus/energ-plus-power-pants.jpg",
-    powerShirt: "/images/energ-plus/energ-plus-power-shirt.jpg",
-    powerSocksPlus: "/images/energ-plus/energ-plus-power-socks-plus.jpg",
-  },
+
   /** Editorial photos (References/sanzanet/images/happy-aging-main) */
   lifestyle: {
     pillarPemf: "/images/references/lifestyle/relaxation-ritual-soft-daylight.jpg",

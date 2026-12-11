@@ -1,4 +1,4 @@
-import { routing, SITE_LOCALES, type Locale } from "@/i18n/routing";
+import { localesForPath, routing, SITE_LOCALES, type Locale } from "@/i18n/routing";
 import { HOME_DOMAIN, LINKS_STAY_ON_HOST, PRO_DOMAIN } from "@/lib/domains";
 
 /**
@@ -28,6 +28,7 @@ export const ROOT_ANCHORS = {
 export const ROOT_SECTIONS = {
   "energ-plus": ROOT_ANCHORS.energPlus,
   guides: ROOT_ANCHORS.guides,
+  journal: ROOT_ANCHORS.guides,
   ecentra: ROOT_ANCHORS.about,
   about: ROOT_ANCHORS.about,
   contact: ROOT_ANCHORS.contact,
@@ -39,7 +40,7 @@ export type RootSection = keyof typeof ROOT_SECTIONS;
  * Sections that have real pages under `src/app/[locale]/gateway/<section>`.
  * Add a section here in the same change that ships its route.
  */
-export const LIVE_ROOT_SECTIONS: readonly RootSection[] = [];
+export const LIVE_ROOT_SECTIONS: readonly RootSection[] = ["energ-plus", "journal"];
 
 export type RootRouteDecision =
   /** Serve `internalPath`; the address bar keeps the public URL. */
@@ -50,10 +51,6 @@ export type RootRouteDecision =
 
 function isLocale(value: string): value is Locale {
   return (routing.locales as readonly string[]).includes(value);
-}
-
-function isSiteLocale(value: string): value is Locale {
-  return (SITE_LOCALES as readonly string[]).includes(value);
 }
 
 function isRootSection(value: string): value is RootSection {
@@ -71,13 +68,18 @@ export function resolveRootPath(pathname: string, fallbackLocale: Locale): RootR
   const hasLocale = isLocale(segments[0]);
   const rest = hasLocale ? segments.slice(1) : segments;
   const requestedLocale = hasLocale ? segments[0] : null;
-  // Turkish is deck-only, so umbrella URLs fall back to English.
+  // enerG+ and the journal run in ENERG_LOCALES (with Turkish, without Russian); the rest of the
+  // umbrella site in SITE_LOCALES. A language a page doesn't exist in falls back to English.
+  const pageLocales = localesForPath(rest.join("/"));
+  const inPageLocales = (l: string): l is Locale => (pageLocales as readonly string[]).includes(l);
   const locale: Locale =
-    requestedLocale && isSiteLocale(requestedLocale)
+    requestedLocale && inPageLocales(requestedLocale)
       ? requestedLocale
       : requestedLocale
         ? "en"
-        : fallbackLocale;
+        : inPageLocales(fallbackLocale)
+          ? fallbackLocale
+          : "en";
 
   if (hasLocale && rest.length === 0) {
     return requestedLocale === locale
@@ -123,6 +125,19 @@ export function resolveRootPath(pathname: string, fallbackLocale: Locale): RootR
 export function rootHomeHref(locale: string, anchor?: string) {
   const base = LINKS_STAY_ON_HOST ? `/${locale}/${ROOT_INTERNAL_SEGMENT}` : `/${locale}`;
   return anchor ? `${base}#${anchor}` : base;
+}
+
+/** A page of the umbrella site below the homepage, e.g. `energ-plus/power-socks-plus`. */
+export function rootPageHref(locale: string, path: string) {
+  // Link straight to English when the page doesn't exist in this language (e.g. enerG+ in Russian).
+  const target = (localesForPath(path) as readonly string[]).includes(locale) ? locale : "en";
+  const base = LINKS_STAY_ON_HOST ? `/${target}/${ROOT_INTERNAL_SEGMENT}` : `/${target}`;
+  return path ? `${base}/${path}` : base;
+}
+
+/** The pathname the language switcher should localize for an umbrella page below the homepage. */
+export function rootSwitcherPathname(path: string) {
+  return LINKS_STAY_ON_HOST ? `/${ROOT_INTERNAL_SEGMENT}/${path}` : `/${path}`;
 }
 
 /** The pathname the language switcher should localize on the umbrella homepage. */

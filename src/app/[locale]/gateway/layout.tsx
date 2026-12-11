@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { CookieBanner } from "@/components/cookie-banner";
-import { RootSiteFooter } from "@/components/root-site/root-site-footer";
-import { RootSiteHeader } from "@/components/root-site/root-site-header";
 import { OrganizationJsonLd } from "@/components/seo/organization-json-ld";
+import { ROOT_INDEXABLE_ORIGIN, websiteJsonLd } from "@/lib/seo";
 import { getRootHomeCopy } from "@/lib/root-site-content";
-import { ROOT_INDEXABLE_ORIGIN } from "@/lib/seo";
 
 type Props = {
   children: React.ReactNode;
@@ -19,7 +17,8 @@ export const metadata: Metadata = {
 /**
  * Umbrella site on nordoravital.com (internal namespace `/[locale]/gateway`, public URL
  * `/{locale}`; see `src/lib/root-site.ts`). Header, footer and Organization schema are its
- * own; the pro and homeuse sites keep theirs.
+ * own; the pro and homeuse sites keep theirs. Pages render header and footer through
+ * `RootFrame`, so each page can tell the language switcher its own path.
  */
 export default async function RootSiteLayout({ children, params }: Props) {
   const { locale } = await params;
@@ -29,13 +28,13 @@ export default async function RootSiteLayout({ children, params }: Props) {
   return (
     <>
       <OrganizationJsonLd locale={locale} surface="root" description={copy.orgDescription} />
-      <div className="flex min-h-full flex-col">
-        <RootSiteHeader locale={locale} copy={copy} />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <RootSiteFooter locale={locale} copy={copy} />
-      </div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteJsonLd(ROOT_INDEXABLE_ORIGIN, locale, copy.orgDescription)).replace(/</g, "\\u003c"),
+        }}
+      />
+      {children}
       <CookieBanner />
     </>
   );
