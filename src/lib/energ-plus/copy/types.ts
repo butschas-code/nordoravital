@@ -175,6 +175,8 @@ export type EnergCopy = {
     shirtTitle: string;
     shirtHow: string;
     between: string;
+    /** Anonymous fit feedback from early wearers (no health claims). */
+    wearers: { title: string; lead: string; items: string[] };
     headers: {
       size: string;
       uk: string;

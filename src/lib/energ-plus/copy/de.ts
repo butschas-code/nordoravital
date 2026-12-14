@@ -656,6 +656,17 @@ export const de: EnergCopy = {
     shirtTitle: "Power Shirt",
     shirtHow: "Legen Sie ein gut sitzendes T-Shirt flach hin und messen Sie gerade über die Brust, von Achsel zu Achsel. Die Shirts haben UK-Größen und fallen klein aus; die meisten, vor allem Männer, wählen eine bis zwei Größen größer.",
     between: "Zwischen zwei Größen? Für einen engeren, stützenderen Sitz wählen Sie die kleinere Größe, für eine lockere Passform die größere.",
+    wearers: {
+      title: "Was Trägerinnen und Träger zur Passform sagen",
+      lead: "Erste Rückmeldungen unserer ersten Kundinnen und Kunden in den USA und Kanada. Nutzen Sie sie zusammen mit den Tabellen oben.",
+      items: [
+        "Power Shirt und Power Pants fallen klein aus. Im Vergleich zu ihrer üblichen Konfektionsgröße haben die meisten zwei bis drei Größen größer gewählt.",
+        "Vor allem Männer sollten großzügig aufrunden: Ein Mann, der sonst L trägt, fand das XL-Shirt deutlich zu eng und würde beim nächsten Mal 3XL wählen.",
+        "Sie mögen es eng anliegend? Eine Größe über Ihrer üblichen sitzt figurnah und bleibt den ganzen Tag angenehm.",
+        "Socken: nach Fußlänge wählen. Liegt Ihr Fuß in der oberen Hälfte einer Größe, nehmen Sie die nächstgrößere.",
+        "Noch unsicher? Schicken Sie uns Ihre Maße mit der Bestellanfrage, wir beraten Sie gern.",
+      ],
+    },
     headers: {
       size: "Größe",
       uk: "UK-Schuhgröße",

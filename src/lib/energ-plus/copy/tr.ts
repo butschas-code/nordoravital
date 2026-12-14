@@ -656,6 +656,17 @@ export const tr: EnergCopy = {
     shirtTitle: "Power Shirt",
     shirtHow: "Size iyi oturan bir tişörtü düz bir yere serin ve göğüs hizasından, koltuk altından koltuk altına düz şekilde ölçün. ECentra tişörtleri UK bedenlerini kullanır ve dar kalıplıdır; bu yüzden çoğu kişi, özellikle de erkekler, bir veya iki beden büyük seçer.",
     between: "İki beden arasında mı kaldınız? Daha sıkı ve destekleyici bir his için küçük bedeni, rahat bir kalıp için büyük bedeni seçin.",
+    wearers: {
+      title: "Kullanıcılar kalıp hakkında ne diyor",
+      lead: "ABD ve Kanada'daki ilk kullanıcılarımızdan gelen ilk geri bildirimler. Yukarıdaki tablolarla birlikte kullanın.",
+      items: [
+        "Power Shirt ve Power Pants dar kalıplıdır. Kullanıcıların çoğu, normal giydikleri bedene göre iki ila üç beden büyük seçti.",
+        "Özellikle erkekler bedeni cömertçe büyütmeli: Normalde L giyen bir erkek XL tişörtü çok dar buldu ve bir dahaki sefere 3XL seçerdi.",
+        "Vücuda oturan bir kalıp mı seviyorsunuz? Normal bedeninizin bir büyüğü, gün boyu rahat kalan sıkı bir kalıp verir.",
+        "Çoraplar: ayak uzunluğuna göre seçin. Ayağınız bir bedenin üst yarısındaysa bir büyük bedeni alın.",
+        "Hâlâ emin değil misiniz? Ölçülerinizi sipariş talebinizle birlikte gönderin, size yardımcı olalım.",
+      ],
+    },
     headers: {
       size: "Beden",
       uk: "UK ayakkabı",

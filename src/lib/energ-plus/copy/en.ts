@@ -656,6 +656,17 @@ export const en: EnergCopy = {
     shirtTitle: "Power Shirt",
     shirtHow: "Lay a t-shirt that fits you well flat and measure straight across the chest, armpit to armpit. ECentra's shirts use UK sizing and run small, so most people, and men in particular, go one or two sizes up.",
     between: "Between two sizes? For a closer, more supportive feel choose the smaller size; for a relaxed fit, the larger one.",
+    wearers: {
+      title: "What wearers say about the fit",
+      lead: "Early feedback from our first wearers in the USA and Canada. Use it together with the charts above.",
+      items: [
+        "Power Shirt and Power Pants run small. Compared with their usual clothing size, most wearers went up two to three sizes.",
+        "Men in particular size up generously: a man who usually wears L found the XL shirt far too snug and would choose 3XL next time.",
+        "Like it close? One size up from your usual gives a snug fit that still feels comfortable all day.",
+        "Socks: go by foot length. If your foot sits in the upper half of a size, choose the next size up.",
+        "Still unsure? Send us your measurements with the order request and we'll advise.",
+      ],
+    },
     headers: {
       size: "Size",
       uk: "UK shoe",

@@ -656,6 +656,17 @@ export const lv: EnergCopy = {
     shirtTitle: "Power Shirt",
     shirtHow: "Izklājiet labi piegulošu T-kreklu un izmēriet taisni pāri krūtīm – no paduses līdz padusei. Krekliem ir UK izmēri, kas ir mazāki, tāpēc vairums, īpaši vīrieši, ņem vienu vai divus izmērus lielāku.",
     between: "Starp diviem izmēriem? Ciešākai, atbalstošākai sajūtai izvēlieties mazāko izmēru, brīvākam piegulumam – lielāko.",
+    wearers: {
+      title: "Ko valkātāji saka par piegulumu",
+      lead: "Pirmās atsauksmes no mūsu pirmajiem valkātājiem ASV un Kanādā. Izmantojiet tās kopā ar tabulām augstāk.",
+      items: [
+        "Power Shirt un Power Pants ir mazāki. Salīdzinot ar savu ierasto apģērba izmēru, vairums izvēlējās divus līdz trīs izmērus lielāku.",
+        "Īpaši vīriešiem vērts ņemt krietni lielāku: vīrietis, kurš parasti valkā L, XL kreklu atzina par pārāk ciešu un nākamreiz izvēlētos 3XL.",
+        "Patīk cieši pieguļošs? Viens izmērs virs ierastā dod ciešu piegulumu, kas visu dienu paliek ērts.",
+        "Zeķes: izvēlieties pēc pēdas garuma. Ja pēda ir izmēra augšējā pusē, ņemiet nākamo izmēru.",
+        "Joprojām šaubāties? Atsūtiet mums savus izmērus kopā ar pasūtījuma pieprasījumu, un mēs ieteiksim.",
+      ],
+    },
     headers: {
       size: "Izmērs",
       uk: "UK apavu izmērs",

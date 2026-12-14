@@ -108,6 +108,26 @@ export default async function EnergSizeGuidePage({ params }: Props) {
           </Container>
         </LivingSection>
       ))}
+      <section aria-labelledby="wearers-h" className="py-14 sm:py-20">
+        <Container className="max-w-[860px]">
+          <Reveal>
+            <h2 id="wearers-h" className="energ-display text-[clamp(1.9rem,3.6vw,3rem)] text-[var(--e-ink)]">
+              {s.wearers.title}
+            </h2>
+            <p className="mt-4 text-[1.04rem] leading-[1.7] text-[var(--e-graphite)]">{s.wearers.lead}</p>
+            <ul className="mt-7 grid gap-3">
+              {s.wearers.items.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-[18px] bg-white/90 px-5 py-4 text-[1rem] leading-[1.65] text-[var(--e-ink)] shadow-[0_20px_40px_-34px_rgba(23,38,31,0.45)]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Container>
+      </section>
       <section className="relative isolate overflow-hidden text-white">
         <ParallaxImage src={ENERG_LIFESTYLE.parkWalk} alt="" sizes="(max-width: 1023px) 300vw, 100vw" className="absolute inset-0 -z-20" />
         <div aria-hidden className="hero-scrim absolute inset-0 -z-10" />
