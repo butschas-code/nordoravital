@@ -77,6 +77,9 @@ function ContentEN() {
         This website uses cookies. For full details of the cookies we use and how to manage them, please see our{" "}
         <Link href="/cookie-policy">Cookie Policy</Link>.
       </p>
+      <p>
+        <strong>Meta Pixel (enerG+ pages only).</strong> If you choose &ldquo;Accept all&rdquo; in the cookie banner, the enerG+ pages load the Meta Pixel of Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Ireland. It sends Meta your IP address, browser details, the pages you view and whether you sent an order request (without the contents of the form), so we can measure and target our Facebook and Instagram adverts. We and Meta are joint controllers for collecting and transmitting this data (Art. 26 GDPR); Meta may process it in the USA under the EU&ndash;US Data Privacy Framework. Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time via &ldquo;Cookie settings&rdquo; in the footer. Further information: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta privacy policy</a>.
+      </p>
 
       <h2>8. Your Rights</h2>
       <p>Under the GDPR you have the right to:</p>
@@ -179,6 +182,9 @@ function ContentDE() {
         Diese Website verwendet Cookies. Einzelheiten entnehmen Sie bitte unserer{" "}
         <Link href="/cookie-policy">Cookie-Richtlinie</Link>.
       </p>
+      <p>
+        <strong>Meta-Pixel (nur enerG+-Seiten).</strong> Wenn Sie im Cookie-Banner &bdquo;Alle akzeptieren&ldquo; wählen, laden die enerG+-Seiten das Meta-Pixel der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland. Dabei erhält Meta Ihre IP-Adresse, Browserangaben, die aufgerufenen Seiten und die Information, ob Sie eine Bestellanfrage gesendet haben (ohne Formularinhalte), damit wir unsere Werbung auf Facebook und Instagram messen und ausspielen können. Für Erhebung und Übermittlung sind wir und Meta gemeinsam verantwortlich (Art. 26 DSGVO); Meta kann die Daten auf Grundlage des EU-US Data Privacy Framework in den USA verarbeiten. Rechtsgrundlage ist Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die Sie jederzeit über &bdquo;Cookie-Einstellungen&ldquo; im Footer widerrufen können. Weitere Informationen: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Meta</a>.
+      </p>
 
       <h2>8. Ihre Rechte</h2>
       <p>Gemäß DSGVO haben Sie das Recht auf:</p>
@@ -279,6 +285,9 @@ function ContentLV() {
         Šī vietne izmanto sīkdatnes. Sīkāku informāciju skatiet mūsu{" "}
         <Link href="/cookie-policy">Sīkdatņu politikā</Link>.
       </p>
+      <p>
+        <strong>Meta pikselis (tikai enerG+ lapās).</strong> Ja sīkdatņu paziņojumā izvēlaties &bdquo;Pieņemt visas&ldquo;, enerG+ lapas ielādē Meta Platforms Ireland Ltd. (Merrion Road, Dublina 4, Īrija) Meta pikseli. Meta saņem jūsu IP adresi, pārlūka datus, skatītās lapas un informāciju par to, vai nosūtījāt pasūtījuma pieprasījumu (bez veidlapas satura), lai mēs varētu novērtēt un mērķēt savas reklāmas Facebook un Instagram. Par šo datu vākšanu un nodošanu mēs un Meta esam kopīgi pārziņi (VDAR 26. pants); Meta var tos apstrādāt ASV saskaņā ar ES&ndash;ASV datu privātuma regulējumu. Juridiskais pamats ir jūsu piekrišana (VDAR 6. panta 1. punkta a) apakšpunkts), kuru varat jebkurā laikā atsaukt kājenē sadaļā &bdquo;Sīkdatņu iestatījumi&ldquo;. Vairāk informācijas: <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta privātuma politika</a>.
+      </p>
 
       <h2>8. Jūsu tiesības</h2>
       <p>Saskaņā ar VDAR jums ir tiesības uz:</p>
@@ -327,9 +336,9 @@ function ContentLV() {
 /* ── Page ─────────────────────────────────────────────────────────────────── */
 
 const meta = {
-  en: { title: "Privacy Policy", subtitle: "Last updated: April 2026" },
-  de: { title: "Datenschutzerklärung", subtitle: "Stand: April 2026" },
-  lv: { title: "Privātuma politika", subtitle: "Pēdējo reizi atjaunināts: 2026. gada aprīlī" },
+  en: { title: "Privacy Policy", subtitle: "Last updated: December 2026" },
+  de: { title: "Datenschutzerklärung", subtitle: "Stand: Dezember 2026" },
+  lv: { title: "Privātuma politika", subtitle: "Pēdējo reizi atjaunināts: 2026. gada decembrī" },
 } as const;
 
 export default async function PrivacyPage({ params }: Props) {

@@ -26,6 +26,8 @@ export const envSchema = z
     NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN: optionalString,
     // The CSP allows this origin (src/lib/security-headers.ts).
     NEXT_PUBLIC_POSTHOG_HOST: optionalString.pipe(z.url({ protocol: /^https$/ }).optional()),
+    // Meta Pixel for the enerG+ pages; loads only after "Accept all" (src/components/energ-plus/meta-pixel.tsx).
+    NEXT_PUBLIC_META_PIXEL_ID: optionalString.pipe(z.string().regex(/^\d{10,20}$/, "must be the numeric Pixel ID").optional()),
     VERCEL_ENV: optionalString,
   });
 

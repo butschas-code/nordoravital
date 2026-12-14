@@ -10,15 +10,15 @@ type Props = { params: Promise<{ locale: string }> };
 const metaByLocale = {
   en: {
     title: "Cookie Policy | Nordora Vital",
-    description: "How the Nordora Vital website uses strictly necessary, functional and analytics cookies, how long each lasts, and why we never use cookies for advertising.",
+    description: "How the Nordora Vital website uses strictly necessary, functional and analytics cookies, how long each lasts, and the Meta Pixel used with your consent on the enerG+ pages.",
   },
   de: {
     title: "Cookie-Richtlinie | Nordora Vital",
-    description: "Wie die Nordora-Vital-Website notwendige, funktionale und Analyse-Cookies nutzt, wie lange sie gespeichert werden und warum wir keine Werbe-Cookies einsetzen.",
+    description: "Wie die Nordora-Vital-Website notwendige, funktionale und Analyse-Cookies nutzt, wie lange sie gespeichert werden und wie wir das Meta-Pixel mit Ihrer Einwilligung auf den enerG+-Seiten nutzen.",
   },
   lv: {
     title: "Sīkdatņu politika | Nordora Vital",
-    description: "Kā Nordora Vital vietne izmanto obligāti nepieciešamās, funkcionālās un analītikas sīkdatnes, cik ilgi tās glabājas un kāpēc tās neizmantojam reklāmai.",
+    description: "Kā Nordora Vital vietne izmanto obligāti nepieciešamās, funkcionālās un analītikas sīkdatnes, cik ilgi tās glabājas un kā ar jūsu piekrišanu enerG+ lapās izmantojam Meta pikseli.",
   },
   ru: {
     title: `${russianLegalMeta["cookie-policy"].title} | Nordora Vital`,
@@ -50,7 +50,7 @@ function ContentEN() {
         <li>Understand how visitors interact with the Website, so we can improve it</li>
       </ul>
       <p>
-        We do not use cookies for advertising, remarketing, or cross-site tracking.
+        On the enerG+ pages, and only if you choose &ldquo;Accept all&rdquo;, we also use the Meta Pixel to measure our Facebook and Instagram advertising. We do not use advertising cookies anywhere else on the Website.
       </p>
 
       <h2>3. Types of Cookies We Use</h2>
@@ -92,6 +92,23 @@ function ContentEN() {
       </p>
       <p>
         If you opt out of analytics cookies, we will not be able to include your visit in our statistics, though your experience of the Website will not be affected.
+      </p>
+
+      <h3>Marketing Cookies (Meta Pixel)</h3>
+      <p>
+        On the enerG+ pages (nordoravital.com/energ-plus) we use the Meta Pixel of Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Ireland, but only after you choose &ldquo;Accept all&rdquo;. It records page views, which enerG+ product pages you open and whether you send an order request, so we can measure and improve our adverts on Facebook and Instagram and show them to people with similar interests. Meta can link this information to your Facebook or Instagram account and may process it in the USA; Meta is certified under the EU&ndash;US Data Privacy Framework. For collecting and transmitting the data we and Meta are joint controllers (Art. 26 GDPR); Meta&apos;s further processing is governed by its own <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">privacy policy</a>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>_fbp</code></td><td>Recognises your browser for Meta advertising measurement</td><td>90 days</td></tr>
+          <tr><td><code>_fbc</code></td><td>Stores the click ID when you arrive from a Facebook or Instagram ad</td><td>90 days</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Legal basis: your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time with &ldquo;Cookie settings&rdquo; in the footer by choosing &ldquo;Essential only&rdquo;; the pixel then stops and its cookies are deleted.
       </p>
 
       <h2>4. Third-Party Cookies</h2>
@@ -144,7 +161,7 @@ function ContentDE() {
         <li>zu verstehen, wie Besucher mit der Website interagieren, und die Website zu verbessern</li>
       </ul>
       <p>
-        Wir verwenden keine Cookies für Werbung, Remarketing oder Website-übergreifendes Tracking.
+        Auf den enerG+-Seiten nutzen wir, nur wenn Sie &bdquo;Alle akzeptieren&ldquo; wählen, zusätzlich das Meta-Pixel, um unsere Werbung auf Facebook und Instagram zu messen. Auf allen übrigen Seiten setzen wir keine Werbe-Cookies ein.
       </p>
 
       <h2>3. Arten der verwendeten Cookies</h2>
@@ -183,6 +200,23 @@ function ContentDE() {
       <h3>Analytische Cookies</h3>
       <p>
         Wenn Analysetools auf dieser Website aktiv sind, können sie Cookies setzen, die uns helfen, Besuche zu zählen, Zugriffsquellen zu verstehen und die Nutzung einzelner Seiten zu messen. Alle Daten werden aggregiert erhoben und identifizieren keine Einzelpersonen.
+      </p>
+
+      <h3>Marketing-Cookies (Meta-Pixel)</h3>
+      <p>
+        Auf den enerG+-Seiten (nordoravital.com/energ-plus) setzen wir das Meta-Pixel der Meta Platforms Ireland Ltd., Merrion Road, Dublin 4, Irland, ein, jedoch erst, nachdem Sie &bdquo;Alle akzeptieren&ldquo; gewählt haben. Es erfasst Seitenaufrufe, welche enerG+-Produktseiten Sie öffnen und ob Sie eine Bestellanfrage senden. So können wir unsere Werbung auf Facebook und Instagram messen, verbessern und Menschen mit ähnlichen Interessen zeigen. Meta kann diese Informationen mit Ihrem Facebook- oder Instagram-Konto verknüpfen und sie auch in den USA verarbeiten; Meta ist nach dem EU-US Data Privacy Framework zertifiziert. Für die Erhebung und Übermittlung der Daten sind wir und Meta gemeinsam verantwortlich (Art. 26 DSGVO); für die weitere Verarbeitung durch Meta gilt deren <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie</a>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Zweck</th><th>Dauer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>_fbp</code></td><td>Erkennt Ihren Browser für die Werbemessung von Meta</td><td>90 Tage</td></tr>
+          <tr><td><code>_fbc</code></td><td>Speichert die Klick-ID, wenn Sie über eine Facebook- oder Instagram-Anzeige kommen</td><td>90 Tage</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Sie können sie jederzeit über &bdquo;Cookie-Einstellungen&ldquo; im Footer mit &bdquo;Nur unbedingt erforderlich&ldquo; widerrufen; das Pixel wird dann gestoppt und seine Cookies werden gelöscht.
       </p>
 
       <h2>4. Drittanbieter-Cookies</h2>
@@ -230,7 +264,7 @@ function ContentLV() {
         <li>izprastu, kā apmeklētāji mijiedarbojas ar vietni, un uzlabotu to</li>
       </ul>
       <p>
-        Mēs neizmantojam sīkdatnes reklāmai, atkārtotai mērķauditorijas sasniegšanai vai izsekošanai dažādās vietnēs.
+        enerG+ lapās, un tikai tad, ja izvēlaties &bdquo;Pieņemt visas&ldquo;, mēs izmantojam arī Meta pikseli, lai novērtētu savu reklāmu Facebook un Instagram. Citur vietnē reklāmas sīkdatnes neizmantojam.
       </p>
 
       <h2>3. Mūsu izmantotās sīkdatņu veidi</h2>
@@ -271,6 +305,23 @@ function ContentLV() {
         Ja vietnē ir aktīvi analītikas rīki, tie var iestatīt sīkdatnes, kas palīdz mums skaitīt apmeklējumus, izprast trafika avotus un novērtēt atsevišķu lapu izmantošanu. Visi dati tiek apkopoti agregētā veidā un neidentificē atsevišķas personas.
       </p>
 
+      <h3>Mārketinga sīkdatnes (Meta pikselis)</h3>
+      <p>
+        enerG+ lapās (nordoravital.com/energ-plus) mēs izmantojam Meta Platforms Ireland Ltd. (Merrion Road, Dublina 4, Īrija) Meta pikseli, taču tikai pēc tam, kad esat izvēlējies &bdquo;Pieņemt visas&ldquo;. Tas reģistrē lapu skatījumus, kuras enerG+ produktu lapas atverat un vai nosūtāt pasūtījuma pieprasījumu, lai mēs varētu novērtēt un uzlabot savas reklāmas Facebook un Instagram un rādīt tās cilvēkiem ar līdzīgām interesēm. Meta var sasaistīt šo informāciju ar jūsu Facebook vai Instagram kontu un apstrādāt to arī ASV; Meta ir sertificēta saskaņā ar ES&ndash;ASV datu privātuma regulējumu. Par datu vākšanu un nodošanu mēs un Meta esam kopīgi pārziņi (VDAR 26. pants); turpmāko apstrādi Meta veic saskaņā ar savu <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">privātuma politiku</a>.
+      </p>
+      <table>
+        <thead>
+          <tr><th>Nosaukums</th><th>Mērķis</th><th>Ilgums</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>_fbp</code></td><td>Atpazīst jūsu pārlūku Meta reklāmu novērtēšanai</td><td>90 dienas</td></tr>
+          <tr><td><code>_fbc</code></td><td>Saglabā klikšķa ID, ja ierodaties no Facebook vai Instagram reklāmas</td><td>90 dienas</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Juridiskais pamats: jūsu piekrišana (VDAR 6. panta 1. punkta a) apakšpunkts). To var jebkurā laikā atsaukt, kājenē izvēloties &bdquo;Sīkdatņu iestatījumi&ldquo; un pēc tam &bdquo;Tikai nepieciešamās&ldquo;; pikselis tiek apturēts un tā sīkdatnes izdzēstas.
+      </p>
+
       <h2>4. Trešo pušu sīkdatnes</h2>
       <p>
         Ja vietnē ir integrēti trešo pušu pakalpojumi (piemēram, iegultās kartes vai sociālo tīklu logrīki), to nodrošinātāji var iestatīt savas sīkdatnes saskaņā ar savām politikām. Mums nav kontroles pār trešo pušu sīkdatnēm. Lūdzu, skatiet attiecīgā trešās puses privātuma un sīkdatņu politiku.
@@ -303,9 +354,9 @@ function ContentLV() {
 /* ── Page ─────────────────────────────────────────────────────────────────── */
 
 const pageMeta = {
-  en: { title: "Cookie Policy", subtitle: "Last updated: April 2026" },
-  de: { title: "Cookie-Richtlinie", subtitle: "Stand: April 2026" },
-  lv: { title: "Sīkdatņu politika", subtitle: "Pēdējo reizi atjaunināts: 2026. gada aprīlī" },
+  en: { title: "Cookie Policy", subtitle: "Last updated: December 2026" },
+  de: { title: "Cookie-Richtlinie", subtitle: "Stand: Dezember 2026" },
+  lv: { title: "Sīkdatņu politika", subtitle: "Pēdējo reizi atjaunināts: 2026. gada decembrī" },
 } as const;
 
 export default async function CookiePolicyPage({ params }: Props) {

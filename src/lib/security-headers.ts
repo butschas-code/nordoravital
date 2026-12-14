@@ -15,23 +15,27 @@ export function posthogOrigins(host: string | undefined): string[] {
   return match ? [origin, `https://${match[1]}-assets.i.posthog.com`] : [origin];
 }
 
+/** Meta Pixel: script from connect.facebook.net, events sent to www.facebook.com (fetch and image beacon). */
+export const META_PIXEL_SCRIPT = "https://connect.facebook.net";
+export const META_PIXEL_ENDPOINT = "https://www.facebook.com";
+
 export function contentSecurityPolicy(
   isDev: boolean,
   posthogHost = process.env.NEXT_PUBLIC_POSTHOG_HOST,
 ): string {
   const posthog = posthogOrigins(posthogHost);
-  const scriptSrc = ["'self'", "'unsafe-inline'", ...posthog];
+  const scriptSrc = ["'self'", "'unsafe-inline'", ...posthog, META_PIXEL_SCRIPT];
   // Vercel Analytics serves its script from the CDN outside a Vercel deployment.
   if (isDev) scriptSrc.push("'unsafe-eval'", "https://va.vercel-scripts.com");
 
-  const connectSrc = ["'self'", ...posthog];
+  const connectSrc = ["'self'", ...posthog, META_PIXEL_ENDPOINT, META_PIXEL_SCRIPT];
   if (isDev) connectSrc.push("ws:", "https://va.vercel-scripts.com");
 
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     "script-src": scriptSrc,
     "style-src": ["'self'", "'unsafe-inline'"],
-    "img-src": ["'self'", "data:", "blob:"],
+    "img-src": ["'self'", "data:", "blob:", META_PIXEL_ENDPOINT],
     "font-src": ["'self'", "data:"],
     "media-src": ["'self'"],
     "connect-src": connectSrc,

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackPixel } from "@/lib/meta-pixel";
 import { useSearchParams } from "next/navigation";
 import { useId, useMemo, useState, type ComponentProps, type FormEvent } from "react";
 import {
@@ -129,6 +130,13 @@ export function EnergOrderForm({
         body: JSON.stringify(payload),
       });
       setStatus(response.ok ? "success" : "error");
+      if (response.ok) {
+        trackPixel("Lead", {
+          content_category: "enerG+",
+          content_ids: items.map((i) => i.product),
+          ...(totalMyr ? { value: Math.round(myrToEur(totalMyr, rate) * 100) / 100, currency: "EUR" } : {}),
+        });
+      }
     } catch {
       setStatus("error");
     }
