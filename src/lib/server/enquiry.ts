@@ -10,6 +10,7 @@ import {
   PARTNER_CONFIRM,
   teamEmailHtml,
 } from "./email-templates";
+import { parseEurAmount, recordOrbitLead, type OrbitEnergLead } from "./orbit-crm";
 import { sendEmail, type EmailMessage } from "./send-email";
 
 const name = z.string().trim().min(2).max(120);
@@ -300,6 +301,57 @@ export function energMemberEmail(data: EnergMember, from: string, to: string): E
   };
 }
 
+const MEMBER_STATUS: Record<EnergOrder["memberStatus"], string> = {
+  none: "Not a member",
+  member: "Already a member",
+  join: "Wants to join",
+};
+
+/** The order as an Orbit CRM lead under Nordora Vital. */
+export function energOrderCrmLead(data: EnergOrder): OrbitEnergLead {
+  const lines = [...itemLines(data)];
+  if (data.estimateEur) lines.push(`Indicative total: ${data.estimateEur}`);
+  lines.push("", `ECentra membership: ${MEMBER_STATUS[data.memberStatus]}`);
+  if (data.memberId) lines.push(`Member ID: ${data.memberId}`);
+  if (data.message) lines.push("", `Message: ${data.message}`);
+  return {
+    kind: "energ-order",
+    firstName: data.firstName,
+    lastName: data.lastName,
+    email: data.email,
+    phone: data.phone,
+    country: data.country,
+    address: data.address,
+    locale: data.locale,
+    summary: lines.join("\n"),
+    estimatedValueEur: parseEurAmount(data.estimateEur),
+    details: {
+      member_status: data.memberStatus,
+      ...(data.memberId ? { member_id: data.memberId } : {}),
+      item_count: data.items.reduce((n, i) => n + i.quantity, 0),
+    },
+  };
+}
+
+/** The membership request as an Orbit CRM lead under Nordora Vital. */
+export function energMemberCrmLead(data: EnergMember): OrbitEnergLead {
+  const lines = [`Interest: ${INTEREST[data.interest]}`, `Call language: ${data.language.toUpperCase()}`];
+  if (data.birthYear) lines.push(`Year of birth: ${data.birthYear}`);
+  if (data.message) lines.push("", `Message: ${data.message}`);
+  return {
+    kind: "energ-member",
+    firstName: data.firstName,
+    lastName: data.lastName,
+    email: data.email,
+    phone: data.phone,
+    country: data.country,
+    city: data.city,
+    locale: data.locale,
+    summary: lines.join("\n"),
+    details: { interest: data.interest, call_language: data.language },
+  };
+}
+
 export type EnquiryDeps = {
   env: Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
@@ -320,6 +372,7 @@ export async function handleEnquiry<T>(
     schema,
     toEmail,
     confirmEmail,
+    crmLead,
     deps,
   }: {
     kind: "contact" | "booking" | "energ-order" | "energ-member";
@@ -327,6 +380,8 @@ export async function handleEnquiry<T>(
     toEmail: (data: T, from: string, to: string) => EmailMessage;
     /** Optional confirmation to the sender. Its failure never fails the request. */
     confirmEmail?: (data: T, from: string, inbox: string) => EmailMessage;
+    /** Optional Orbit CRM lead. Recorded alongside the email; its failure never fails the request. */
+    crmLead?: (data: T) => OrbitEnergLead;
     deps: EnquiryDeps;
   },
 ): Promise<Response> {
@@ -349,18 +404,28 @@ export async function handleEnquiry<T>(
     // Field paths only: issue messages never carry the submitted values.
     const fields = parsed.error.issues.map((i) => i.path.join(".")).join(",");
     logEvent("warn", `${kind}.invalid`, { fields });
-    return json({ ok: false, error: "invalid_payload" }, 400);
+    // Top-level field names (never values), so the form can point at the field to fix.
+    const invalid = [...new Set(parsed.error.issues.map((i) => String(i.path[0] ?? "")).filter(Boolean))];
+    return json({ ok: false, error: "invalid_payload", fields: invalid }, 400);
   }
 
   const { env } = deps;
+
+  // Started now so the CRM records the request even if the email step fails.
+  const crm = crmLead ? recordCrm(kind, crmLead(parsed.data), deps) : Promise.resolve(false);
+  const done = async (res: Response) => {
+    await crm;
+    return res;
+  };
+
   const apiKey = env.RESEND_API_KEY;
   if (!apiKey) {
     if (env.NODE_ENV === "development") {
       logEvent("info", `${kind}.dev_not_sent`);
-      return json({ ok: true, dev: true });
+      return done(json({ ok: true, dev: true }));
     }
     logEvent("error", `${kind}.email_not_configured`);
-    return json({ ok: false, error: "email_not_configured" }, 503);
+    return done(json({ ok: false, error: "email_not_configured" }, 503));
   }
 
   const to = env.CONTACT_EMAIL_TO || "info@nordoravital.com";
@@ -371,7 +436,9 @@ export async function handleEnquiry<T>(
   });
   if (!result.ok) {
     logEvent("error", `${kind}.email_failed`, { reason: result.reason, status: result.status });
-    return json({ ok: false, error: "email_failed" }, 502);
+    // The request is safe in Orbit CRM: tell the sender it arrived instead of asking them to retry.
+    if (await crm) return json({ ok: true, delivered: "crm" });
+    return done(json({ ok: false, error: "email_failed" }, 502));
   }
 
   logEvent("info", `${kind}.sent`);
@@ -385,7 +452,16 @@ export async function handleEnquiry<T>(
     else logEvent("warn", `${kind}.confirmation_failed`, { reason: confirmed.reason, status: confirmed.status });
   }
 
-  return json({ ok: true });
+  return done(json({ ok: true }));
+}
+
+/** True once the lead is stored in Orbit CRM. */
+async function recordCrm(kind: string, lead: OrbitEnergLead, deps: EnquiryDeps): Promise<boolean> {
+  const result = await recordOrbitLead(lead, { env: deps.env, fetchImpl: deps.fetchImpl });
+  if (result.ok) logEvent("info", `${kind}.crm_recorded`);
+  else if (result.reason === "not_configured") logEvent("warn", `${kind}.crm_not_configured`);
+  else logEvent("error", `${kind}.crm_failed`, { reason: result.reason, status: result.status });
+  return result.ok;
 }
 
 /** 5 enquiries per IP per 10 minutes, per server instance. */

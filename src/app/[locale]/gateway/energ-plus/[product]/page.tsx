@@ -11,11 +11,12 @@ import {
   RateNote,
   SizeTable,
   energBtnBright,
+  PartnerBand,
   energBtnDark,
   energBtnGlass,
-  energBtnLight,
   energFocus,
 } from "@/components/energ-plus/energ-parts";
+import { EnergBuyBox } from "@/components/energ-plus/energ-buy-box";
 import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
 import { DiscMark } from "@/components/energ-plus/energ-story";
 import { CountUp, Magnetic } from "@/components/motion/living";
@@ -123,7 +124,9 @@ export default async function EnergProductPage({ params }: Props) {
   };
 
   const others = ENERG_PRODUCT_IDS.filter((p) => p !== id);
-  const orderHref = `${energHref(locale, ENERG_PATHS.order)}?product=${id}`;
+  const orderBase = energHref(locale, ENERG_PATHS.order);
+  // Straight to the form, with the product pre-selected.
+  const orderHref = `${orderBase}?product=${id}#order-form`;
   const story = getEnergStory(locale);
   // Every photograph appears once per page; wide heroes and bands use landscape images only.
   const L_ = ENERG_LIFESTYLE;
@@ -184,6 +187,7 @@ export default async function EnergProductPage({ params }: Props) {
         <a href="#p-details" className={energBtnGlass}>
           {copy.ui.explore}
         </a>
+        <p className="basis-full text-[0.9rem] text-white/80">{copy.ui.noPayment}</p>
       </EnergHero>
 
       {/* Gallery and details */}
@@ -269,43 +273,30 @@ export default async function EnergProductPage({ params }: Props) {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href={orderHref} className={energBtnDark}>
-                  {copy.ui.orderThis} <Arrow />
-                </a>
-                <a
-                  href={energHref(locale, ENERG_PATHS.membership)}
-                  className={energBtnLight}
-                >
-                  {copy.ui.memberCta}
-                </a>
+              <div className="mt-8">
+                <EnergBuyBox
+                  productId={id}
+                  variants={product.variants.map((v) => ({
+                    id: v.id,
+                    label: copy.colours[v.colour],
+                    swatch: COLOUR_SWATCH[v.colour],
+                  }))}
+                  sizes={product.sizes}
+                  orderBase={orderBase}
+                  labels={{
+                    colour: copy.order.form.colour,
+                    size: copy.order.form.size,
+                    notSure: copy.ui.notSure,
+                    notSureValue: copy.order.form.sizeUnsureValue,
+                    order: copy.ui.orderThis,
+                    noPayment: copy.ui.noPayment,
+                    sizeGuide: copy.ui.sizeGuide,
+                    sizeGuideHref: energHref(locale, ENERG_PATHS.sizes),
+                  }}
+                />
               </div>
 
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[var(--e-line)] pt-6 text-[0.92rem]">
-                <div>
-                  <dt className="text-[var(--e-muted)]">{copy.ui.colours}</dt>
-                  <dd className="mt-1 flex flex-wrap items-center gap-2 text-[var(--e-ink)]">
-                    {product.variants.map((v) => (
-                      <span
-                        key={v.id}
-                        className="inline-flex items-center gap-1.5"
-                      >
-                        <span
-                          aria-hidden
-                          className="h-3 w-3 rounded-full border border-black/10"
-                          style={{ background: COLOUR_SWATCH[v.colour] }}
-                        />
-                        {copy.colours[v.colour]}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--e-muted)]">{copy.ui.sizes}</dt>
-                  <dd className="mt-1 text-[var(--e-ink)]">
-                    {product.sizes.join(" · ")}
-                  </dd>
-                </div>
                 <div>
                   <dt className="text-[var(--e-muted)]">{copy.ui.discs}</dt>
                   <dd className="mt-1 flex items-center gap-2 text-[var(--e-ink)]">
@@ -494,6 +485,12 @@ export default async function EnergProductPage({ params }: Props) {
               <div className="mt-6">
                 <SizeTable kind={SIZE_KIND[id]} copy={copy} />
               </div>
+              {/* Fit advice beside the table: worn pieces can't be returned, so the size has to be right first time. */}
+              <div className="mt-4 space-y-2 text-[0.95rem] leading-[1.65] text-[var(--e-muted)]">
+                {SIZE_KIND[id] === "shirt" ? <p className="font-medium text-[var(--e-ink)]">{copy.sizes.shirtHow}</p> : null}
+                <p>{copy.sizes.between}</p>
+                <p>{copy.sizes.lead}</p>
+              </div>
               <a
                 href={energHref(locale, ENERG_PATHS.sizes)}
                 className={`mt-5 inline-flex min-h-11 items-center gap-2 font-semibold text-[var(--e-celadon-deep)] underline-offset-4 hover:underline ${energFocus}`}
@@ -504,6 +501,8 @@ export default async function EnergProductPage({ params }: Props) {
           </div>
         </Container>
       </section>
+
+      <PartnerBand copy={copy} locale={locale} id="p-partner" />
 
       {/* FAQ */}
       <LivingSection

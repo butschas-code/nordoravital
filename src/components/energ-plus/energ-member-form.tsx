@@ -1,13 +1,16 @@
 "use client";
 
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { captureEvent } from "@/components/posthog-analytics";
+import { isValidEmail } from "@/lib/email-check";
+import { trackPixel } from "@/lib/meta-pixel";
 import type { MemberFormCopy } from "@/lib/energ-plus/copy/types";
 import { energFocus } from "./energ-parts";
 import { errorClass, inputClass, labelClass } from "./energ-order-form";
 
 type Interest = "prices" | "business" | "unsure";
 type Field = "firstName" | "lastName" | "email" | "phone" | "country" | "consent";
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const FIELD_ORDER: Field[] = ["firstName", "lastName", "email", "phone", "country", "consent"];
 const LANGS = ["en", "lv", "de", "tr"] as const;
 const LANG_NAMES: Record<(typeof LANGS)[number], string> = {
   en: "English",
@@ -45,16 +48,31 @@ export function EnergMemberForm({
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [website, setWebsite] = useState("");
+  const successRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (status !== "success" || !successRef.current) return;
+    successRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
+    successRef.current.focus({ preventScroll: true });
+  }, [status]);
+
+  function showFirstError(found: Partial<Record<Field, string>>) {
+    const first = FIELD_ORDER.find((f) => found[f]);
+    const target = first ? document.getElementById(id(first)) : null;
+    target?.scrollIntoView({ block: "center", behavior: "smooth" });
+    target?.focus({ preventScroll: true });
+  }
 
   function validate() {
     const next: Partial<Record<Field, string>> = {};
     if (!form.firstName.trim()) next.firstName = copy.errors.firstName;
     if (!form.lastName.trim()) next.lastName = copy.errors.lastName;
-    if (!EMAIL.test(form.email.trim())) next.email = copy.errors.email;
+    if (!isValidEmail(form.email)) next.email = copy.errors.email;
     if (form.phone.trim().length < 5) next.phone = copy.required;
     if (form.country.trim().length < 2) next.country = copy.errors.country;
     if (!consent) next.consent = copy.errors.consent;
     setErrors(next);
+    showFirstError(next);
     return Object.keys(next).length === 0;
   }
 
@@ -83,7 +101,25 @@ export function EnergMemberForm({
           consent: true,
         }),
       });
-      setStatus(response.ok ? "success" : "error");
+      if (response.ok) {
+        trackPixel("Lead", { content_category: "enerG+ partner" });
+        captureEvent("energ_member_submitted", { interest, call_language: language, locale });
+        setStatus("success");
+        return;
+      }
+      const body: { fields?: string[] } = await response.json().catch(() => ({}));
+      const server: Partial<Record<Field, string>> = {};
+      for (const f of body.fields ?? []) {
+        if (f === "phone") server.phone = copy.required;
+        else if (f in copy.errors && f !== "items") server[f as Field] = copy.errors[f as keyof typeof copy.errors];
+      }
+      if (Object.keys(server).length > 0) {
+        setErrors(server);
+        setStatus("idle");
+        showFirstError(server);
+        return;
+      }
+      setStatus("error");
     } catch {
       setStatus("error");
     }
@@ -92,7 +128,9 @@ export function EnergMemberForm({
   if (status === "success") {
     return (
       <div role="status" className="rounded-[20px] border border-[var(--e-line)] bg-[var(--e-celadon-wash)] p-8">
-        <p className="font-heading text-[1.4rem] font-bold text-[var(--e-ink)]">{copy.successTitle}</p>
+        <p ref={successRef} tabIndex={-1} className="font-heading text-[1.4rem] font-bold text-[var(--e-ink)] focus:outline-none">
+          {copy.successTitle}
+        </p>
         <p className="mt-3 max-w-[60ch] text-[1rem] leading-relaxed text-[var(--e-muted)]">{copy.successBody}</p>
       </div>
     );
@@ -225,6 +263,7 @@ export function EnergMemberForm({
       <div>
         <label className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-[var(--e-ink)]">
           <input
+            id={id("consent")}
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}

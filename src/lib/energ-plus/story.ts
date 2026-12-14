@@ -12,6 +12,10 @@ export type EnergStory = {
     primaryCta: string;
     fromLabel: string;
     pieces: string;
+    /** Second hero button, to the range. */
+    secondaryCta: string;
+    /** Reassurance line under the hero buttons. Placeholder: , e.g. "From approx. €35". */
+    note: string;
   };
   manifesto: { lines: string[]; body: string };
   fabric: { title: string; lead: string };
@@ -28,6 +32,8 @@ const en: EnergStory = {
     primaryCta: "Find your piece",
     fromLabel: "From",
     pieces: "Three pieces",
+    secondaryCta: "See the three pieces",
+    note: "Personal reply within one working day · No payment until you confirm",
   },
   manifesto: {
     lines: ["Warm. Light.", "Full of life."],
@@ -66,6 +72,8 @@ const lv: EnergStory = {
     primaryCta: "Atrodiet savu",
     fromLabel: "Cenas no",
     pieces: "Trīs apģērbi",
+    secondaryCta: "Apskatīt trīs apģērbus",
+    note: "Personīga atbilde vienas darba dienas laikā · Nekādu maksājumu, kamēr neapstiprināt",
   },
   manifesto: {
     lines: ["Silti. Viegli.", "Dzīvesprieka pilni."],
@@ -104,6 +112,8 @@ const de: EnergStory = {
     primaryCta: "Ihr Teil finden",
     fromLabel: "Preise ab",
     pieces: "Drei Teile",
+    secondaryCta: "Die drei Teile ansehen",
+    note: "Persönliche Antwort innerhalb eines Werktags · Keine Zahlung, bevor Sie bestätigen",
   },
   manifesto: {
     lines: ["Warm. Leicht.", "Voller Leben."],
@@ -142,6 +152,8 @@ const tr: EnergStory = {
     primaryCta: "Size uygun parçayı bulun",
     fromLabel: "Başlangıç fiyatı",
     pieces: "Üç parça",
+    secondaryCta: "Üç parçayı görün",
+    note: "Bir iş günü içinde kişisel yanıt · Onaylayana kadar ödeme yok",
   },
   manifesto: {
     lines: ["Sıcacık. Hafif.", "Hayat dolu."],

@@ -12,14 +12,16 @@ import { OG_LOCALE } from "@/lib/page-metadata";
 import { PRO_SHARE_IMAGE, getIndexableOrigin } from "@/lib/seo";
 
 const inter = Inter({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  // Preload only the Latin files; latin-ext and Cyrillic still load on demand (unicode-range).
+  subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
   weight: ["400", "500"],
 });
 
 const manrope = Manrope({
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  // Preload only the Latin files; latin-ext and Cyrillic still load on demand (unicode-range).
+  subsets: ["latin"],
   variable: "--font-manrope",
   display: "swap",
   weight: ["600", "700", "800"],

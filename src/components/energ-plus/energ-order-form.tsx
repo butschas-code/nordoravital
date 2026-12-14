@@ -1,8 +1,10 @@
 "use client";
 
+import { captureEvent } from "@/components/posthog-analytics";
+import { isValidEmail } from "@/lib/email-check";
 import { trackPixel } from "@/lib/meta-pixel";
 import { useSearchParams } from "next/navigation";
-import { useId, useMemo, useState, type ComponentProps, type FormEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type FormEvent } from "react";
 import {
   ENERG_PRODUCT_IDS,
   ENERG_PRODUCTS,
@@ -17,21 +19,23 @@ type Item = { key: number; product: EnergProductId | ""; variant: string; size: 
 type MemberStatus = "none" | "member" | "join";
 type Field = "firstName" | "lastName" | "email" | "country" | "consent" | "items";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export const inputClass = `mt-1.5 block w-full rounded-[12px] border border-[var(--e-line)] bg-white px-3.5 py-3 text-base text-[var(--e-ink)] transition-[border-color,box-shadow] placeholder:text-[var(--e-muted)]/70 focus:border-[var(--e-celadon-deep)] focus:outline-none focus:ring-[3px] focus:ring-[var(--e-celadon)]/35 aria-[invalid=true]:border-[#9b3d3d]`;
 export const labelClass = "block text-[0.9rem] font-medium text-[var(--e-ink)]";
 export const errorClass = "mt-1.5 text-[0.85rem] text-[#9b3d3d]";
 
+// Keys for added rows only. The first row always has key 0, so server and browser render the same ids.
 let nextKey = 1;
-const emptyItem = (product: EnergProductId | "" = ""): Item => ({
-  key: nextKey++,
+const emptyItem = (product: EnergProductId | "" = "", variant = "", size = "", key = nextKey++): Item => ({
+  key,
   product,
-  variant: product ? ENERG_PRODUCTS[product].variants[0].id : "",
-  size: "",
+  variant: product ? variant || ENERG_PRODUCTS[product].variants[0].id : "",
+  size: product ? size : "",
   quantity: 1,
   bundle: false,
 });
+
+/** Fields in on-screen order, so a failed submit can take the buyer to the first one to fix. */
+const FIELD_ORDER: Field[] = ["items", "firstName", "lastName", "email", "country", "consent"];
 
 export function EnergOrderForm({
   copy,
@@ -40,10 +44,16 @@ export function EnergOrderForm({
   locale,
   rate,
   privacyHref,
+  sizeGuideHref,
   initialProduct,
+  initialVariant,
+  initialSize,
 }: {
-  /** Pre-selected product, e.g. from `?product=` on links from product pages. */
+  /** Pre-selected product, colour and size, from `?product=&colour=&size=` on links from product pages. */
   initialProduct?: EnergProductId;
+  initialVariant?: string;
+  initialSize?: string;
+  sizeGuideHref: string;
   copy: OrderFormCopy;
   productNames: Record<EnergProductId, string>;
   colours: Record<EnergColourId, string>;
@@ -53,7 +63,7 @@ export function EnergOrderForm({
 }) {
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
-  const [items, setItems] = useState<Item[]>(() => [emptyItem(initialProduct ?? "")]);
+  const [items, setItems] = useState<Item[]>(() => [emptyItem(initialProduct ?? "", initialVariant, initialSize, 0)]);
   const [memberStatus, setMemberStatus] = useState<MemberStatus>("none");
   const [form, setForm] = useState({
     firstName: "",
@@ -69,6 +79,23 @@ export function EnergOrderForm({
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [website, setWebsite] = useState("");
+  const successRef = useRef<HTMLParagraphElement>(null);
+
+  // The form collapses into a short message: bring it into view and announce it.
+  useEffect(() => {
+    if (status !== "success" || !successRef.current) return;
+    successRef.current.scrollIntoView({ block: "center", behavior: "smooth" });
+    successRef.current.focus({ preventScroll: true });
+  }, [status]);
+
+  /** Scrolls to and focuses the first field with an error. */
+  function showFirstError(found: Partial<Record<Field, string>>) {
+    const first = FIELD_ORDER.find((f) => found[f]);
+    if (!first) return;
+    const target = document.getElementById(first === "items" ? id("items") : id(first));
+    target?.scrollIntoView({ block: "center", behavior: "smooth" });
+    (target?.querySelector<HTMLElement>("select, input") ?? target)?.focus({ preventScroll: true });
+  }
 
   const totalMyr = useMemo(
     () =>
@@ -89,11 +116,12 @@ export function EnergOrderForm({
     const next: Partial<Record<Field, string>> = {};
     if (!form.firstName.trim()) next.firstName = copy.errors.firstName;
     if (!form.lastName.trim()) next.lastName = copy.errors.lastName;
-    if (!EMAIL.test(form.email.trim())) next.email = copy.errors.email;
+    if (!isValidEmail(form.email)) next.email = copy.errors.email;
     if (form.country.trim().length < 2) next.country = copy.errors.country;
     if (!consent) next.consent = copy.errors.consent;
     if (items.some((i) => !i.product || !i.variant || !i.size)) next.items = copy.errors.items;
     setErrors(next);
+    showFirstError(next);
     return Object.keys(next).length === 0;
   }
 
@@ -129,14 +157,38 @@ export function EnergOrderForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      setStatus(response.ok ? "success" : "error");
       if (response.ok) {
+        const value = totalMyr ? Math.round(myrToEur(totalMyr, rate) * 100) / 100 : undefined;
         trackPixel("Lead", {
           content_category: "enerG+",
           content_ids: items.map((i) => i.product),
-          ...(totalMyr ? { value: Math.round(myrToEur(totalMyr, rate) * 100) / 100, currency: "EUR" } : {}),
+          ...(value ? { value, currency: "EUR" } : {}),
         });
+        captureEvent("energ_order_submitted", {
+          products: items.map((i) => i.product),
+          item_count: items.reduce((n, i) => n + i.quantity, 0),
+          size_unsure: items.some((i) => i.size === copy.sizeUnsureValue),
+          member_status: memberStatus,
+          value_eur: value,
+          locale,
+        });
+        setStatus("success");
+        return;
       }
+      // The server names the fields it rejected (never their values): show them where they are.
+      const body: { fields?: string[] } = await response.json().catch(() => ({}));
+      const server: Partial<Record<Field, string>> = {};
+      for (const f of body.fields ?? []) {
+        if (f === "items") server.items = copy.errors.items;
+        else if (f in copy.errors && f !== "items") server[f as Exclude<Field, "items">] = copy.errors[f as keyof typeof copy.errors];
+      }
+      if (Object.keys(server).length > 0) {
+        setErrors(server);
+        setStatus("idle");
+        showFirstError(server);
+        return;
+      }
+      setStatus("error");
     } catch {
       setStatus("error");
     }
@@ -145,7 +197,9 @@ export function EnergOrderForm({
   if (status === "success") {
     return (
       <div role="status" className="rounded-[20px] border border-[var(--e-line)] bg-[var(--e-celadon-wash)] p-8">
-        <p className="font-heading text-[1.4rem] font-bold text-[var(--e-ink)]">{copy.successTitle}</p>
+        <p ref={successRef} tabIndex={-1} className="font-heading text-[1.4rem] font-bold text-[var(--e-ink)] focus:outline-none">
+          {copy.successTitle}
+        </p>
         <p className="mt-3 max-w-[60ch] text-[1rem] leading-relaxed text-[var(--e-muted)]">{copy.successBody}</p>
       </div>
     );
@@ -184,7 +238,7 @@ export function EnergOrderForm({
         {copy.title}
       </h2>
 
-      <fieldset>
+      <fieldset id={id("items")} className="scroll-mt-24">
         <legend className="font-heading text-[1.25rem] font-bold text-[var(--e-ink)]">{copy.itemsTitle}</legend>
         <ol className="mt-4 space-y-3">
           {items.map((item, index) => {
@@ -239,14 +293,25 @@ export function EnergOrderForm({
                     </select>
                   </div>
                   <div>
-                    <label htmlFor={id(`s${item.key}`)} className={labelClass}>
-                      {copy.size}
-                    </label>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <label htmlFor={id(`s${item.key}`)} className={labelClass}>
+                        {copy.size}
+                      </label>
+                      <a
+                        href={sizeGuideHref}
+                        target="_blank"
+                        rel="noopener"
+                        className={`text-[0.82rem] text-[var(--e-celadon-deep)] underline underline-offset-4 ${energFocus}`}
+                      >
+                        {copy.sizeGuide}
+                      </a>
+                    </div>
                     <select
                       id={id(`s${item.key}`)}
                       value={item.size}
                       disabled={!product}
                       onChange={(e) => update(item.key, { size: e.target.value })}
+                      aria-invalid={errors.items && product && !item.size ? true : undefined}
                       className={inputClass}
                     >
                       <option value="">{copy.choose}</option>
@@ -255,6 +320,7 @@ export function EnergOrderForm({
                           {s}
                         </option>
                       ))}
+                      {product ? <option value={copy.sizeUnsureValue}>{copy.sizeUnsure}</option> : null}
                     </select>
                   </div>
                   <div>
@@ -291,7 +357,11 @@ export function EnergOrderForm({
             );
           })}
         </ol>
-        {errors.items ? <p className={errorClass}>{errors.items}</p> : null}
+        {errors.items ? (
+          <p role="alert" className={errorClass}>
+            {errors.items}
+          </p>
+        ) : null}
         <button
           type="button"
           onClick={() => setItems((list) => [...list, emptyItem()])}
@@ -299,29 +369,6 @@ export function EnergOrderForm({
         >
           + {copy.addItem}
         </button>
-      </fieldset>
-
-      <fieldset>
-        <legend className="font-heading text-[1.25rem] font-bold text-[var(--e-ink)]">{copy.memberStatus}</legend>
-        <div className="mt-4 grid gap-2">
-          {(["none", "member", "join"] as const).map((value) => (
-            <label
-              key={value}
-              className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[12px] border border-[var(--e-line)] px-4 py-3 text-[0.98rem] text-[var(--e-ink)] has-[:checked]:border-[var(--e-celadon-deep)] has-[:checked]:bg-[var(--e-celadon-wash)]"
-            >
-              <input
-                type="radio"
-                name="memberStatus"
-                value={value}
-                checked={memberStatus === value}
-                onChange={() => setMemberStatus(value)}
-                className="h-5 w-5 accent-[var(--e-celadon-deep)]"
-              />
-              {copy.memberOptions[value]}
-            </label>
-          ))}
-        </div>
-        {memberStatus === "member" ? <div className="mt-4 max-w-sm">{field("memberId", copy.memberId)}</div> : null}
       </fieldset>
 
       <div aria-live="polite" className="rounded-[16px] bg-[var(--e-soft)] p-5">
@@ -382,6 +429,38 @@ export function EnergOrderForm({
         </div>
       </fieldset>
 
+      <details
+        open={memberStatus !== "none"}
+        className="group rounded-[16px] border border-[var(--e-line)] px-4 py-3 [&_summary::-webkit-details-marker]:hidden"
+      >
+        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-[0.95rem] text-[var(--e-ink)] ${energFocus}`}>
+          {copy.memberToggle}
+          <span aria-hidden className="text-[var(--e-muted)] transition-transform group-open:rotate-45">+</span>
+        </summary>
+        <fieldset className="pb-2 pt-3">
+          <legend className="sr-only">{copy.memberStatus}</legend>
+          <div className="grid gap-2">
+            {(["none", "member", "join"] as const).map((value) => (
+              <label
+                key={value}
+                className="flex min-h-12 cursor-pointer items-center gap-3 rounded-[12px] border border-[var(--e-line)] px-4 py-3 text-[0.98rem] text-[var(--e-ink)] has-[:checked]:border-[var(--e-celadon-deep)] has-[:checked]:bg-[var(--e-celadon-wash)]"
+              >
+                <input
+                  type="radio"
+                  name="memberStatus"
+                  value={value}
+                  checked={memberStatus === value}
+                  onChange={() => setMemberStatus(value)}
+                  className="h-5 w-5 accent-[var(--e-celadon-deep)]"
+                />
+                {copy.memberOptions[value]}
+              </label>
+            ))}
+          </div>
+          {memberStatus === "member" ? <div className="mt-4 max-w-sm">{field("memberId", copy.memberId)}</div> : null}
+        </fieldset>
+      </details>
+
       <div className="hidden" aria-hidden>
         <label>
           Website
@@ -392,10 +471,12 @@ export function EnergOrderForm({
       <div>
         <label className="flex items-start gap-3 text-[0.95rem] leading-relaxed text-[var(--e-ink)]">
           <input
+            id={id("consent")}
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             aria-invalid={errors.consent ? true : undefined}
+            aria-describedby={errors.consent ? id("consent-error") : undefined}
             className="mt-1 h-5 w-5 shrink-0 accent-[var(--e-celadon-deep)]"
           />
           <span>
@@ -405,7 +486,11 @@ export function EnergOrderForm({
             </a>
           </span>
         </label>
-        {errors.consent ? <p className={errorClass}>{errors.consent}</p> : null}
+        {errors.consent ? (
+          <p id={id("consent-error")} className={errorClass}>
+            {errors.consent}
+          </p>
+        ) : null}
       </div>
 
       {status === "error" ? (
@@ -425,10 +510,30 @@ export function EnergOrderForm({
   );
 }
 
-/** Reads `?product=` and pre-selects it. Render inside <Suspense> with a plain form as fallback. */
-export function EnergOrderFormFromQuery(props: Omit<ComponentProps<typeof EnergOrderForm>, "initialProduct">) {
-  const requested = useSearchParams().get("product");
+/**
+ * Reads `?product=&colour=&size=` and pre-selects them, ignoring values the catalog doesn't have.
+ * Render inside <Suspense> with a plain form as fallback.
+ */
+export function EnergOrderFormFromQuery(
+  props: Omit<ComponentProps<typeof EnergOrderForm>, "initialProduct" | "initialVariant" | "initialSize">,
+) {
+  const params = useSearchParams();
+  const requested = params.get("product");
   const initialProduct =
     requested && (ENERG_PRODUCT_IDS as readonly string[]).includes(requested) ? (requested as EnergProductId) : undefined;
-  return <EnergOrderForm key={initialProduct ?? "none"} {...props} initialProduct={initialProduct} />;
+  const product = initialProduct ? ENERG_PRODUCTS[initialProduct] : undefined;
+  const colour = params.get("colour") ?? "";
+  const size = params.get("size") ?? "";
+  const initialVariant = product?.variants.some((v) => v.id === colour) ? colour : undefined;
+  const initialSize =
+    product && ((product.sizes as readonly string[]).includes(size) || size === props.copy.sizeUnsureValue) ? size : undefined;
+  return (
+    <EnergOrderForm
+      key={`${initialProduct ?? "none"}-${initialVariant ?? ""}-${initialSize ?? ""}`}
+      {...props}
+      initialProduct={initialProduct}
+      initialVariant={initialVariant}
+      initialSize={initialSize}
+    />
+  );
 }

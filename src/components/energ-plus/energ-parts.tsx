@@ -270,6 +270,7 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
         <thead className="bg-[var(--e-soft)]">
           <tr>
             <th scope="col" className={th}>{h.size}</th>
+            <th scope="col" className={th}>{h.eu}</th>
             <th scope="col" className={th}>{h.uk}</th>
             <th scope="col" className={th}>{h.foot} ({u})</th>
           </tr>
@@ -278,6 +279,7 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
           {SIZE_CHARTS.socks.map((r) => (
             <tr key={r.size}>
               <th scope="row" className={th}>{r.size}</th>
+              <td className={td}>{r.eu}</td>
               <td className={td}>{r.uk}</td>
               <td className={td}>{r.footCm}</td>
             </tr>
@@ -355,5 +357,29 @@ export function FeatureGrid({ items, columns = 2 }: { items: { title: string; bo
         </Reveal>
       ))}
     </ul>
+  );
+}
+
+/**
+ * The partner path in its own band, away from the buy buttons: easy to find, never competing
+ * with an order. Used on the hub and every product page.
+ */
+export function PartnerBand({ copy, locale, id = "energ-partner" }: { copy: EnergCopy; locale: string; id?: string }) {
+  const m = copy.membership;
+  return (
+    <section aria-labelledby={id} className="grain band-deep relative isolate overflow-hidden py-14 text-white sm:py-16">
+      <Container className="grid items-center gap-6 lg:grid-cols-[1.4fr_auto] lg:gap-16">
+        <div>
+          <p className="text-[0.8rem] font-semibold uppercase tracking-[0.16em] text-[#c9dccb]">{m.eyebrow}</p>
+          <h2 id={id} className="energ-display mt-3 text-[clamp(1.8rem,3.6vw,2.8rem)]">
+            {m.title}
+          </h2>
+          <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-white/80">{m.lead}</p>
+        </div>
+        <a href={energHref(locale, ENERG_PATHS.membership)} className={`${energBtnBright} w-fit`}>
+          {copy.ui.memberCta} <Arrow />
+        </a>
+      </Container>
+    </section>
   );
 }

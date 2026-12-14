@@ -32,7 +32,8 @@ export function EnergHero({
   children?: React.ReactNode;
   /** Optional strip at the very bottom of the hero (e.g. product links). */
   below?: React.ReactNode;
-  size?: "full" | "tall";
+  /** compact: a short hero for task pages (the order form), so the form starts near the top. */
+  size?: "full" | "tall" | "compact";
   titleClassName?: string;
 }) {
   return (
@@ -50,8 +51,10 @@ export function EnergHero({
       <div aria-hidden className="hero-scrim absolute inset-0 -z-20" />
       <div aria-hidden className="hero-light absolute inset-0 -z-10" />
       <div
-        className={`mx-auto flex max-w-[1320px] flex-col justify-end px-5 pb-12 pt-36 sm:px-8 sm:pb-16 lg:px-10 ${
-          size === "full" ? "min-h-[100svh]" : "min-h-[min(86svh,860px)]"
+        className={`mx-auto flex max-w-[1320px] flex-col justify-end px-5 sm:px-8 lg:px-10 ${
+          size === "compact" ? "pb-8 pt-28 sm:pb-10" : "pb-12 pt-36 sm:pb-16"
+        } ${
+          size === "full" ? "min-h-[100svh]" : size === "compact" ? "min-h-[min(46svh,460px)]" : "min-h-[min(86svh,860px)]"
         }`}
       >
         {eyebrow ? (
@@ -70,17 +73,17 @@ export function EnergHero({
           }
         />
         {lead ? (
-          <p className="rise-in mt-7 max-w-[48ch] text-[1.1rem] leading-[1.7] text-white/88 sm:text-[1.2rem]" style={{ "--d": "0.45s" } as React.CSSProperties}>
+          <p className="rise-in mt-7 max-w-[48ch] text-[1.1rem] leading-[1.7] text-white/88 sm:text-[1.2rem]" style={{ "--d": "0.05s" } as React.CSSProperties}>
             {lead}
           </p>
         ) : null}
         {children ? (
-          <div className="rise-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--d": "0.6s" } as React.CSSProperties}>
+          <div className="rise-in mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ "--d": "0.1s" } as React.CSSProperties}>
             {children}
           </div>
         ) : null}
         {below ? (
-          <div className="rise-in mt-12" style={{ "--d": "0.75s" } as React.CSSProperties}>
+          <div className="rise-in mt-12" style={{ "--d": "0.2s" } as React.CSSProperties}>
             {below}
           </div>
         ) : null}

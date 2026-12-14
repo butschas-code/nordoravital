@@ -28,6 +28,9 @@ export const envSchema = z
     NEXT_PUBLIC_POSTHOG_HOST: optionalString.pipe(z.url({ protocol: /^https$/ }).optional()),
     // Meta Pixel for the enerG+ pages; loads only after "Accept all" (src/components/energ-plus/meta-pixel.tsx).
     NEXT_PUBLIC_META_PIXEL_ID: optionalString.pipe(z.string().regex(/^\d{10,20}$/, "must be the numeric Pixel ID").optional()),
+    // Orbit CRM ingest for enerG+ order / membership requests (src/lib/server/orbit-crm.ts).
+    ORBIT_CRM_URL: optionalString.pipe(z.url({ protocol: /^https$/ }).optional()),
+    ORBIT_CRM_INGEST_SECRET: optionalString,
     VERCEL_ENV: optionalString,
   });
 
@@ -41,6 +44,9 @@ export function envWarnings(env: Env): string[] {
   const warnings: string[] = [];
   if (env.VERCEL_ENV === "production" && !env.RESEND_API_KEY) {
     warnings.push("RESEND_API_KEY is not set: enquiry forms will answer 503 and send nothing.");
+  }
+  if (env.VERCEL_ENV === "production" && !env.ORBIT_CRM_INGEST_SECRET) {
+    warnings.push("ORBIT_CRM_INGEST_SECRET is not set: enerG+ requests will not be recorded in Orbit CRM.");
   }
   return warnings;
 }

@@ -110,10 +110,11 @@ export const ENERG_PRODUCTS: Record<EnergProductId, EnergProduct> = {
 
 /** Size charts, in centimetres, as published by ECentra. */
 export const SIZE_CHARTS = {
+  /** `eu` is a standard UK→EU shoe-size conversion of ECentra's UK ranges, for buyers who only know their EU size. */
   socks: [
-    { size: "M", uk: "4–7", footCm: "23–27" },
-    { size: "L", uk: "7–11", footCm: "26–30" },
-    { size: "XL", uk: "10–13", footCm: "28–31" },
+    { size: "M", uk: "4–7", eu: "37–40½", footCm: "23–27" },
+    { size: "L", uk: "7–11", eu: "40½–46", footCm: "26–30" },
+    { size: "XL", uk: "10–13", eu: "44½–48", footCm: "28–31" },
   ],
   pants: [
     { size: "M", hipCm: "88–95" },

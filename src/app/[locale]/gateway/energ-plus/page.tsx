@@ -4,6 +4,8 @@ import {
   Arrow,
   Container,
   FaqList,
+  FeatureGrid,
+  PartnerBand,
   ProductCard,
   RateNote,
   SectionHead,
@@ -51,6 +53,7 @@ export default async function EnergHubPage({ params }: Props) {
   const hub = copy.hub;
   const rate = await getMyrEurRate();
   const story = getEnergStory(locale);
+  const order = energHref(locale, ENERG_PATHS.order);
 
   const itemList = {
     "@context": "https://schema.org",
@@ -75,15 +78,19 @@ export default async function EnergHubPage({ params }: Props) {
         image={ENERG_LIFESTYLE.hero}
         imageAlt={hub.heroAlt}
         imagePosition="object-[34%_center]"
-        titleLines={story.hero.titleLines}
-        titleClassName="max-w-[16ch] font-heading text-[clamp(2.9rem,7.6vw,7rem)] font-bold leading-[0.95] tracking-[-0.04em]"
+        titleLines={[hub.title]}
+        titleClassName="max-w-[17ch] font-heading text-[clamp(2.7rem,6.6vw,6.2rem)] font-bold leading-[0.97] tracking-[-0.04em] [text-wrap:balance]"
         lead={story.hero.lead}
       >
         <Magnetic>
-          <a href="#range" className={energBtnBright}>
-            {story.hero.primaryCta} <Arrow />
+          <a href={`${order}#order-form`} className={energBtnBright}>
+            {copy.ui.orderCta} <Arrow />
           </a>
         </Magnetic>
+        <a href="#range" className={energBtnGlass}>
+          {story.hero.secondaryCta}
+        </a>
+        <p className="basis-full text-[0.92rem] text-white/80">{story.hero.note}</p>
       </EnergHero>
 
       {/* Manifesto: a strong lifestyle photograph beside a short, warm headline. */}
@@ -172,6 +179,22 @@ export default async function EnergHubPage({ params }: Props) {
         </Container>
       </LivingSection>
 
+      {/* How ordering works: said before the click, not after it. */}
+      <LivingSection tone="sunrise" aria-labelledby="energ-how-order" className="py-14 sm:py-20">
+        <Container>
+          <SectionHead id="energ-how-order" title={hub.orderTitle} lead={hub.orderBody} />
+          <div className="mt-10">
+            <FeatureGrid items={copy.order.steps} columns={copy.order.steps.length >= 4 ? 4 : 3} />
+          </div>
+          <div className="mt-10">
+            <a href={`${order}#order-form`} className={energBtnDark}>
+              {copy.ui.orderCta} <Arrow />
+            </a>
+            <p className="mt-3 max-w-[60ch] text-[0.92rem] text-[var(--e-muted)]">{copy.ui.noPayment}</p>
+          </div>
+        </Container>
+      </LivingSection>
+
       <ParallaxBand image={ENERG_SCENES.forestFriends.src} alt={copy.sceneAlts.forestFriends} line={story.bands.hub} imagePosition={ENERG_SCENES.forestFriends.position} />
 
       {/* Technology teaser on a slowly drifting deep band. */}
@@ -232,16 +255,15 @@ export default async function EnergHubPage({ params }: Props) {
           </div>
           <Reveal delay={0.25} className="flex flex-wrap gap-3">
             <Magnetic>
-              <a href={energHref(locale, ENERG_PATHS.order)} className={energBtnBright}>
+              <a href={`${order}#order-form`} className={energBtnBright}>
                 {copy.ui.orderCta} <Arrow />
               </a>
             </Magnetic>
-            <a href={energHref(locale, ENERG_PATHS.membership)} className={energBtnGlass}>
-              {copy.ui.memberCta}
-            </a>
           </Reveal>
         </div>
       </section>
+
+      <PartnerBand copy={copy} locale={locale} />
 
       {/* FAQ */}
       <LivingSection tone="fresh" aria-labelledby="energ-faq" className="py-14 sm:py-20">

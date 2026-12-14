@@ -24,8 +24,10 @@ describe("environment schema", () => {
   ])("rejects a malformed %s", (key, value) => {
     expect(() => assertEnv({ [key]: value })).toThrow(key);
   });
-  it("warns when production has no email key", () => {
+  it("warns when production has no email key or Orbit CRM secret", () => {
     const env = parseEnv({ VERCEL_ENV: "production" });
-    expect(env.success && envWarnings(env.data)).toHaveLength(1);
+    expect(env.success && envWarnings(env.data)).toHaveLength(2);
+    const configured = parseEnv({ VERCEL_ENV: "production", RESEND_API_KEY: "re_x", ORBIT_CRM_INGEST_SECRET: "s" });
+    expect(configured.success && envWarnings(configured.data)).toHaveLength(0);
   });
 });

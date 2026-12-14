@@ -69,6 +69,10 @@ export type EnergCopy = {
     illustrative: string;
     onThisPage: string;
     inShort: string;
+    /** Reassurance under every order button: nothing is paid on the site. */
+    noPayment: string;
+    /** Size chip on product pages for buyers who don't know the size. */
+    notSure: string;
   };
   price: {
     retail: string;
@@ -174,6 +178,8 @@ export type EnergCopy = {
     headers: {
       size: string;
       uk: string;
+      /** EU shoe size, converted from ECentra's UK sizes. */
+      eu: string;
       foot: string;
       hip: string;
       chest: string;
@@ -277,6 +283,12 @@ export type OrderFormCopy = FormCommonCopy & {
   addressHelp: string;
   summary: string;
   estimate: string;
+  /** Size option for buyers who don't know the size, and the short value sent with the order (max 10 characters). */
+  sizeUnsure: string;
+  sizeUnsureValue: string;
+  sizeGuide: string;
+  /** Summary line of the collapsed membership question. */
+  memberToggle: string;
 };
 
 export type MemberFormCopy = FormCommonCopy & {

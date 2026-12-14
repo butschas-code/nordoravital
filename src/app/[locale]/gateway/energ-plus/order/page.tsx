@@ -7,7 +7,7 @@ import { getEnergStory } from "@/lib/energ-plus/story";
 import { Suspense } from "react";
 import { EnergOrderForm, EnergOrderFormFromQuery } from "@/components/energ-plus/energ-order-form";
 import { EnergShell } from "@/components/energ-plus/energ-shell";
-import { ENERG_PATHS, getEnergCopy } from "@/lib/energ-plus";
+import { ENERG_PATHS, energHref, getEnergCopy } from "@/lib/energ-plus";
 import { ENERG_PRODUCT_IDS, type EnergProductId } from "@/lib/energ-plus/catalog";
 import { getMyrEurRate } from "@/lib/energ-plus/currency";
 import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
@@ -52,6 +52,7 @@ export default async function EnergOrderPage({ params }: Props) {
     locale,
     rate,
     privacyHref: proSiteHref(locale, "/privacy"),
+    sizeGuideHref: energHref(locale, ENERG_PATHS.sizes),
   };
 
   return (
@@ -72,6 +73,14 @@ export default async function EnergOrderPage({ params }: Props) {
         eyebrow={o.eyebrow}
         titleLines={[o.title]}
         lead={o.lead}
+        size="compact"
+        below={
+          <ol className="flex flex-wrap gap-x-5 gap-y-2 text-[0.9rem] font-medium text-white/85">
+            {o.steps.map((step) => (
+              <li key={step.title}>{step.title}</li>
+            ))}
+          </ol>
+        }
       >
         <Magnetic>
           <a href="#order-form" className={energBtnBright}>
@@ -79,12 +88,6 @@ export default async function EnergOrderPage({ params }: Props) {
           </a>
         </Magnetic>
       </EnergHero>
-
-      <LivingSection tone="sunrise" aria-label={o.eyebrow} className="py-12 sm:py-16">
-        <Container>
-          <FeatureGrid items={o.steps} columns={o.steps.length >= 4 ? 4 : 3} />
-        </Container>
-      </LivingSection>
 
       <LivingSection tone="sky" wash="band-mint" id="order-form" aria-label={o.form.title} className="scroll-mt-20 py-12 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
@@ -110,6 +113,12 @@ export default async function EnergOrderPage({ params }: Props) {
               <RateNote copy={copy} rate={rate} locale={locale} />
             </div>
           </aside>
+        </Container>
+      </LivingSection>
+
+      <LivingSection tone="sunrise" aria-label={o.eyebrow} className="py-12 sm:py-16">
+        <Container>
+          <FeatureGrid items={o.steps} columns={o.steps.length >= 4 ? 4 : 3} />
         </Container>
       </LivingSection>
 

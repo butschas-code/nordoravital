@@ -57,7 +57,16 @@ export function ParallaxImage({
         className="absolute inset-x-0 will-change-transform"
         style={reduce ? { top: 0, bottom: 0 } : { top: -over, bottom: mode === "hero" ? -2 : -over, y }}
       >
-        <Image src={src} alt={alt} fill priority={priority} sizes={sizes} quality={90} className={imgClassName} />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          sizes={sizes}
+          quality={90}
+          className={imgClassName}
+        />
       </motion.div>
     </div>
   );
