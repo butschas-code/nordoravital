@@ -15,7 +15,10 @@ export function posthogOrigins(host: string | undefined): string[] {
   return match ? [origin, `https://${match[1]}-assets.i.posthog.com`] : [origin];
 }
 
-/** Meta Pixel: script from connect.facebook.net, events sent to www.facebook.com (fetch and image beacon). */
+/**
+ * Meta Pixel: script from connect.facebook.net. Events go to www.facebook.com/tr as an
+ * image beacon, a fetch, or (on production domains) a form POST into a hidden iframe.
+ */
 export const META_PIXEL_SCRIPT = "https://connect.facebook.net";
 export const META_PIXEL_ENDPOINT = "https://www.facebook.com";
 
@@ -40,11 +43,11 @@ export function contentSecurityPolicy(
     "media-src": ["'self'"],
     "connect-src": connectSrc,
     "worker-src": ["'self'", "blob:"],
-    "frame-src": ["'none'"],
+    "frame-src": [META_PIXEL_ENDPOINT],
     "frame-ancestors": ["'none'"],
     "object-src": ["'none'"],
     "base-uri": ["'self'"],
-    "form-action": ["'self'"],
+    "form-action": ["'self'", META_PIXEL_ENDPOINT],
   };
   const policy = Object.entries(directives)
     .map(([name, values]) => `${name} ${values.join(" ")}`)

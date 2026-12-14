@@ -16,6 +16,8 @@ describe("Meta Pixel", () => {
     expect(csp).toMatch(/script-src [^;]*https:\/\/connect\.facebook\.net/);
     expect(csp).toMatch(/connect-src [^;]*https:\/\/www\.facebook\.com/);
     expect(csp).toMatch(/img-src [^;]*https:\/\/www\.facebook\.com/);
+    expect(csp).toMatch(/frame-src https:\/\/www\.facebook\.com/);
+    expect(csp).toMatch(/form-action 'self' https:\/\/www\.facebook\.com/);
   });
 
   it("accepts a numeric pixel ID and rejects anything else", () => {
