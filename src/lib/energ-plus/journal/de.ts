@@ -457,4 +457,82 @@ export const journalDe: Record<JournalSlug, JournalArticle> = {
       { q: "Kann ich Kompressionsstrümpfe und enerG+ zusammen tragen?", a: "Fragen Sie Ihren Arzt oder die Person, die Ihre Kompressionsstrümpfe angepasst hat, bevor Sie etwas darüber oder darunter tragen." },
     ],
   },
+  "graphene-socks": {
+    "slug": "graphene-socks",
+    "kicker": "Produktwissen",
+    "title": "Graphen-Socken: Was sie sind und wie sie sich anfühlen",
+    "description": "Graphen-Socken einfach erklärt: was Graphen im Garn macht, was der Terahertz-Patch ist, wie sich Power Socks Plus anfühlen und worauf Sie bei der Wahl achten.",
+    "imageAlt": "Frau in schwarzen enerG+ Power Socks Plus, die sich leicht durch ein helles Wohnzimmer bewegt",
+    "takeaways": [
+      "Bei Graphen-Socken steckt das Graphen im Garn selbst, nicht in einer Beschichtung.",
+      "Graphen verteilt die Wärme Ihrer Füße gleichmäßig im Strick und gibt sie als Ferninfrarot zurück.",
+      "Power Socks Plus sind dünn und fein gestrickt und passen in normale Schuhe.",
+      "Ein flacher Terahertz-Patch sitzt unter dem Fußgewölbe jeder Socke."
+    ],
+    "sections": [
+      {
+        "heading": "Was sind Graphen-Socken?",
+        "answer": "Graphen-Socken sind Socken, in deren Garn Graphen eingesponnen ist. Graphen ist eine einzelne Lage Kohlenstoffatome in Wabenform und leitet Wärme sehr gut. Im Strick verteilt es die Wärme, die Ihre Füße abgeben, gleichmäßig von den Zehen bis zur Wade.",
+        "paragraphs": [
+          "Weil das Graphen Teil der Faser ist, bleibt es beim Waschen im Stoff. Von außen sehen Graphen-Socken aus wie gute, schlichte Alltagssocken."
+        ]
+      },
+      {
+        "heading": "Was macht Graphen im Garn?",
+        "answer": "Graphen leitet Wärme besser als fast jedes andere Material. In der Socke sorgt es dafür, dass sich Ihre eigene Körperwärme gleichmäßig verteilt. Vom Körper erwärmt, gibt der Stoff Ferninfrarot an die Haut zurück. Ein Akku oder Kabel ist dafür nicht nötig.",
+        "paragraphs": [
+          "Gewöhnliche warme Socken isolieren vor allem durch Dicke. Graphen-Socken arbeiten aktiv mit der Wärme, die ohnehin da ist, und können deshalb dünn bleiben."
+        ]
+      },
+      {
+        "heading": "Was ist der Terahertz-Patch?",
+        "answer": "Bei den Power Socks Plus sitzt unter dem Fußgewölbe jeder Socke ein flacher, weicher Terahertz-Patch. Er ist fest eingearbeitet, liegt flach an und ist beim Gehen kaum zu spüren.",
+        "paragraphs": [
+          "Terahertz bezeichnet den Bereich zwischen Infrarot und Mikrowellen. Mehr dazu lesen Sie in unserem Artikel über den Terahertz-Patch in Kleidung."
+        ]
+      },
+      {
+        "heading": "Wie fühlen sich Power Socks Plus an?",
+        "paragraphs": [
+          "Die Power Socks Plus sind aus Graphen-Garn gestrickt (80 % Nylon, 20 % LYCRA®). Das macht sie:"
+        ],
+        "bullets": [
+          "leicht und fein, dünn genug für Sneaker, Business-Schuhe und Stiefel",
+          "eng anliegend, ohne einzuschneiden",
+          "weich genug, um sie auch nachts zu tragen",
+          "frisch an langen Tagen dank antibakterieller, geruchshemmender Ausrüstung"
+        ]
+      },
+      {
+        "heading": "Worauf Sie bei Graphen-Socken achten sollten",
+        "paragraphs": [
+          "Fragen Sie, ob das Graphen im Garn steckt oder nur aufgedruckt ist, wie hoch der Elastan- bzw. LYCRA®-Anteil ist und ob es klare Größenangaben gibt. Power Socks Plus gibt es in Schwarz und Grau, in den Größen M, L und XL. Unser Größenratgeber hilft bei der Wahl."
+        ]
+      },
+      {
+        "heading": "Kleidung, kein Medizinprodukt",
+        "paragraphs": [
+          "enerG+ ist Alltagskleidung. Wir beschreiben, wie sich die Socken anfühlen und was eingearbeitet ist. Sie sind nicht dazu bestimmt, Krankheiten zu erkennen, zu behandeln oder ihnen vorzubeugen."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kann man Graphen-Socken waschen?",
+        "a": "Ja. Das Graphen ist in die Faser eingesponnen und bleibt beim Waschen im Stoff. Am besten kalt im Schonwaschgang oder von Hand mit mildem Waschmittel waschen, ohne Weichspüler und ohne Trockner."
+      },
+      {
+        "q": "Sind Graphen-Socken dick?",
+        "a": "Nein. Power Socks Plus sind fein gestrickt und passen in normale Schuhe. Die Wärme kommt aus dem Garn, nicht aus der Dicke."
+      },
+      {
+        "q": "Kann ich Graphen-Socken nachts tragen?",
+        "a": "Ja. Sie sind weich, liegen eng an, ohne einzuschneiden, und viele tragen sie gern zum Schlafen."
+      },
+      {
+        "q": "Wo kann ich Power Socks Plus bestellen?",
+        "a": "Über nordoravital.com/energ-plus. Nordora Vital ist unabhängiger ECentra-Partner, bestätigt Preis, Lieferung und Zahlung per E-Mail und liefert in die ganze EU."
+      }
+    ]
+  },
 };

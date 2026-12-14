@@ -457,4 +457,82 @@ export const journalEn: Record<JournalSlug, JournalArticle> = {
       { q: "Can I wear compression and enerG+ together?", a: "Ask your doctor or the person who fitted your compression before layering anything with it." },
     ],
   },
+  "graphene-socks": {
+    "slug": "graphene-socks",
+    "kicker": "Product know-how",
+    "title": "Graphene socks: what they are and how they feel",
+    "description": "Graphene socks explained: what graphene in the yarn does, what the terahertz patch is, how Power Socks Plus feel, and what to look for when choosing a pair.",
+    "imageAlt": "Woman in black enerG+ Power Socks Plus moving lightly through a bright living room",
+    "takeaways": [
+      "In graphene socks the graphene is spun into the yarn itself, not applied as a coating.",
+      "Graphene spreads the warmth of your feet evenly through the knit and returns it as far infrared.",
+      "Power Socks Plus are a thin, fine knit that fits ordinary shoes.",
+      "A flat terahertz patch sits under the arch of every sock."
+    ],
+    "sections": [
+      {
+        "heading": "What are graphene socks?",
+        "answer": "Graphene socks are socks with graphene spun into the yarn. Graphene is a single layer of carbon atoms in a honeycomb pattern, and it conducts heat very well. In the knit it spreads the warmth your feet give off evenly, from the toes to mid-calf.",
+        "paragraphs": [
+          "Because the graphene is part of the fibre, it stays in the fabric through washing. From the outside, graphene socks look like good, simple everyday socks."
+        ]
+      },
+      {
+        "heading": "What does graphene do in the yarn?",
+        "answer": "Graphene conducts heat better than almost any other material. In a sock it spreads your own body warmth evenly. Warmed by your body, the fabric returns far infrared to the skin. No battery or cable is involved.",
+        "paragraphs": [
+          "Ordinary warm socks insulate mainly through thickness. Graphene socks work actively with the warmth that is already there, so they can stay thin."
+        ]
+      },
+      {
+        "heading": "What is the terahertz patch?",
+        "answer": "In Power Socks Plus, a flat, soft terahertz patch sits under the arch of every sock. It is built in, lies flat and is barely noticeable when you walk.",
+        "paragraphs": [
+          "Terahertz is the band between infrared and microwaves. Read more in our article on the terahertz patch in clothing."
+        ]
+      },
+      {
+        "heading": "How do Power Socks Plus feel?",
+        "paragraphs": [
+          "Power Socks Plus are knitted from graphene yarn (80% nylon, 20% LYCRA®). That makes them:"
+        ],
+        "bullets": [
+          "light and fine, thin enough for trainers, work shoes and boots",
+          "snug without digging in",
+          "soft enough to wear at night",
+          "fresh on long days thanks to an antibacterial, odour-resistant finish"
+        ]
+      },
+      {
+        "heading": "What to look for in graphene socks",
+        "paragraphs": [
+          "Ask whether the graphene is in the yarn or only printed on, how much elastane or LYCRA® the knit contains, and whether the sizing is clear. Power Socks Plus come in black and grey, sizes M, L and XL. Our size guide helps you choose."
+        ]
+      },
+      {
+        "heading": "Clothing, not a medical device",
+        "paragraphs": [
+          "enerG+ is everyday clothing. We describe how the socks feel and what is built into them. They are not intended to diagnose, treat or prevent any condition."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can you wash graphene socks?",
+        "a": "Yes. The graphene is spun into the fibre and stays in the fabric through washing. Wash cold on a gentle cycle or by hand with a mild detergent, without fabric softener or the dryer."
+      },
+      {
+        "q": "Are graphene socks thick?",
+        "a": "No. Power Socks Plus are a fine knit that fits ordinary shoes. The warmth comes from the yarn, not from thickness."
+      },
+      {
+        "q": "Can I wear graphene socks at night?",
+        "a": "Yes. They are soft and snug without digging in, and many people like to sleep in them."
+      },
+      {
+        "q": "Where can I order Power Socks Plus?",
+        "a": "At nordoravital.com/energ-plus. Nordora Vital is an independent ECentra partner; we confirm price, delivery and payment by email and deliver across the EU."
+      }
+    ]
+  },
 };

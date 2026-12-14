@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { getIndexableOrigin, organizationJsonLd } from "@/lib/seo";
+import { ENERG_SOCIAL_PROFILES, getIndexableOrigin, organizationJsonLd } from "@/lib/seo";
 
 /** Organization schema for one surface; rendered by that surface's layout. */
 export async function OrganizationJsonLd({
@@ -13,7 +13,11 @@ export async function OrganizationJsonLd({
   description?: string;
 }) {
   const t = await getTranslations({ locale, namespace: "Meta" });
-  const schema = organizationJsonLd(getIndexableOrigin(surface), description ?? t("description"));
+  const schema = organizationJsonLd(
+    getIndexableOrigin(surface),
+    description ?? t("description"),
+    surface === "root" ? { sameAs: ENERG_SOCIAL_PROFILES, servesEu: true } : {},
+  );
   return (
     <script
       type="application/ld+json"

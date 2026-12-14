@@ -457,4 +457,82 @@ export const journalLv: Record<JournalSlug, JournalArticle> = {
       { q: "Vai kompresijas apģērbu un enerG+ var valkāt kopā?", a: "Pirms kaut ko valkājat kopā ar kompresiju, jautājiet ārstam vai speciālistam, kurš to jums pielāgoja." },
     ],
   },
+  "graphene-socks": {
+    "slug": "graphene-socks",
+    "kicker": "Par produktu",
+    "title": "Grafēna zeķes: kas tās ir un kā tās jūtas",
+    "description": "Grafēna zeķes vienkārši: ko grafēns dara dzijā, kas ir terahercu plāksnīte, kā jūtas Power Socks Plus un kam pievērst uzmanību, izvēloties zeķes.",
+    "imageAlt": "Sieviete melnās enerG+ Power Socks Plus zeķēs viegli kustas pa gaišu dzīvojamo istabu",
+    "takeaways": [
+      "Grafēna zeķēs grafēns ir iestrādāts pašā dzijā, nevis uzklāts kā pārklājums.",
+      "Grafēns vienmērīgi izkliedē jūsu pēdu siltumu adījumā un atdod to kā tālo infrasarkano starojumu.",
+      "Power Socks Plus ir plānas, smalki adītas un der parastos apavos.",
+      "Zem katras zeķes pēdas velves atrodas plakana terahercu plāksnīte."
+    ],
+    "sections": [
+      {
+        "heading": "Kas ir grafēna zeķes?",
+        "answer": "Grafēna zeķes ir zeķes, kuru dzijā ir iestrādāts grafēns. Grafēns ir viens oglekļa atomu slānis šūnveida struktūrā, un tas ļoti labi vada siltumu. Adījumā tas vienmērīgi izkliedē pēdu izdalīto siltumu no pirkstiem līdz ikriem.",
+        "paragraphs": [
+          "Tā kā grafēns ir šķiedras daļa, tas paliek audumā arī pēc mazgāšanas. No ārpuses grafēna zeķes izskatās kā labas, vienkāršas ikdienas zeķes."
+        ]
+      },
+      {
+        "heading": "Ko grafēns dara dzijā?",
+        "answer": "Grafēns vada siltumu labāk nekā gandrīz jebkurš cits materiāls. Zeķē tas vienmērīgi izkliedē jūsu ķermeņa siltumu. Ķermeņa sasildīts, audums atdod ādai tālo infrasarkano starojumu. Nav vajadzīgs ne akumulators, ne vadi.",
+        "paragraphs": [
+          "Parastās siltās zeķes silda galvenokārt ar biezumu. Grafēna zeķes aktīvi strādā ar jau esošo siltumu, tāpēc tās var palikt plānas."
+        ]
+      },
+      {
+        "heading": "Kas ir terahercu plāksnīte?",
+        "answer": "Power Socks Plus zeķēm zem katras pēdas velves ir plakana, mīksta terahercu plāksnīte. Tā ir iestrādāta, guļ plakaniski un ejot gandrīz nav jūtama.",
+        "paragraphs": [
+          "Terahercu diapazons atrodas starp infrasarkano starojumu un mikroviļņiem. Vairāk lasiet mūsu rakstā par terahercu plāksnīti apģērbā."
+        ]
+      },
+      {
+        "heading": "Kā jūtas Power Socks Plus?",
+        "paragraphs": [
+          "Power Socks Plus ir adītas no grafēna dzijas (80 % neilons, 20 % LYCRA®). Tāpēc tās ir:"
+        ],
+        "bullets": [
+          "vieglas un smalkas, pietiekami plānas sporta apaviem, darba kurpēm un zābakiem",
+          "cieši pieguļošas, bet nespiež",
+          "pietiekami mīkstas, lai valkātu arī naktī",
+          "svaigas visu garo dienu, pateicoties antibakteriālai, smaku mazinošai apstrādei"
+        ]
+      },
+      {
+        "heading": "Kam pievērst uzmanību, izvēloties grafēna zeķes",
+        "paragraphs": [
+          "Pajautājiet, vai grafēns ir dzijā vai tikai uzdrukāts, cik daudz elastāna vai LYCRA® ir adījumā un vai izmēri ir skaidri norādīti. Power Socks Plus ir pieejamas melnā un pelēkā krāsā, izmēros M, L un XL. Mūsu izmēru ceļvedis palīdzēs izvēlēties."
+        ]
+      },
+      {
+        "heading": "Apģērbs, nevis medicīnas ierīce",
+        "paragraphs": [
+          "enerG+ ir ikdienas apģērbs. Mēs aprakstām, kā zeķes jūtas un kas tajās iestrādāts. Tās nav paredzētas slimību diagnosticēšanai, ārstēšanai vai profilaksei."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vai grafēna zeķes var mazgāt?",
+        "a": "Jā. Grafēns ir iestrādāts šķiedrā un paliek audumā arī pēc mazgāšanas. Mazgājiet aukstā ūdenī saudzīgā režīmā vai ar rokām ar maigu mazgāšanas līdzekli, bez veļas mīkstinātāja un bez žāvētāja."
+      },
+      {
+        "q": "Vai grafēna zeķes ir biezas?",
+        "a": "Nē. Power Socks Plus ir smalki adītas un der parastos apavos. Siltums nāk no dzijas, nevis no biezuma."
+      },
+      {
+        "q": "Vai grafēna zeķes var valkāt naktī?",
+        "a": "Jā. Tās ir mīkstas, cieši pieguļ, bet nespiež, un daudzi labprāt tajās guļ."
+      },
+      {
+        "q": "Kur var pasūtīt Power Socks Plus?",
+        "a": "Vietnē nordoravital.com/energ-plus. Nordora Vital ir neatkarīgs ECentra partneris; mēs pa e-pastu apstiprinām cenu, piegādi un apmaksu un piegādājam visā ES."
+      }
+    ]
+  },
 };

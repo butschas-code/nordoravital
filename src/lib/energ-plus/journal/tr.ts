@@ -457,4 +457,82 @@ export const journalTr: Record<JournalSlug, JournalArticle> = {
       { q: "Kompresyon ürünlerini ve enerG+'yı birlikte giyebilir miyim?", a: "Kompresyon ürününüzle herhangi bir şeyi üst üste giymeden önce doktorunuza ya da ölçünüzü alan kişiye danışın." },
     ],
   },
+  "graphene-socks": {
+    "slug": "graphene-socks",
+    "kicker": "Ürün bilgisi",
+    "title": "Grafen çorap: Nedir ve nasıl hissettirir?",
+    "description": "Grafen çoraplar kısaca: iplikteki grafen ne yapar, terahertz pedi nedir, Power Socks Plus nasıl hissettirir ve seçerken nelere dikkat etmelisiniz.",
+    "imageAlt": "Siyah enerG+ Power Socks Plus giymiş, aydınlık bir oturma odasında hafifçe hareket eden kadın",
+    "takeaways": [
+      "Grafen çoraplarda grafen bir kaplama değil, ipliğin kendisine eğrilmiştir.",
+      "Grafen, ayaklarınızın sıcaklığını örgüye eşit şekilde yayar ve uzak kızılötesi olarak geri verir.",
+      "Power Socks Plus ince ve zarif örülmüştür, normal ayakkabılara sığar.",
+      "Her çorabın ayak kemerinin altında düz bir terahertz pedi bulunur."
+    ],
+    "sections": [
+      {
+        "heading": "Grafen çorap nedir?",
+        "answer": "Grafen çoraplar, ipliğine grafen eğrilmiş çoraplardır. Grafen, bal peteği düzeninde tek katmanlı karbon atomlarından oluşur ve ısıyı çok iyi iletir. Örgünün içinde ayaklarınızın verdiği sıcaklığı parmaklardan baldıra kadar eşit şekilde yayar.",
+        "paragraphs": [
+          "Grafen liflerin bir parçası olduğu için yıkamada kumaşta kalır. Dışarıdan bakıldığında grafen çoraplar iyi, sade günlük çoraplar gibi görünür."
+        ]
+      },
+      {
+        "heading": "Grafen iplikte ne yapar?",
+        "answer": "Grafen, ısıyı neredeyse tüm diğer malzemelerden daha iyi iletir. Çorapta kendi vücut sıcaklığınızı eşit şekilde yayar. Vücudunuzla ısınan kumaş, cilde uzak kızılötesi geri verir. Pil veya kablo gerekmez.",
+        "paragraphs": [
+          "Sıradan sıcak çoraplar daha çok kalınlıklarıyla yalıtım sağlar. Grafen çoraplar zaten var olan sıcaklıkla aktif olarak çalışır, bu yüzden ince kalabilir."
+        ]
+      },
+      {
+        "heading": "Terahertz pedi nedir?",
+        "answer": "Power Socks Plus'ta her çorabın ayak kemerinin altında düz ve yumuşak bir terahertz pedi bulunur. Örgüye sabitlenmiştir, düz durur ve yürürken neredeyse hissedilmez.",
+        "paragraphs": [
+          "Terahertz, kızılötesi ile mikrodalga arasındaki banttır. Giysilerdeki terahertz pedi hakkındaki yazımızda daha fazlasını okuyabilirsiniz."
+        ]
+      },
+      {
+        "heading": "Power Socks Plus nasıl hissettirir?",
+        "paragraphs": [
+          "Power Socks Plus grafen iplikten örülmüştür (%80 naylon, %20 LYCRA®). Bu sayede:"
+        ],
+        "bullets": [
+          "hafif ve incedir; spor ayakkabı, iş ayakkabısı ve bot için yeterince ince",
+          "sıkmadan ayağı sarar",
+          "gece giyilecek kadar yumuşaktır",
+          "antibakteriyel, koku önleyici işlem sayesinde uzun günlerde taze kalır"
+        ]
+      },
+      {
+        "heading": "Grafen çorap seçerken nelere dikkat etmeli",
+        "paragraphs": [
+          "Grafenin iplikte mi yoksa yalnızca baskı olarak mı bulunduğunu, örgüde ne kadar elastan veya LYCRA® olduğunu ve beden bilgilerinin açık olup olmadığını sorun. Power Socks Plus siyah ve gri renkte, M, L ve XL bedenlerde sunulur. Beden rehberimiz seçiminize yardımcı olur."
+        ]
+      },
+      {
+        "heading": "Giysi, tıbbi cihaz değil",
+        "paragraphs": [
+          "enerG+ günlük giyimdir. Çorapların nasıl hissettirdiğini ve içlerinde ne olduğunu anlatıyoruz. Herhangi bir hastalığı teşhis etmek, tedavi etmek veya önlemek için tasarlanmamıştır."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Grafen çoraplar yıkanabilir mi?",
+        "a": "Evet. Grafen life eğrilmiştir ve yıkamada kumaşta kalır. Soğuk suda hassas programda veya elde, yumuşak bir deterjanla yıkayın; yumuşatıcı ve kurutma makinesi kullanmayın."
+      },
+      {
+        "q": "Grafen çoraplar kalın mı?",
+        "a": "Hayır. Power Socks Plus ince örülmüştür ve normal ayakkabılara sığar. Sıcaklık kalınlıktan değil iplikten gelir."
+      },
+      {
+        "q": "Grafen çorapları gece giyebilir miyim?",
+        "a": "Evet. Yumuşaktırlar, sıkmadan sararlar ve birçok kişi onlarla uyumayı sever."
+      },
+      {
+        "q": "Power Socks Plus'ı nereden sipariş edebilirim?",
+        "a": "nordoravital.com/energ-plus üzerinden. Nordora Vital bağımsız bir ECentra iş ortağıdır; fiyatı, teslimatı ve ödemeyi e-postayla onaylar ve tüm AB'ye teslimat yaparız."
+      }
+    ]
+  },
 };

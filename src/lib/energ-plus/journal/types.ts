@@ -8,6 +8,7 @@ export const JOURNAL_SLUGS = [
   "warm-feet-baltic-winter",
   "long-flights-and-long-days",
   "wellness-wear-vs-compression-wear",
+  "graphene-socks",
 ] as const;
 
 export type JournalSlug = (typeof JOURNAL_SLUGS)[number];

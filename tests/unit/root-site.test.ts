@@ -148,3 +148,15 @@ describe("enerG+ scope", () => {
     }
   });
 });
+
+describe("Organization schema social profiles", async () => {
+  const { organizationJsonLd, ENERG_SOCIAL_PROFILES } = await import("@/lib/seo");
+  it("links the enerG+ profiles and the EU only when asked (umbrella site)", () => {
+    const root = organizationJsonLd("https://www.nordoravital.com", "d", { sameAs: ENERG_SOCIAL_PROFILES, servesEu: true });
+    expect(root.sameAs).toEqual([...ENERG_SOCIAL_PROFILES]);
+    expect(root.areaServed.at(-1)).toEqual({ "@type": "AdministrativeArea", name: "European Union" });
+    const pro = organizationJsonLd("https://pro.nordoravital.com", "d");
+    expect("sameAs" in pro).toBe(false);
+    expect(pro.areaServed).toHaveLength(3);
+  });
+});

@@ -75,7 +75,17 @@ export function pageAlternates(
   };
 }
 
-export function organizationJsonLd(origin: string, description: string) {
+/** enerG+ social profiles run by Nordora Vital; linked from the umbrella site's Organization (sameAs). */
+export const ENERG_SOCIAL_PROFILES = [
+  "https://www.facebook.com/discoverenergplus/",
+  "https://www.instagram.com/nordoravital.energplus/",
+] as const;
+
+export function organizationJsonLd(
+  origin: string,
+  description: string,
+  options: { sameAs?: readonly string[]; servesEu?: boolean } = {},
+) {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -96,7 +106,10 @@ export function organizationJsonLd(origin: string, description: string) {
       { "@type": "Country", name: "Latvia" },
       { "@type": "Country", name: "Estonia" },
       { "@type": "Country", name: "Lithuania" },
+      // enerG+ orders are delivered across the EU (umbrella site only).
+      ...(options.servesEu ? [{ "@type": "AdministrativeArea", name: "European Union" }] : []),
     ],
+    ...(options.sameAs?.length ? { sameAs: [...options.sameAs] } : {}),
   };
 }
 

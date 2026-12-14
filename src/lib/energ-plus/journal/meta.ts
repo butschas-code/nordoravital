@@ -79,4 +79,13 @@ export const JOURNAL_META: Record<JournalSlug, JournalArticleMeta> = {
     products: ["power-pants", "power-socks-plus"],
     sources: [NHS_VARICOSE, NHS_DVT],
   },
+  "graphene-socks": {
+    slug: "graphene-socks",
+    published: "2026-12-14",
+    updated: "2026-12-14",
+    minutes: 4,
+    image: `${L}/hero-socks-v3.webp`,
+    products: ["power-socks-plus"],
+    sources: [NOBEL, MANCHESTER, THZ],
+  },
 };
