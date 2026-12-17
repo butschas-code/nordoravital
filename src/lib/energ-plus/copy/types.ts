@@ -206,6 +206,19 @@ export type EnergCopy = {
     steps: Feature[];
     pricesTitle: string;
     pricesLead: string;
+    /** The Performance Wear Package recommendation on the order page. `{amount}` and `{pct}` are filled in. */
+    packageOffer: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      items: string[];
+      why: string;
+      priceLabel: string;
+      singles: string;
+      save: string;
+      registration: string;
+      cta: string;
+    };
     form: OrderFormCopy;
     afterTitle: string;
     after: string[];
@@ -310,6 +323,19 @@ export type OrderFormCopy = FormCommonCopy & {
   sizeGuide: string;
   /** Summary line of the collapsed membership question. */
   memberToggle: string;
+  /** The Performance Wear Package block in the order form. */
+  package: {
+    title: string;
+    summary: string;
+    add: string;
+    remove: string;
+    shirtColours: string;
+    shirtSize: string;
+    pantsSize: string;
+    socksSize: string;
+    socksColour: string;
+    error: string;
+  };
 };
 
 export type MemberFormCopy = FormCommonCopy & {

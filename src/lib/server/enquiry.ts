@@ -19,6 +19,7 @@ import {
   formatAddressLines,
   type AddressValue,
 } from "@/lib/energ-plus/address";
+import { ENERG_PACKAGE } from "@/lib/energ-plus/catalog";
 
 const name = z.string().trim().min(2).max(120);
 const email = z.email().max(254);
@@ -91,13 +92,26 @@ export const energOrderSchema = z.object({
         bundle: z.boolean().optional(),
       }),
     )
-    .min(1)
     .max(12),
+  /** The Performance Wear Package, chosen on its own or next to single items. */
+  package: z
+    .object({
+      quantity: z.number().int().min(1).max(5),
+      shirtColours: z.enum(ENERG_PACKAGE.shirtColours),
+      shirtSize: z.string().trim().min(1).max(10),
+      pantsSize: z.string().trim().min(1).max(10),
+      socksSize: z.string().trim().min(1).max(10),
+      socksColour: z.enum(ENERG_PACKAGE.sockColours),
+    })
+    .optional(),
   estimateEur: z.string().trim().max(40).optional(),
   message: longText.optional(),
   locale: z.enum(["en", "lv", "de", "tr"]),
   consent: z.literal(true),
-}).superRefine(checkAddress);
+}).superRefine((data, ctx) => {
+  checkAddress(data, ctx);
+  if (data.items.length === 0 && !data.package) ctx.addIssue({ code: "custom", path: ["items"], message: "no items" });
+});
 
 export const energMemberSchema = z.object({
   firstName: personName,
@@ -180,18 +194,35 @@ const INTEREST: Record<EnergMember["interest"], string> = {
   unsure: "Not sure yet, wants to hear more",
 };
 
-const SUMMARY_WORDS: Record<EnergOrder["locale"], { set: string; size: string; total: string }> = {
-  en: { set: "2-pair set", size: "size", total: "Indicative total, confirmed when we order together" },
-  de: { set: "2er-Set", size: "Größe", total: "Richtwert, Bestätigung bei der gemeinsamen Bestellung" },
-  lv: { set: "2 pāru komplekts", size: "izmērs", total: "Orientējoša summa, apstiprināsim, pasūtot kopā" },
-  tr: { set: "2'li set", size: "beden", total: "Tahmini toplam, birlikte sipariş verirken onaylanır" },
+const SUMMARY_WORDS: Record<EnergOrder["locale"], { set: string; size: string; total: string; pkg: string; pairs: string }> = {
+  en: { set: "2-pair set", size: "size", total: "Indicative total, confirmed when we order together", pkg: "Performance Wear Package", pairs: "pairs" },
+  de: { set: "2er-Set", size: "Größe", total: "Richtwert, Bestätigung bei der gemeinsamen Bestellung", pkg: "Performance-Wear-Paket", pairs: "Paar" },
+  lv: { set: "2 pāru komplekts", size: "izmērs", total: "Orientējoša summa, apstiprināsim, pasūtot kopā", pkg: "Performance Wear komplekts", pairs: "pāri" },
+  tr: { set: "2'li set", size: "beden", total: "Tahmini toplam, birlikte sipariş verirken onaylanır", pkg: "Performance Wear Paketi", pairs: "çift" },
+};
+
+const SHIRT_MIX: Record<(typeof ENERG_PACKAGE.shirtColours)[number], string> = {
+  mixed: "1 × graphite-black + 1 × celadon-green",
+  "graphite-black": "2 × graphite-black",
+  "celadon-green": "2 × celadon-green",
 };
 
 function itemLines(data: EnergOrder, lang: EnergOrder["locale"] = "en") {
   const w = SUMMARY_WORDS[lang];
-  return data.items.map(
+  const lines = data.items.map(
     (i) => `${i.quantity} × ${PRODUCT_NAMES[i.product]} · ${i.variant} · ${w.size} ${i.size}${i.bundle ? ` · ${w.set}` : ""}`,
   );
+  const p = data.package;
+  if (p) {
+    const per = p.quantity > 1 ? ` (× ${p.quantity})` : "";
+    lines.unshift(
+      `${p.quantity} × ${w.pkg}:`,
+      `  ${PRODUCT_NAMES["power-shirt"]} · ${SHIRT_MIX[p.shirtColours]} · ${w.size} ${p.shirtSize}${per}`,
+      `  2 × ${PRODUCT_NAMES["power-pants"]} · black · ${w.size} ${p.pantsSize}${per}`,
+      `  3 ${w.pairs} ${PRODUCT_NAMES["power-socks-plus"]} · ${p.socksColour} · ${w.size} ${p.socksSize}${per}`,
+    );
+  }
+  return lines;
 }
 
 function orderSummary(data: EnergOrder, lang: EnergOrder["locale"] = "en") {
@@ -277,7 +308,7 @@ export function energOrderEmail(data: EnergOrder, from: string, to: string): Ema
     from,
     to: [to],
     replyTo: data.email,
-    subject: `[enerG+ order] ${name} — ${data.items.length} item(s)`,
+    subject: `[enerG+ order] ${name} — ${[data.package ? "Performance Wear Package" : "", data.items.length ? `${data.items.length} item(s)` : ""].filter(Boolean).join(" + ")}`,
     html: teamEmailHtml({
       label: "New enerG+ order request",
       name,
@@ -366,6 +397,7 @@ export function energOrderCrmLead(data: EnergOrder): OrbitEnergLead {
       member_status: data.memberStatus,
       ...(data.memberId ? { member_id: data.memberId } : {}),
       item_count: data.items.reduce((n, i) => n + i.quantity, 0),
+      ...(data.package ? { package: "performance-wear", package_quantity: data.package.quantity } : {}),
     },
   };
 }

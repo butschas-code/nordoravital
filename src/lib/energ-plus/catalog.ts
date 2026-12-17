@@ -149,3 +149,27 @@ export const ENERG_LIFESTYLE = {
 export function isEnergProductId(value: string): value is EnergProductId {
   return (ENERG_PRODUCT_IDS as readonly string[]).includes(value);
 }
+
+/**
+ * The Performance Wear Package: 2 Power Shirts, 2 Power Pants and 3 pairs of Power Socks Plus
+ * (the socks free). Our customer price, RM 1,499; the ECentra registration that comes with it is
+ * set up with the buyer personally in the order call.
+ */
+export const ENERG_PACKAGE = {
+  id: "performance-package",
+  priceMyr: 1499,
+  contents: { "power-shirt": 2, "power-pants": 2, "power-socks-plus": 3 } as const satisfies Record<EnergProductId, number>,
+  /** Shirt colour mixes the buyer can choose. */
+  shirtColours: ["mixed", "graphite-black", "celadon-green"] as const,
+  sockColours: ["black", "grey"] as const,
+};
+export type EnergPackageShirtColours = (typeof ENERG_PACKAGE.shirtColours)[number];
+export type EnergPackageSockColour = (typeof ENERG_PACKAGE.sockColours)[number];
+
+/** What the package's pieces cost when bought one by one at retail prices, MYR. */
+export function packageSinglesMyr(): number {
+  return (Object.entries(ENERG_PACKAGE.contents) as [EnergProductId, number][]).reduce(
+    (sum, [id, qty]) => sum + ENERG_PRODUCTS[id].variants[0].retailMyr * qty,
+    0,
+  );
+}

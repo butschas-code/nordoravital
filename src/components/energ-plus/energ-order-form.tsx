@@ -6,8 +6,11 @@ import { trackPixel } from "@/lib/meta-pixel";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type FormEvent } from "react";
 import {
+  ENERG_PACKAGE,
   ENERG_PRODUCT_IDS,
   ENERG_PRODUCTS,
+  type EnergPackageShirtColours,
+  type EnergPackageSockColour,
   type EnergColourId,
   type EnergProductId,
 } from "@/lib/energ-plus/catalog";
@@ -19,7 +22,23 @@ import { ADDRESS_FIELD_ORDER, type AddressField } from "@/lib/energ-plus/address
 
 type Item = { key: number; product: EnergProductId | ""; variant: string; size: string; quantity: number; bundle: boolean };
 type MemberStatus = "none" | "member" | "join";
-type Field = "firstName" | "lastName" | "email" | AddressField | "consent" | "items";
+type Field = "firstName" | "lastName" | "email" | AddressField | "consent" | "items" | "package";
+type Package = {
+  quantity: number;
+  shirtColours: EnergPackageShirtColours;
+  shirtSize: string;
+  pantsSize: string;
+  socksSize: string;
+  socksColour: EnergPackageSockColour;
+};
+const newPackage = (): Package => ({
+  quantity: 1,
+  shirtColours: "mixed",
+  shirtSize: "",
+  pantsSize: "",
+  socksSize: "",
+  socksColour: "black",
+});
 
 export const inputClass = `mt-1.5 block w-full rounded-[12px] border border-[var(--e-line)] bg-white px-3.5 py-3 text-base text-[var(--e-ink)] transition-[border-color,box-shadow] placeholder:text-[var(--e-muted)]/70 focus:border-[var(--e-celadon-deep)] focus:outline-none focus:ring-[3px] focus:ring-[var(--e-celadon)]/35 aria-[invalid=true]:border-[#9b3d3d]`;
 export const labelClass = "block text-[0.9rem] font-medium text-[var(--e-ink)]";
@@ -37,7 +56,7 @@ const emptyItem = (product: EnergProductId | "" = "", variant = "", size = "", k
 });
 
 /** Fields in on-screen order, so a failed submit can take the buyer to the first one to fix. */
-const FIELD_ORDER: Field[] = ["items", "firstName", "lastName", "email", ...ADDRESS_FIELD_ORDER, "consent"];
+const FIELD_ORDER: Field[] = ["package", "items", "firstName", "lastName", "email", ...ADDRESS_FIELD_ORDER, "consent"];
 
 export function EnergOrderForm({
   copy,
@@ -50,7 +69,10 @@ export function EnergOrderForm({
   initialProduct,
   initialVariant,
   initialSize,
+  initialPackage,
 }: {
+  /** Starts with the Performance Wear Package chosen, from `?package=1`. */
+  initialPackage?: boolean;
   /** Pre-selected product, colour and size, from `?product=&colour=&size=` on links from product pages. */
   initialProduct?: EnergProductId;
   initialVariant?: string;
@@ -66,6 +88,7 @@ export function EnergOrderForm({
   const uid = useId();
   const id = (n: string) => `${uid}-${n}`;
   const [items, setItems] = useState<Item[]>(() => [emptyItem(initialProduct ?? "", initialVariant, initialSize, 0)]);
+  const [pkg, setPkg] = useState<Package | null>(() => (initialPackage ? newPackage() : null));
   const [memberStatus, setMemberStatus] = useState<MemberStatus>("none");
   const [form, setForm] = useState({
     firstName: "",
@@ -93,7 +116,7 @@ export function EnergOrderForm({
   function showFirstError(found: Partial<Record<Field, string>>) {
     const first = FIELD_ORDER.find((f) => found[f]);
     if (!first) return;
-    const target = document.getElementById(first === "items" ? id("items") : id(first));
+    const target = document.getElementById(first === "items" ? id("items") : first === "package" ? id("package") : id(first));
     target?.scrollIntoView({ block: "center", behavior: "smooth" });
     (target?.querySelector<HTMLElement>("select, input") ?? target)?.focus({ preventScroll: true });
   }
@@ -107,7 +130,7 @@ export function EnergOrderForm({
         return sum + v.retailMyr * item.quantity;
       }, 0),
     [items],
-  );
+  ) + (pkg ? ENERG_PACKAGE.priceMyr * pkg.quantity : 0);
   const totalEur = totalMyr ? formatEur(myrToEur(totalMyr, rate), locale) : "";
 
   const update = (key: number, patch: Partial<Item>) =>
@@ -120,7 +143,10 @@ export function EnergOrderForm({
     if (!isValidEmail(form.email)) next.email = copy.errors.email;
     Object.assign(next, addressErrors(address, copy.errors));
     if (!consent) next.consent = copy.errors.consent;
-    if (items.some((i) => !i.product || !i.variant || !i.size)) next.items = copy.errors.items;
+    if (pkg && (!pkg.shirtSize || !pkg.pantsSize || !pkg.socksSize)) next.package = copy.package.error;
+    // With the package chosen, rows left empty are simply ignored.
+    const rows = pkg ? items.filter((i) => i.product) : items;
+    if ((!pkg && rows.length === 0) || rows.some((i) => !i.product || !i.variant || !i.size)) next.items = copy.errors.items;
     setErrors(next);
     showFirstError(next);
     return Object.keys(next).length === 0;
@@ -139,7 +165,8 @@ export function EnergOrderForm({
       ...addressPayload(address),
       memberStatus,
       memberId: form.memberId.trim() || undefined,
-      items: items.map((i) => ({
+      package: pkg ?? undefined,
+      items: items.filter((i) => i.product).map((i) => ({
         product: i.product,
         variant: i.variant,
         size: i.size,
@@ -161,12 +188,13 @@ export function EnergOrderForm({
         const value = totalMyr ? Math.round(myrToEur(totalMyr, rate) * 100) / 100 : undefined;
         trackPixel("Lead", {
           content_category: "enerG+",
-          content_ids: items.map((i) => i.product),
+          content_ids: [...(pkg ? [ENERG_PACKAGE.id] : []), ...items.filter((i) => i.product).map((i) => i.product)],
           ...(value ? { value, currency: "EUR" } : {}),
         });
         captureEvent("energ_order_submitted", {
-          products: items.map((i) => i.product),
-          item_count: items.reduce((n, i) => n + i.quantity, 0),
+          products: items.filter((i) => i.product).map((i) => i.product),
+          package_quantity: pkg?.quantity ?? 0,
+          item_count: items.filter((i) => i.product).reduce((n, i) => n + i.quantity, 0),
           size_unsure: items.some((i) => i.size === copy.sizeUnsureValue),
           member_status: memberStatus,
           value_eur: value,
@@ -180,6 +208,7 @@ export function EnergOrderForm({
       const server: Partial<Record<Field, string>> = {};
       for (const f of body.fields ?? []) {
         if (f === "items") server.items = copy.errors.items;
+        else if (f === "package") server.package = copy.package.error;
         else if ((ADDRESS_FIELD_ORDER as readonly string[]).includes(f))
           server[f as AddressField] = addressErrorText(f as AddressField, address.country, copy.errors);
         else if (f in copy.errors && f !== "items") server[f as Exclude<Field, "items">] = copy.errors[f as keyof typeof copy.errors];
@@ -234,6 +263,33 @@ export function EnergOrderForm({
     </div>
   );
 
+  const sizeOptions = (product: EnergProductId): [string, string][] => [
+    ...ENERG_PRODUCTS[product].sizes.map((sz) => [sz, sz] as [string, string]),
+    [copy.sizeUnsureValue, copy.sizeUnsure],
+  ];
+
+  const pkgSelect = (name: keyof Omit<Package, "quantity">, label: string, options: [string, string][], chooseFirst = false) => (
+    <div className={name === "shirtColours" ? "sm:col-span-2" : undefined}>
+      <label htmlFor={id(`pkg-${name}`)} className={labelClass}>
+        {label}
+      </label>
+      <select
+        id={id(`pkg-${name}`)}
+        value={pkg?.[name] ?? ""}
+        onChange={(e) => setPkg((p) => (p ? { ...p, [name]: e.target.value } : p))}
+        aria-invalid={errors.package && chooseFirst && !pkg?.[name] ? true : undefined}
+        className={inputClass}
+      >
+        {chooseFirst ? <option value="">{copy.choose}</option> : null}
+        {options.map(([value, text]) => (
+          <option key={value} value={value}>
+            {text}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
   return (
     <form noValidate onSubmit={onSubmit} aria-labelledby={id("title")} className="space-y-10">
       <h2 id={id("title")} className="sr-only">
@@ -242,6 +298,77 @@ export function EnergOrderForm({
 
       <fieldset id={id("items")} className="scroll-mt-24">
         <legend className="font-heading text-[1.25rem] font-bold text-[var(--e-ink)]">{copy.itemsTitle}</legend>
+        {pkg ? (
+          <div id={id("package")} className="mt-4 scroll-mt-24 rounded-[16px] border-2 border-[var(--e-celadon-deep)] bg-[var(--e-celadon-wash)] p-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-heading text-[1.05rem] font-bold text-[var(--e-ink)]">enerG+ {copy.package.title}</p>
+              <p className="text-[1rem] font-semibold text-[var(--e-ink)]">
+                {formatEur(myrToEur(ENERG_PACKAGE.priceMyr, rate), locale)}{" "}
+                <span className="text-[0.8rem] font-normal text-[var(--e-muted)]">({formatMyr(ENERG_PACKAGE.priceMyr, locale)})</span>
+              </p>
+            </div>
+            <p className="mt-1 text-[0.88rem] text-[var(--e-muted)]">{copy.package.summary}</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {pkgSelect("shirtColours", copy.package.shirtColours, [
+                ["mixed", `1 × ${colours["graphite-black"]}, 1 × ${colours["celadon-green"]}`],
+                ["graphite-black", `2 × ${colours["graphite-black"]}`],
+                ["celadon-green", `2 × ${colours["celadon-green"]}`],
+              ])}
+              {pkgSelect("shirtSize", copy.package.shirtSize, sizeOptions("power-shirt"), true)}
+              {pkgSelect("pantsSize", copy.package.pantsSize, sizeOptions("power-pants"), true)}
+              {pkgSelect("socksSize", copy.package.socksSize, sizeOptions("power-socks-plus"), true)}
+              {pkgSelect(
+                "socksColour",
+                copy.package.socksColour,
+                ENERG_PACKAGE.sockColours.map((c) => [c, colours[c]] as [string, string]),
+              )}
+              <div>
+                <label htmlFor={id("pkg-qty")} className={labelClass}>
+                  {copy.quantity}
+                </label>
+                <input
+                  id={id("pkg-qty")}
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={5}
+                  value={pkg.quantity}
+                  onChange={(e) => setPkg({ ...pkg, quantity: Math.min(5, Math.max(1, Number(e.target.value) || 1)) })}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+            {errors.package ? (
+              <p role="alert" className={errorClass}>
+                {errors.package}
+              </p>
+            ) : null}
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setPkg(null)}
+                className={`min-h-11 rounded-full px-3 text-[0.88rem] text-[var(--e-muted)] underline underline-offset-4 hover:text-[var(--e-ink)] ${energFocus}`}
+              >
+                {copy.package.remove}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPkg(newPackage())}
+            className={`mt-4 flex min-h-14 w-full flex-wrap items-center justify-between gap-2 rounded-[16px] border-2 border-dashed border-[var(--e-celadon-deep)] bg-[var(--e-celadon-wash)] px-4 py-3 text-left hover:border-solid ${energFocus}`}
+          >
+            <span>
+              <span className="block font-semibold text-[var(--e-ink)]">+ {copy.package.add}</span>
+              <span className="block text-[0.85rem] text-[var(--e-muted)]">{copy.package.summary}</span>
+            </span>
+            <span className="font-semibold text-[var(--e-ink)]">
+              {formatEur(myrToEur(ENERG_PACKAGE.priceMyr, rate), locale)}{" "}
+              <span className="text-[0.8rem] font-normal text-[var(--e-muted)]">({formatMyr(ENERG_PACKAGE.priceMyr, locale)})</span>
+            </span>
+          </button>
+        )}
         <ol className="mt-4 space-y-3">
           {items.map((item, index) => {
             const product = item.product ? ENERG_PRODUCTS[item.product] : null;
@@ -506,7 +633,7 @@ export function EnergOrderForm({
  * Render inside <Suspense> with a plain form as fallback.
  */
 export function EnergOrderFormFromQuery(
-  props: Omit<ComponentProps<typeof EnergOrderForm>, "initialProduct" | "initialVariant" | "initialSize">,
+  props: Omit<ComponentProps<typeof EnergOrderForm>, "initialProduct" | "initialVariant" | "initialSize" | "initialPackage">,
 ) {
   const params = useSearchParams();
   const requested = params.get("product");
@@ -518,13 +645,15 @@ export function EnergOrderFormFromQuery(
   const initialVariant = product?.variants.some((v) => v.id === colour) ? colour : undefined;
   const initialSize =
     product && ((product.sizes as readonly string[]).includes(size) || size === props.copy.sizeUnsureValue) ? size : undefined;
+  const initialPackage = params.get("package") === "1";
   return (
     <EnergOrderForm
-      key={`${initialProduct ?? "none"}-${initialVariant ?? ""}-${initialSize ?? ""}`}
+      key={`${initialProduct ?? "none"}-${initialVariant ?? ""}-${initialSize ?? ""}-${initialPackage}`}
       {...props}
       initialProduct={initialProduct}
       initialVariant={initialVariant}
       initialSize={initialSize}
+      initialPackage={initialPackage}
     />
   );
 }

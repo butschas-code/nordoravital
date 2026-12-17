@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { Arrow, Container, FeatureGrid, PriceList, RateNote, energBtnBright } from "@/components/energ-plus/energ-parts";
+import { Arrow, Container, FeatureGrid, PriceList, RateNote, energBtnBright, energBtnDark } from "@/components/energ-plus/energ-parts";
 import { EnergHero, LivingSection, ParallaxBand } from "@/components/energ-plus/energ-hero";
 import { Magnetic } from "@/components/motion/living";
 import { getEnergStory } from "@/lib/energ-plus/story";
@@ -8,8 +8,10 @@ import { Suspense } from "react";
 import { EnergOrderForm, EnergOrderFormFromQuery } from "@/components/energ-plus/energ-order-form";
 import { EnergShell } from "@/components/energ-plus/energ-shell";
 import { ENERG_PATHS, energHref, getEnergCopy } from "@/lib/energ-plus";
-import { ENERG_PRODUCT_IDS, type EnergProductId } from "@/lib/energ-plus/catalog";
-import { getMyrEurRate } from "@/lib/energ-plus/currency";
+import Image from "next/image";
+import { ENERG_PACKAGE, ENERG_PRODUCT_IDS, packageSinglesMyr, type EnergProductId } from "@/lib/energ-plus/catalog";
+import { formatEur, formatMyr, getMyrEurRate, myrToEur, type MyrEurRate } from "@/lib/energ-plus/currency";
+import type { EnergCopy } from "@/lib/energ-plus/copy/types";
 import { ENERG_SCENES } from "@/lib/energ-plus/scenes";
 import { energMetadata } from "@/lib/energ-plus/metadata";
 import { proSiteHref } from "@/lib/root-site";
@@ -32,7 +34,78 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Order request: no web shop. Visitors send their selection; we confirm by email before anything is ordered. */
+/** "€332 (RM 1,499)": euro first, ringgit small in brackets, as everywhere on the enerG+ pages. */
+function EurMyr({ myr, rate, locale, big = false }: { myr: number; rate: MyrEurRate; locale: string; big?: boolean }) {
+  return (
+    <>
+      <span className={big ? "font-heading text-[clamp(2rem,4vw,2.6rem)] font-bold leading-none" : "font-semibold"}>
+        {formatEur(myrToEur(myr, rate), locale)}
+      </span>{" "}
+      <span className="text-[0.82rem] font-normal text-[var(--e-muted)]">({formatMyr(myr, locale)})</span>
+    </>
+  );
+}
+
+/** The Performance Wear Package: what's in it, why it's good value, and a link that preselects it in the form. */
+function PackageOffer({ copy, rate, locale, href }: { copy: EnergCopy; rate: MyrEurRate; locale: string; href: string }) {
+  const p = copy.order.packageOffer;
+  const singles = packageSinglesMyr();
+  const saved = singles - ENERG_PACKAGE.priceMyr;
+  const pct = String(Math.round((saved / singles) * 100));
+  const amount = (myr: number) => `${formatEur(myrToEur(myr, rate), locale)} (${formatMyr(myr, locale)})`;
+  const photo = "relative overflow-hidden rounded-[24px] shadow-[0_30px_60px_-40px_rgba(23,38,31,0.55)]";
+  return (
+    <LivingSection tone="fresh" aria-labelledby="package-h" className="py-12 sm:py-16">
+      <Container className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4">
+          <div className={`${photo} row-span-2 min-h-full`}>
+            <Image src={`${L}/shirt-run-v3.webp`} alt="" fill sizes="(max-width: 1023px) 50vw, 400px" className="object-cover" />
+          </div>
+          <div className={`${photo} aspect-[4/3]`}>
+            <Image src={`${L}/pants-yoga-v3.webp`} alt="" fill sizes="(max-width: 1023px) 50vw, 400px" className="object-cover" />
+          </div>
+          <div className={`${photo} aspect-[4/3]`}>
+            <Image src={`${L}/socks-kitchen-v3.webp`} alt="" fill sizes="(max-width: 1023px) 50vw, 400px" className="object-cover" />
+          </div>
+        </div>
+        <div>
+          <p className="text-[0.85rem] font-semibold uppercase tracking-[0.12em] text-[var(--e-celadon-deep)]">{p.eyebrow}</p>
+          <h2 id="package-h" className="energ-display mt-3 text-[clamp(1.8rem,3.6vw,2.8rem)] text-[var(--e-ink)]">
+            {p.title}
+          </h2>
+          <p className="mt-4 text-[1.05rem] leading-[1.7] text-[var(--e-muted)]">{p.lead}</p>
+          <ul className="mt-5 space-y-2">
+            {p.items.map((item) => (
+              <li key={item} className="flex gap-3 text-[1rem] text-[var(--e-ink)]">
+                <span aria-hidden className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--e-celadon-deep)]" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[1rem] leading-[1.7] text-[var(--e-muted)]">{p.why}</p>
+          <div className="mt-6 rounded-[20px] bg-white/90 p-5">
+            <p className="text-[0.85rem] text-[var(--e-muted)]">{p.priceLabel}</p>
+            <p className="mt-1 text-[var(--e-ink)]">
+              <EurMyr myr={ENERG_PACKAGE.priceMyr} rate={rate} locale={locale} big />
+            </p>
+            <p className="mt-3 text-[0.92rem] text-[var(--e-muted)]">
+              <span className="line-through decoration-[var(--e-muted)]/60">{p.singles.replace("{amount}", amount(singles))}</span>
+            </p>
+            <p className="mt-1 text-[0.98rem] font-semibold text-[var(--e-celadon-deep)]">
+              {p.save.replace("{amount}", amount(saved)).replace("{pct}", pct)}
+            </p>
+            <p className="mt-3 text-[0.88rem] leading-relaxed text-[var(--e-muted)]">{p.registration}</p>
+          </div>
+          <a href={href} className={`${energBtnDark} mt-6 bg-[var(--e-ink)]`}>
+            {p.cta} <Arrow />
+          </a>
+        </div>
+      </Container>
+    </LivingSection>
+  );
+}
+
+/** Order request: no web shop. Visitors send their selection; we order together in a short online call. */
 export default async function EnergOrderPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -89,6 +162,8 @@ export default async function EnergOrderPage({ params }: Props) {
         </Magnetic>
       </EnergHero>
 
+      <PackageOffer copy={copy} rate={rate} locale={locale} href={`${energHref(locale, PATH)}?package=1#order-form`} />
+
       <LivingSection tone="sky" wash="band-mint" id="order-form" aria-label={o.form.title} className="scroll-mt-20 py-12 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
           <div className="min-w-0 rounded-[28px] bg-white p-5 shadow-[0_40px_80px_-50px_rgba(23,38,31,0.5)] sm:p-9">
@@ -102,6 +177,15 @@ export default async function EnergOrderPage({ params }: Props) {
             </h2>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--e-muted)]">{o.pricesLead}</p>
             <div className="mt-6 space-y-6">
+              <div>
+                <h3 className="mb-2 font-heading text-[1rem] font-semibold text-[var(--e-ink)]">enerG+ {o.form.package.title}</h3>
+                <div className="rounded-[16px] border-2 border-[var(--e-celadon-deep)] bg-[var(--e-celadon-wash)] p-4">
+                  <p className="text-[0.85rem] text-[var(--e-muted)]">{o.form.package.summary}</p>
+                  <p className="mt-2 text-[1.05rem] text-[var(--e-ink)]">
+                    <EurMyr myr={ENERG_PACKAGE.priceMyr} rate={rate} locale={locale} />
+                  </p>
+                </div>
+              </div>
               {ENERG_PRODUCT_IDS.map((id) => (
                 <div key={id}>
                   <h3 className="mb-2 font-heading text-[1rem] font-semibold text-[var(--e-ink)]">enerG+ {names[id]}</h3>

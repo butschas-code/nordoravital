@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getEnergCopy, getJournal } from "@/lib/energ-plus";
-import { ENERG_PRODUCT_IDS, ENERG_PRODUCTS, SIZE_CHARTS } from "@/lib/energ-plus/catalog";
+import { ENERG_PACKAGE, ENERG_PRODUCT_IDS, ENERG_PRODUCTS, packageSinglesMyr, SIZE_CHARTS } from "@/lib/energ-plus/catalog";
 import { en } from "@/lib/energ-plus/copy/en";
 import { formatEur, formatMyr, myrToEur, parseRateResponse } from "@/lib/energ-plus/currency";
 import { journalEn } from "@/lib/energ-plus/journal/en";
@@ -131,6 +131,20 @@ describe("enerG+ order and membership requests", () => {
     expect(energOrderSchema.safeParse({ ...order, items: [{ ...order.items[0], quantity: 50 }] }).success).toBe(false);
     expect(energOrderSchema.safeParse({ ...order, items: [{ ...order.items[0], product: "power-hat" }] }).success).toBe(false);
     expect(energOrderSchema.safeParse({ ...order, consent: false }).success).toBe(false);
+  });
+
+  it("accepts the Performance Wear Package on its own and needs its sizes", () => {
+    const pkg = { quantity: 1, shirtColours: "mixed", shirtSize: "L", pantsSize: "XL", socksSize: "L", socksColour: "black" };
+    const order = { ...person, memberStatus: "none", items: [], package: pkg, locale: "en" };
+    expect(energOrderSchema.safeParse(order).success).toBe(true);
+    expect(energOrderSchema.safeParse({ ...order, package: undefined }).success).toBe(false);
+    expect(energOrderSchema.safeParse({ ...order, package: { ...pkg, pantsSize: "" } }).success).toBe(false);
+    expect(energOrderSchema.safeParse({ ...order, package: { ...pkg, shirtColours: "pink" } }).success).toBe(false);
+  });
+
+  it("prices the package below the same pieces bought singly", () => {
+    expect(packageSinglesMyr()).toBe(2154);
+    expect(ENERG_PACKAGE.priceMyr).toBeLessThan(packageSinglesMyr());
   });
 
   it("requires a phone number and a plausible birth year for membership", () => {
