@@ -246,7 +246,8 @@ export type FormCommonCopy = {
   email: string;
   phone: string;
   country: string;
-  countryPlaceholder: string;
+  /** Labels of the split address fields, shared by the order and partner forms. */
+  addressFields: AddressFieldsCopy;
   message: string;
   messagePlaceholder: string;
   consent: string;
@@ -262,9 +263,27 @@ export type FormCommonCopy = {
     lastName: string;
     email: string;
     country: string;
+    street: string;
+    houseNumber: string;
+    postalCode: string;
+    zip: string;
+    city: string;
+    state: string;
     consent: string;
     items: string;
   };
+};
+
+export type AddressFieldsCopy = {
+  street: string;
+  houseNumber: string;
+  line2: string;
+  postalCode: string;
+  zip: string;
+  optional: string;
+  city: string;
+  state: string;
+  choose: string;
 };
 
 export type OrderFormCopy = FormCommonCopy & {
@@ -298,7 +317,8 @@ export type MemberFormCopy = FormCommonCopy & {
   interest: string;
   interestOptions: { prices: string; business: string; unsure: string };
   sponsorNote: string;
-  city: string;
+  address: string;
+  addressHelp: string;
   birthYear: string;
   birthYearHelp: string;
   languagesLabel: string;

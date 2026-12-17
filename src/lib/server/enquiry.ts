@@ -12,6 +12,13 @@ import {
 } from "./email-templates";
 import { parseEurAmount, recordOrbitLead, type OrbitEnergLead } from "./orbit-crm";
 import { sendEmail, type EmailMessage } from "./send-email";
+import {
+  addressProblems,
+  COUNTRY_CODES,
+  countryName,
+  formatAddressLines,
+  type AddressValue,
+} from "@/lib/energ-plus/address";
 
 const name = z.string().trim().min(2).max(120);
 const email = z.email().max(254);
@@ -45,7 +52,24 @@ export const bookingSchema = z.object({
 });
 
 const personName = z.string().trim().min(1).max(80);
-const country = z.string().trim().min(2).max(80);
+
+/** A postal address split into its parts. `state` is a USPS code, required for US addresses only. */
+const addressShape = {
+  country: z.enum(COUNTRY_CODES),
+  street: z.string().trim().min(1).max(120),
+  houseNumber: z.string().trim().min(1).max(20),
+  addressLine2: z.string().trim().max(120).optional(),
+  postalCode: z.string().trim().max(12).optional(),
+  city: z.string().trim().min(1).max(80),
+  state: z.string().trim().max(2).optional(),
+};
+
+/** Postcode format (ZIP in the US) and the US state: rules that depend on the country. */
+function checkAddress(data: AddressValue, ctx: z.RefinementCtx) {
+  for (const field of addressProblems(data)) {
+    ctx.addIssue({ code: "custom", path: [field], message: `invalid ${field}` });
+  }
+}
 
 export const ENERG_ORDER_PRODUCTS = ["power-socks-plus", "power-pants", "power-shirt"] as const;
 
@@ -54,8 +78,7 @@ export const energOrderSchema = z.object({
   lastName: personName,
   email,
   phone: z.string().trim().max(40).optional(),
-  country,
-  address: z.string().trim().max(400).optional(),
+  ...addressShape,
   memberStatus: z.enum(["none", "member", "join"]),
   memberId: z.string().trim().max(40).optional(),
   items: z
@@ -74,22 +97,21 @@ export const energOrderSchema = z.object({
   message: longText.optional(),
   locale: z.enum(["en", "lv", "de", "tr"]),
   consent: z.literal(true),
-});
+}).superRefine(checkAddress);
 
 export const energMemberSchema = z.object({
   firstName: personName,
   lastName: personName,
   email,
   phone: z.string().trim().min(5).max(40),
-  country,
-  city: z.string().trim().max(80).optional(),
+  ...addressShape,
   birthYear: z.string().trim().regex(/^(19|20)\d{2}$/).optional(),
   interest: z.enum(["prices", "business", "unsure"]),
   language: z.enum(["en", "lv", "de", "tr"]),
   message: longText.optional(),
   locale: z.enum(["en", "lv", "de", "tr"]),
   consent: z.literal(true),
-});
+}).superRefine(checkAddress);
 
 export type EnergOrder = z.infer<typeof energOrderSchema>;
 export type EnergMember = z.infer<typeof energMemberSchema>;
@@ -159,10 +181,10 @@ const INTEREST: Record<EnergMember["interest"], string> = {
 };
 
 const SUMMARY_WORDS: Record<EnergOrder["locale"], { set: string; size: string; total: string }> = {
-  en: { set: "2-pair set", size: "size", total: "Indicative total, confirmed by email" },
-  de: { set: "2er-Set", size: "Größe", total: "Richtwert, Bestätigung per E-Mail" },
-  lv: { set: "2 pāru komplekts", size: "izmērs", total: "Orientējoša summa, apstiprināsim e-pastā" },
-  tr: { set: "2'li set", size: "beden", total: "Tahmini toplam, e-postayla onaylanır" },
+  en: { set: "2-pair set", size: "size", total: "Indicative total, confirmed when we order together" },
+  de: { set: "2er-Set", size: "Größe", total: "Richtwert, Bestätigung bei der gemeinsamen Bestellung" },
+  lv: { set: "2 pāru komplekts", size: "izmērs", total: "Orientējoša summa, apstiprināsim, pasūtot kopā" },
+  tr: { set: "2'li set", size: "beden", total: "Tahmini toplam, birlikte sipariş verirken onaylanır" },
 };
 
 function itemLines(data: EnergOrder, lang: EnergOrder["locale"] = "en") {
@@ -243,8 +265,7 @@ export function energOrderEmail(data: EnergOrder, from: string, to: string): Ema
     ["Name", name],
     ["Email", data.email],
     ...(data.phone ? ([["Phone", data.phone]] as [string, string][]) : []),
-    ["Country", data.country],
-    ...(data.address ? ([["Delivery address", data.address]] as [string, string][]) : []),
+    ["Delivery address", formatAddressLines(data).join("\n")],
     ["ECentra membership", data.memberStatus],
     ...(data.memberId ? ([["Member ID", data.memberId]] as [string, string][]) : []),
     ["Items", items],
@@ -276,8 +297,7 @@ export function energMemberEmail(data: EnergMember, from: string, to: string): E
     ["Name", name],
     ["Email", data.email],
     ["Phone", data.phone],
-    ["Country", data.country],
-    ...(data.city ? ([["City", data.city]] as [string, string][]) : []),
+    ["Address", formatAddressLines(data).join("\n")],
     ...(data.birthYear ? ([["Year of birth", data.birthYear]] as [string, string][]) : []),
     ["Interest", data.interest],
     ["Call language", data.language],
@@ -307,6 +327,23 @@ const MEMBER_STATUS: Record<EnergOrder["memberStatus"], string> = {
   join: "Wants to join",
 };
 
+/** Country name, city and the full address on one line, in the fields Orbit already has. */
+function crmAddress(a: AddressValue) {
+  return { country: countryName(a.country, "en"), city: a.city, address: formatAddressLines(a).join(", ") };
+}
+
+/** Each address part on its own, so the CRM can fill a structured address. */
+function crmAddressDetails(a: AddressValue) {
+  return {
+    country_code: a.country,
+    street: a.street,
+    house_number: a.houseNumber,
+    ...(a.addressLine2 ? { address_line2: a.addressLine2 } : {}),
+    ...(a.postalCode ? { postal_code: a.postalCode } : {}),
+    ...(a.state ? { state: a.state } : {}),
+  };
+}
+
 /** The order as an Orbit CRM lead under Nordora Vital. */
 export function energOrderCrmLead(data: EnergOrder): OrbitEnergLead {
   const lines = [...itemLines(data)];
@@ -320,12 +357,12 @@ export function energOrderCrmLead(data: EnergOrder): OrbitEnergLead {
     lastName: data.lastName,
     email: data.email,
     phone: data.phone,
-    country: data.country,
-    address: data.address,
+    ...crmAddress(data),
     locale: data.locale,
     summary: lines.join("\n"),
     estimatedValueEur: parseEurAmount(data.estimateEur),
     details: {
+      ...crmAddressDetails(data),
       member_status: data.memberStatus,
       ...(data.memberId ? { member_id: data.memberId } : {}),
       item_count: data.items.reduce((n, i) => n + i.quantity, 0),
@@ -344,11 +381,10 @@ export function energMemberCrmLead(data: EnergMember): OrbitEnergLead {
     lastName: data.lastName,
     email: data.email,
     phone: data.phone,
-    country: data.country,
-    city: data.city,
+    ...crmAddress(data),
     locale: data.locale,
     summary: lines.join("\n"),
-    details: { interest: data.interest, call_language: data.language },
+    details: { ...crmAddressDetails(data), interest: data.interest, call_language: data.language },
   };
 }
 

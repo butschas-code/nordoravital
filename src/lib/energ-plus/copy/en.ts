@@ -1,4 +1,26 @@
-import type { EnergCopy } from "./types";
+import type { AddressFieldsCopy, EnergCopy, FormCommonCopy } from "./types";
+
+const addressFields: AddressFieldsCopy = {
+  street: "Street",
+  houseNumber: "House no.",
+  line2: "Apartment, floor, etc. (optional)",
+  postalCode: "Postcode",
+  zip: "ZIP code",
+  optional: "(optional)",
+  city: "City",
+  state: "State",
+  choose: "Choose…",
+};
+
+const addressErrors: Pick<FormCommonCopy["errors"], "country" | "street" | "houseNumber" | "postalCode" | "zip" | "city" | "state"> = {
+  country: "Please choose your country.",
+  street: "Please enter your street.",
+  houseNumber: "Please enter your house number.",
+  postalCode: "Please enter a valid postcode.",
+  zip: "Please enter a valid ZIP code.",
+  city: "Please enter your city.",
+  state: "Please choose your state.",
+};
 
 const careList = [
   "Hand wash or gentle machine wash, cold, with a mild detergent.",
@@ -53,7 +75,7 @@ export const en: EnergCopy = {
     illustrative: "Lifestyle images are illustrative.",
     onThisPage: "On this page",
     inShort: "In short",
-    noPayment: "No payment now. We confirm the price and delivery personally, usually within one working day.",
+    noPayment: "No payment now. We get in touch, usually within one working day, and place your order together with you in a short online call.",
     notSure: "Not sure",
   },
   price: {
@@ -177,7 +199,7 @@ export const en: EnergCopy = {
     ],
     orderTitle: "How ordering works",
     orderBody:
-      "We don't run a web shop. Send us an order request with your sizes and colours; we confirm availability, the final price in euro and delivery, and place the order with ECentra for you.",
+      "We don't run a web shop. Send us an order request with your sizes and colours; we get in touch to arrange a short online call and place the order with ECentra together with you.",
     faqTitle: "Quick answers",
     faq: [
       {
@@ -190,7 +212,7 @@ export const en: EnergCopy = {
       },
       {
         q: "How do I order?",
-        a: "Fill in the order request with the products, sizes and colours you want. We confirm the price in euro, delivery and payment by email before anything is ordered.",
+        a: "Fill in the order request with the products, sizes and colours you want. We then get in touch and place the order together with you in a short online call. You see the final price before you pay.",
       },
       {
         q: "Why are prices in Malaysian ringgit?",
@@ -722,7 +744,7 @@ export const en: EnergCopy = {
         items: [
           { q: "Why are prices shown in ringgit?", a: "ECentra is based in Malaysia and sets prices in MYR. We convert them to euro at the daily ECB reference rate and show the date and rate." },
           { q: "Can I become an ECentra member?", a: "Yes, anyone can join. The partner page explains how it works, and we help you register." },
-          { q: "Can I buy directly on this website?", a: "Not yet. Send an order request; we confirm the euro price, delivery and payment by email, then order from ECentra for you." },
+          { q: "Can I buy directly on this website?", a: "Not yet. Send an order request; we then place the order with ECentra together with you in a short online call." },
           { q: "Can I return enerG+?", a: "For hygiene reasons, worn garments cannot be returned, so check the size guide or ask us before ordering. If something arrives faulty or in the wrong size or colour, tell us within 7 days of delivery, with a photo, and we arrange a replacement through ECentra." },
           { q: "Do you deliver outside Latvia?", a: "Yes. We can place orders for customers anywhere in the EU. Delivery time and cost are confirmed with your order." },
         ],
@@ -733,15 +755,15 @@ export const en: EnergCopy = {
     meta: {
       title: "Buy enerG+ graphene clothing in Latvia and the EU",
       description:
-        "Order enerG+ graphene socks, leggings and T-shirts in Europe through Nordora Vital: personal confirmation, prices in euro, EU delivery. Pay only once you agree.",
+        "Order enerG+ graphene socks, leggings and T-shirts in Europe through Nordora Vital: a short personal call, prices in euro, EU delivery. Pay only once you agree.",
     },
     eyebrow: "Order",
     title: "Request your order.",
-    lead: "We don't sell through a web shop. Tell us what you'd like; we confirm availability, the price in euro and delivery by email, and place the order with ECentra for you. Nothing is charged until you confirm.",
+    lead: "We don't sell through a web shop. Tell us what you'd like; we get in touch and place your order with ECentra together with you in a short online call. Nothing is charged until you confirm.",
     steps: [
       { title: "1. Send your request", body: "Products, colours, sizes and your contact details." },
-      { title: "2. We confirm", body: "Availability, final euro price, delivery cost and time, usually within one working day." },
-      { title: "3. You approve and pay", body: "Only after you've seen the confirmation." },
+      { title: "2. We arrange a short call", body: "Usually within one working day, at a time that suits you." },
+      { title: "3. We order together", body: "In the call we go through sizes, the final euro price and delivery, and place your order. You pay only once you're happy." },
       { title: "4. Delivered to you", body: "We track the order and stay your contact for questions." },
     ],
     pricesTitle: "Prices",
@@ -765,9 +787,9 @@ export const en: EnergCopy = {
       },
       memberId: "Member ID (if you have one)",
       address: "Delivery address",
-      addressHelp: "Street, postcode, city. We only use it for this order.",
+      addressHelp: "We only use it for this order.",
       summary: "Estimated total",
-      estimate: "Indicative, at today's ECB rate, before delivery. Final price confirmed by email.",
+      estimate: "Indicative, at today's ECB rate, before delivery. The final price is confirmed when we order together.",
       sizeUnsure: "Not sure, please advise",
       sizeUnsureValue: "not sure",
       sizeGuide: "Size guide",
@@ -777,7 +799,7 @@ export const en: EnergCopy = {
       email: "Email",
       phone: "Phone (optional)",
       country: "Country",
-      countryPlaceholder: "e.g. Latvia",
+      addressFields,
       message: "Anything else? (optional)",
       messagePlaceholder: "Questions about sizes, delivery date, gift wrapping…",
       consent: "I agree that Nordora Vital may use my details to handle this order request and contact me about it.",
@@ -785,21 +807,21 @@ export const en: EnergCopy = {
       submit: "Send order request",
       sending: "Sending…",
       successTitle: "Thank you, your request has arrived.",
-      successBody: "We'll confirm availability, the euro price and delivery by email, usually within one working day. Nothing is ordered or charged until you agree.",
+      successBody: "We'll get in touch, usually within one working day, to arrange a short online call. In the call we place your order together. Nothing is ordered or charged until you agree.",
       errorBody: "Your request couldn't be sent. Please try again, or email us at info@nordoravital.com.",
       required: "required",
       errors: {
         firstName: "Please enter your first name.",
         lastName: "Please enter your last name.",
         email: "Please enter a valid email address.",
-        country: "Please enter your country.",
+        ...addressErrors,
         consent: "Please confirm so we can process your request.",
         items: "Please choose product, colour and size for every item.",
       },
     },
     afterTitle: "Good to know",
     after: [
-      "You'll receive an email confirmation from us before anything is ordered.",
+      "Before anything is ordered, we go through your order together in a short online call.",
       "Worn garments can't be returned for hygiene reasons; ask us about sizing first.",
       "Nordora Vital SIA is an independent ECentra member. enerG+ is a trademark of ECentra.",
     ],
@@ -832,7 +854,8 @@ export const en: EnergCopy = {
         unsure: "Simply find out more for now",
       },
       sponsorNote: "Nordora Vital SIA will be registered as your sponsor with ECentra.",
-      city: "City",
+      address: "Your address",
+      addressHelp: "We need it to register you with ECentra.",
       birthYear: "Year of birth (optional)",
       birthYearHelp: "ECentra registers adults only.",
       languagesLabel: "Preferred language for our call",
@@ -841,7 +864,7 @@ export const en: EnergCopy = {
       email: "Email",
       phone: "Phone",
       country: "Country",
-      countryPlaceholder: "e.g. Latvia",
+      addressFields,
       message: "Questions or comments (optional)",
       messagePlaceholder: "",
       consent: "I agree that Nordora Vital may use my details to contact me about becoming an ECentra partner.",
@@ -856,7 +879,7 @@ export const en: EnergCopy = {
         firstName: "Please enter your first name.",
         lastName: "Please enter your last name.",
         email: "Please enter a valid email address.",
-        country: "Please enter your country.",
+        ...addressErrors,
         consent: "Please confirm so we can contact you.",
         items: "",
       },

@@ -1,4 +1,26 @@
-import type { EnergCopy } from "./types";
+import type { AddressFieldsCopy, EnergCopy, FormCommonCopy } from "./types";
+
+const addressFields: AddressFieldsCopy = {
+  street: "Sokak / Cadde",
+  houseNumber: "Bina no.",
+  line2: "Daire, kat vb. (isteğe bağlı)",
+  postalCode: "Posta kodu",
+  zip: "ZIP kodu",
+  optional: "(isteğe bağlı)",
+  city: "Şehir",
+  state: "Eyalet",
+  choose: "Seçin…",
+};
+
+const addressErrors: Pick<FormCommonCopy["errors"], "country" | "street" | "houseNumber" | "postalCode" | "zip" | "city" | "state"> = {
+  country: "Lütfen ülkenizi seçin.",
+  street: "Lütfen sokak veya cadde adını girin.",
+  houseNumber: "Lütfen bina numarasını girin.",
+  postalCode: "Lütfen geçerli bir posta kodu girin.",
+  zip: "Lütfen geçerli bir ZIP kodu girin.",
+  city: "Lütfen şehrinizi girin.",
+  state: "Lütfen eyaletinizi seçin.",
+};
 
 const careList = [
   "Elde veya hassas programda, soğuk suda, yumuşak bir deterjanla yıkayın.",
@@ -53,7 +75,7 @@ export const tr: EnergCopy = {
     illustrative: "Yaşam tarzı görselleri temsilidir.",
     onThisPage: "Bu sayfada",
     inShort: "Kısaca",
-    noPayment: "Şimdi ödeme yok. Fiyatı ve teslimatı kişisel olarak, genellikle bir iş günü içinde onaylıyoruz.",
+    noPayment: "Şimdi ödeme yok. Genellikle bir iş günü içinde size ulaşır, siparişinizi kısa bir online görüşmede birlikte veririz.",
     notSure: "Emin değilim",
   },
   price: {
@@ -177,7 +199,7 @@ export const tr: EnergCopy = {
     ],
     orderTitle: "Sipariş nasıl işler?",
     orderBody:
-      "Bir online mağaza işletmiyoruz. Bize bedenleriniz ve renklerinizle bir sipariş talebi gönderin; stok durumunu, euro cinsinden nihai fiyatı ve teslimatı teyit edip siparişi sizin adınıza ECentra'ya iletelim.",
+      "Bir online mağaza işletmiyoruz. Bize bedenleriniz ve renklerinizle bir sipariş talebi gönderin; kısa bir online görüşme için size ulaşır ve siparişi sizinle birlikte ECentra'ya veririz.",
     faqTitle: "Kısa yanıtlar",
     faq: [
       {
@@ -190,7 +212,7 @@ export const tr: EnergCopy = {
       },
       {
         q: "Nasıl sipariş verebilirim?",
-        a: "İstediğiniz ürünler, bedenler ve renklerle sipariş talep formunu doldurun. Herhangi bir sipariş verilmeden önce euro fiyatını, teslimatı ve ödemeyi size e-postayla teyit ederiz.",
+        a: "İstediğiniz ürünler, bedenler ve renklerle sipariş talep formunu doldurun. Ardından size ulaşır ve siparişi kısa bir online görüşmede sizinle birlikte veririz. Nihai fiyatı ödeme yapmadan önce görürsünüz.",
       },
       {
         q: "Fiyatlar neden Malezya ringgiti cinsinden?",
@@ -722,7 +744,7 @@ export const tr: EnergCopy = {
         items: [
           { q: "Fiyatlar neden ringgit cinsinden gösteriliyor?", a: "ECentra'nın merkezi Malezya'dadır ve fiyatları MYR cinsinden belirler. Bunları günlük AMB referans kuruyla euroya çeviriyor, tarihi ve kuru da gösteriyoruz." },
           { q: "ECentra üyesi olabilir miyim?", a: "Evet, herkes üye olabilir. Nasıl işlediğini iş ortaklığı sayfasında bulabilirsiniz; kaydınızda size yardımcı oluyoruz." },
-          { q: "Doğrudan bu web sitesinden satın alabilir miyim?", a: "Henüz değil. Bir sipariş talebi gönderin; euro fiyatını, teslimatı ve ödemeyi e-postayla teyit edip siparişi sizin adınıza ECentra'dan verelim." },
+          { q: "Doğrudan bu web sitesinden satın alabilir miyim?", a: "Henüz değil. Bir sipariş talebi gönderin; ardından siparişi kısa bir online görüşmede sizinle birlikte ECentra'ya veririz." },
           { q: "enerG+ ürünlerini iade edebilir miyim?", a: "Hijyen nedeniyle giyilmiş ürünler iade alınamaz; bu yüzden sipariş vermeden önce beden rehberine bakın veya bize sorun. Bir ürün kusurlu ya da yanlış beden veya renkte gelirse, teslimattan itibaren 7 gün içinde fotoğrafla birlikte bize bildirin; ECentra üzerinden değişimini ayarlayalım." },
           { q: "Letonya dışına teslimat yapıyor musunuz?", a: "Evet. AB'nin her yerindeki müşteriler için sipariş verebiliriz. Teslimat süresi ve ücreti siparişinizle birlikte teyit edilir." },
         ],
@@ -733,15 +755,15 @@ export const tr: EnergCopy = {
     meta: {
       title: "enerG+ grafen giysi satın alın: Avrupa'da sipariş",
       description:
-        "enerG+ grafen çorap, tayt ve tişörtleri Nordora Vital üzerinden sipariş edin: kişisel onay, euro fiyatlar, AB genelinde teslimat. Ödeme yalnızca onayınızdan sonra.",
+        "enerG+ grafen çorap, tayt ve tişörtleri Nordora Vital üzerinden sipariş edin: kısa kişisel görüşme, euro fiyatlar, AB genelinde teslimat. Ödeme yalnızca onayınızdan sonra.",
     },
     eyebrow: "Sipariş",
     title: "Siparişinizi talep edin.",
-    lead: "Online mağaza üzerinden satış yapmıyoruz. Ne istediğinizi bize iletin; stok durumunu, euro fiyatını ve teslimatı e-postayla teyit edip siparişi sizin adınıza ECentra'ya verelim. Siz onaylamadan hiçbir ücret alınmaz.",
+    lead: "Online mağaza üzerinden satış yapmıyoruz. Ne istediğinizi bize iletin; size ulaşır ve siparişinizi kısa bir online görüşmede sizinle birlikte ECentra'ya veririz. Siz onaylamadan hiçbir ücret alınmaz.",
     steps: [
       { title: "1. Talebinizi gönderin", body: "Ürünler, renkler, bedenler ve iletişim bilgileriniz." },
-      { title: "2. Teyit ediyoruz", body: "Stok durumu, nihai euro fiyatı, teslimat ücreti ve süresi; genellikle bir iş günü içinde." },
-      { title: "3. Onaylayıp ödeyin", body: "Yalnızca teyidi gördükten sonra." },
+      { title: "2. Kısa bir görüşme ayarlıyoruz", body: "Genellikle bir iş günü içinde, size uygun bir saatte." },
+      { title: "3. Birlikte sipariş veriyoruz", body: "Görüşmede bedenleri, nihai euro fiyatını ve teslimatı konuşur, siparişinizi veririz. Yalnızca her şey içinize sindiğinde ödersiniz." },
       { title: "4. Kapınıza teslim", body: "Siparişi takip ediyor ve sorularınız için muhatabınız olmaya devam ediyoruz." },
     ],
     pricesTitle: "Fiyatlar",
@@ -765,9 +787,9 @@ export const tr: EnergCopy = {
       },
       memberId: "Üye numarası (varsa)",
       address: "Teslimat adresi",
-      addressHelp: "Sokak, posta kodu, şehir. Yalnızca bu sipariş için kullanırız.",
+      addressHelp: "Yalnızca bu sipariş için kullanırız.",
       summary: "Tahmini toplam",
-      estimate: "Bugünkü AMB kuruyla, teslimat hariç, bilgi amaçlıdır. Nihai fiyat e-postayla teyit edilir.",
+      estimate: "Bugünkü AMB kuruyla, teslimat hariç, bilgi amaçlıdır. Nihai fiyat birlikte sipariş verirken teyit edilir.",
       sizeUnsure: "Emin değilim, önerin",
       sizeUnsureValue: "emin değil",
       sizeGuide: "Beden rehberi",
@@ -777,7 +799,7 @@ export const tr: EnergCopy = {
       email: "E-posta",
       phone: "Telefon (isteğe bağlı)",
       country: "Ülke",
-      countryPlaceholder: "ör. Letonya",
+      addressFields,
       message: "Eklemek istediğiniz bir şey var mı? (isteğe bağlı)",
       messagePlaceholder: "Bedenler, teslimat tarihi, hediye paketi hakkında sorular…",
       consent: "Nordora Vital'in bilgilerimi bu sipariş talebini işlemek ve bununla ilgili benimle iletişime geçmek için kullanmasını kabul ediyorum.",
@@ -785,21 +807,21 @@ export const tr: EnergCopy = {
       submit: "Sipariş talebini gönder",
       sending: "Gönderiliyor…",
       successTitle: "Teşekkür ederiz, talebiniz bize ulaştı.",
-      successBody: "Stok durumunu, euro fiyatını ve teslimatı genellikle bir iş günü içinde e-postayla teyit edeceğiz. Siz onaylamadan hiçbir sipariş verilmez ve ücret alınmaz.",
+      successBody: "Kısa bir online görüşme ayarlamak için genellikle bir iş günü içinde size ulaşacağız. Görüşmede siparişinizi birlikte vereceğiz. Siz onaylamadan hiçbir sipariş verilmez ve ücret alınmaz.",
       errorBody: "Talebiniz gönderilemedi. Lütfen tekrar deneyin veya bize info@nordoravital.com adresinden e-posta gönderin.",
       required: "zorunlu",
       errors: {
         firstName: "Lütfen adınızı girin.",
         lastName: "Lütfen soyadınızı girin.",
         email: "Lütfen geçerli bir e-posta adresi girin.",
-        country: "Lütfen ülkenizi girin.",
+        ...addressErrors,
         consent: "Talebinizi işleyebilmemiz için lütfen onay verin.",
         items: "Lütfen her ürün için ürün, renk ve beden seçin.",
       },
     },
     afterTitle: "Bilmeniz gerekenler",
     after: [
-      "Herhangi bir sipariş verilmeden önce bizden bir e-posta teyidi alacaksınız.",
+      "Herhangi bir sipariş verilmeden önce siparişinizi kısa bir online görüşmede birlikte gözden geçiririz.",
       "Giyilmiş ürünler hijyen nedeniyle iade alınamaz; önce beden konusunda bize danışın.",
       "Nordora Vital SIA bağımsız bir ECentra üyesidir. enerG+, ECentra'nın ticari markasıdır.",
     ],
@@ -832,7 +854,8 @@ export const tr: EnergCopy = {
         unsure: "Şimdilik sadece daha fazla bilgi almak",
       },
       sponsorNote: "Nordora Vital SIA, ECentra'da sponsorunuz olarak kaydedilecektir.",
-      city: "Şehir",
+      address: "Adresiniz",
+      addressHelp: "ECentra kaydınız için gereklidir.",
       birthYear: "Doğum yılı (isteğe bağlı)",
       birthYearHelp: "ECentra yalnızca yetişkinleri kaydeder.",
       languagesLabel: "Görüşmemiz için tercih ettiğiniz dil",
@@ -841,7 +864,7 @@ export const tr: EnergCopy = {
       email: "E-posta",
       phone: "Telefon",
       country: "Ülke",
-      countryPlaceholder: "ör. Letonya",
+      addressFields,
       message: "Sorular veya yorumlar (isteğe bağlı)",
       messagePlaceholder: "",
       consent: "Nordora Vital'in ECentra iş ortaklığı hakkında benimle iletişime geçmek için bilgilerimi kullanmasını kabul ediyorum.",
@@ -856,7 +879,7 @@ export const tr: EnergCopy = {
         firstName: "Lütfen adınızı girin.",
         lastName: "Lütfen soyadınızı girin.",
         email: "Lütfen geçerli bir e-posta adresi girin.",
-        country: "Lütfen ülkenizi girin.",
+        ...addressErrors,
         consent: "Sizinle iletişime geçebilmemiz için lütfen onay verin.",
         items: "",
       },

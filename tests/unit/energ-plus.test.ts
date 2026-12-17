@@ -117,7 +117,7 @@ describe("enerG+ copy in every language", () => {
 });
 
 describe("enerG+ order and membership requests", () => {
-  const person = { firstName: "Anna", lastName: "Bērziņa", email: "anna@example.com", country: "Latvia", consent: true };
+  const person = { firstName: "Anna", lastName: "Bērziņa", email: "anna@example.com", country: "LV", street: "Brīvības iela", houseNumber: "21", postalCode: "LV-1010", city: "Rīga", consent: true };
 
   it("accepts a valid order and rejects empty or oversized ones", () => {
     const order = {

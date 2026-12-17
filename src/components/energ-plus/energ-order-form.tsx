@@ -14,10 +14,12 @@ import {
 import type { OrderFormCopy } from "@/lib/energ-plus/copy/types";
 import { formatEur, formatMyr, myrToEur, type MyrEurRate } from "@/lib/energ-plus/currency";
 import { energFocus } from "./energ-parts";
+import { addressErrorText, addressErrors, addressPayload, EnergAddressFields, emptyAddress } from "./energ-address-fields";
+import { ADDRESS_FIELD_ORDER, type AddressField } from "@/lib/energ-plus/address";
 
 type Item = { key: number; product: EnergProductId | ""; variant: string; size: string; quantity: number; bundle: boolean };
 type MemberStatus = "none" | "member" | "join";
-type Field = "firstName" | "lastName" | "email" | "country" | "consent" | "items";
+type Field = "firstName" | "lastName" | "email" | AddressField | "consent" | "items";
 
 export const inputClass = `mt-1.5 block w-full rounded-[12px] border border-[var(--e-line)] bg-white px-3.5 py-3 text-base text-[var(--e-ink)] transition-[border-color,box-shadow] placeholder:text-[var(--e-muted)]/70 focus:border-[var(--e-celadon-deep)] focus:outline-none focus:ring-[3px] focus:ring-[var(--e-celadon)]/35 aria-[invalid=true]:border-[#9b3d3d]`;
 export const labelClass = "block text-[0.9rem] font-medium text-[var(--e-ink)]";
@@ -35,7 +37,7 @@ const emptyItem = (product: EnergProductId | "" = "", variant = "", size = "", k
 });
 
 /** Fields in on-screen order, so a failed submit can take the buyer to the first one to fix. */
-const FIELD_ORDER: Field[] = ["items", "firstName", "lastName", "email", "country", "consent"];
+const FIELD_ORDER: Field[] = ["items", "firstName", "lastName", "email", ...ADDRESS_FIELD_ORDER, "consent"];
 
 export function EnergOrderForm({
   copy,
@@ -70,11 +72,10 @@ export function EnergOrderForm({
     lastName: "",
     email: "",
     phone: "",
-    country: "",
-    address: "",
     memberId: "",
     message: "",
   });
+  const [address, setAddress] = useState(emptyAddress);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -117,7 +118,7 @@ export function EnergOrderForm({
     if (!form.firstName.trim()) next.firstName = copy.errors.firstName;
     if (!form.lastName.trim()) next.lastName = copy.errors.lastName;
     if (!isValidEmail(form.email)) next.email = copy.errors.email;
-    if (form.country.trim().length < 2) next.country = copy.errors.country;
+    Object.assign(next, addressErrors(address, copy.errors));
     if (!consent) next.consent = copy.errors.consent;
     if (items.some((i) => !i.product || !i.variant || !i.size)) next.items = copy.errors.items;
     setErrors(next);
@@ -135,8 +136,7 @@ export function EnergOrderForm({
       lastName: form.lastName.trim(),
       email: form.email.trim(),
       phone: form.phone.trim() || undefined,
-      country: form.country.trim(),
-      address: form.address.trim() || undefined,
+      ...addressPayload(address),
       memberStatus,
       memberId: form.memberId.trim() || undefined,
       items: items.map((i) => ({
@@ -180,6 +180,8 @@ export function EnergOrderForm({
       const server: Partial<Record<Field, string>> = {};
       for (const f of body.fields ?? []) {
         if (f === "items") server.items = copy.errors.items;
+        else if ((ADDRESS_FIELD_ORDER as readonly string[]).includes(f))
+          server[f as AddressField] = addressErrorText(f as AddressField, address.country, copy.errors);
         else if (f in copy.errors && f !== "items") server[f as Exclude<Field, "items">] = copy.errors[f as keyof typeof copy.errors];
       }
       if (Object.keys(server).length > 0) {
@@ -391,29 +393,18 @@ export function EnergOrderForm({
         {field("lastName", copy.lastName, { required: true, autoComplete: "family-name", error: errors.lastName })}
         {field("email", copy.email, { required: true, type: "email", autoComplete: "email", error: errors.email })}
         {field("phone", copy.phone, { type: "tel", autoComplete: "tel" })}
-        {field("country", copy.country, {
-          required: true,
-          autoComplete: "country-name",
-          placeholder: copy.countryPlaceholder,
-          error: errors.country,
-        })}
-        <div className="sm:col-span-2">
-          <label htmlFor={id("address")} className={labelClass}>
-            {copy.address}
-          </label>
-          <textarea
-            id={id("address")}
-            rows={2}
-            autoComplete="street-address"
-            value={form.address}
-            onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
-            aria-describedby={id("address-help")}
-            className={inputClass}
-          />
-          <p id={id("address-help")} className="mt-1.5 text-[0.84rem] text-[var(--e-muted)]">
-            {copy.addressHelp}
-          </p>
-        </div>
+        <EnergAddressFields
+          value={address}
+          onChange={setAddress}
+          errors={errors}
+          copy={copy.addressFields}
+          countryLabel={copy.country}
+          legend={copy.address}
+          help={copy.addressHelp}
+          locale={locale}
+          id={id}
+          section="shipping"
+        />
         <div className="sm:col-span-2">
           <label htmlFor={id("message")} className={labelClass}>
             {copy.message}

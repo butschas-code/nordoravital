@@ -1,4 +1,26 @@
-import type { EnergCopy } from "./types";
+import type { AddressFieldsCopy, EnergCopy, FormCommonCopy } from "./types";
+
+const addressFields: AddressFieldsCopy = {
+  street: "Iela",
+  houseNumber: "Mājas nr.",
+  line2: "Dzīvoklis, stāvs u. c. (neobligāti)",
+  postalCode: "Pasta indekss",
+  zip: "ZIP kods",
+  optional: "(neobligāti)",
+  city: "Pilsēta",
+  state: "Štats",
+  choose: "Izvēlieties…",
+};
+
+const addressErrors: Pick<FormCommonCopy["errors"], "country" | "street" | "houseNumber" | "postalCode" | "zip" | "city" | "state"> = {
+  country: "Lūdzu, izvēlieties savu valsti.",
+  street: "Lūdzu, norādiet ielu.",
+  houseNumber: "Lūdzu, norādiet mājas numuru.",
+  postalCode: "Lūdzu, norādiet derīgu pasta indeksu.",
+  zip: "Lūdzu, norādiet derīgu ZIP kodu.",
+  city: "Lūdzu, norādiet pilsētu.",
+  state: "Lūdzu, izvēlieties štatu.",
+};
 
 const careList = [
   "Mazgājiet ar rokām vai veļasmašīnā saudzīgā režīmā aukstā ūdenī ar maigu mazgāšanas līdzekli.",
@@ -53,7 +75,7 @@ export const lv: EnergCopy = {
     illustrative: "Dzīvesstila attēliem ir ilustratīva nozīme.",
     onThisPage: "Šajā lapā",
     inShort: "Īsumā",
-    noPayment: "Tagad nekas nav jāmaksā. Cenu un piegādi apstiprinām personīgi, parasti vienas darba dienas laikā.",
+    noPayment: "Tagad nekas nav jāmaksā. Mēs sazināsimies, parasti vienas darba dienas laikā, un īsā tiešsaistes sarunā kopā noformēsim jūsu pasūtījumu.",
     notSure: "Nezinu",
   },
   price: {
@@ -177,7 +199,7 @@ export const lv: EnergCopy = {
     ],
     orderTitle: "Kā notiek pasūtīšana",
     orderBody:
-      "Mums nav interneta veikala. Nosūtiet pasūtījuma pieteikumu ar izmēriem un krāsām; mēs apstiprināsim pieejamību, galīgo cenu eiro un piegādi un veiksim pasūtījumu ECentra jūsu vārdā.",
+      "Mums nav interneta veikala. Nosūtiet pasūtījuma pieteikumu ar izmēriem un krāsām; mēs sazināsimies, lai vienotos par īsu tiešsaistes sarunu, un kopā ar jums veiksim pasūtījumu ECentra.",
     faqTitle: "Īsas atbildes",
     faq: [
       {
@@ -190,7 +212,7 @@ export const lv: EnergCopy = {
       },
       {
         q: "Kā pasūtīt?",
-        a: "Aizpildiet pasūtījuma pieteikumu, norādot vēlamos produktus, izmērus un krāsas. Pirms kaut kas tiek pasūtīts, mēs pa e-pastu apstiprināsim cenu eiro, piegādi un apmaksu.",
+        a: "Aizpildiet pasūtījuma pieteikumu, norādot vēlamos produktus, izmērus un krāsas. Pēc tam mēs sazināsimies un īsā tiešsaistes sarunā kopā ar jums noformēsim pasūtījumu. Galīgo cenu redzēsiet pirms apmaksas.",
       },
       {
         q: "Kāpēc cenas ir Malaizijas ringitos?",
@@ -722,7 +744,7 @@ export const lv: EnergCopy = {
         items: [
           { q: "Kāpēc cenas norādītas ringitos?", a: "ECentra atrodas Malaizijā un cenas nosaka MYR. Mēs tās pārrēķinām eiro pēc ECB dienas atsauces kursa un norādām datumu un kursu." },
           { q: "Vai varu kļūt par ECentra biedru?", a: "Jā, pievienoties var ikviens. Kā tas notiek, skaidrots partneru lapā, un mēs palīdzam reģistrēties." },
-          { q: "Vai varu nopirkt tieši šajā vietnē?", a: "Pagaidām nē. Nosūtiet pasūtījuma pieteikumu; mēs pa e-pastu apstiprināsim cenu eiro, piegādi un apmaksu un pēc tam pasūtīsim no ECentra jūsu vārdā." },
+          { q: "Vai varu nopirkt tieši šajā vietnē?", a: "Pagaidām nē. Nosūtiet pasūtījuma pieteikumu; pēc tam īsā tiešsaistes sarunā kopā ar jums veiksim pasūtījumu ECentra." },
           { q: "Vai enerG+ var atgriezt?", a: "Higiēnas apsvērumu dēļ valkātus apģērbus atpakaļ nepieņemam, tāpēc pirms pasūtīšanas pārbaudiet izmēru tabulu vai jautājiet mums. Ja prece pienāk bojāta vai nepareizā izmērā vai krāsā, ziņojiet mums 7 dienu laikā pēc piegādes, pievienojot fotoattēlu, un mēs ar ECentra starpniecību nodrošināsim apmaiņu." },
           { q: "Vai piegādājat ārpus Latvijas?", a: "Jā. Mēs varam noformēt pasūtījumus klientiem jebkurā ES valstī. Piegādes laiku un izmaksas apstiprinām kopā ar pasūtījumu." },
         ],
@@ -733,15 +755,15 @@ export const lv: EnergCopy = {
     meta: {
       title: "Pirkt enerG+ grafēna apģērbu Latvijā un ES",
       description:
-        "Pasūtiet enerG+ grafēna zeķes, legingus un kreklus caur Nordora Vital: personīgs apstiprinājums, cenas eiro, piegāde Latvijā un ES. Maksājat tikai pēc piekrišanas.",
+        "Pasūtiet enerG+ grafēna zeķes, legingus un kreklus caur Nordora Vital: īsa personīga saruna, cenas eiro, piegāde Latvijā un ES. Maksājat tikai pēc piekrišanas.",
     },
     eyebrow: "Pasūtīt",
     title: "Piesakiet savu pasūtījumu.",
-    lead: "Mēs nepārdodam caur interneta veikalu. Pastāstiet, ko vēlaties; mēs pa e-pastu apstiprināsim pieejamību, cenu eiro un piegādi un veiksim pasūtījumu ECentra jūsu vārdā. Nekas netiek iekasēts, kamēr neesat apstiprinājis.",
+    lead: "Mēs nepārdodam caur interneta veikalu. Pastāstiet, ko vēlaties; mēs sazināsimies un īsā tiešsaistes sarunā kopā ar jums veiksim pasūtījumu ECentra. Nekas netiek iekasēts, kamēr neesat apstiprinājis.",
     steps: [
       { title: "1. Nosūtiet pieteikumu", body: "Produkti, krāsas, izmēri un jūsu kontaktinformācija." },
-      { title: "2. Mēs apstiprinām", body: "Pieejamību, galīgo cenu eiro, piegādes izmaksas un laiku – parasti vienas darba dienas laikā." },
-      { title: "3. Jūs apstiprināt un apmaksājat", body: "Tikai pēc tam, kad esat redzējis apstiprinājumu." },
+      { title: "2. Vienojamies par īsu sarunu", body: "Parasti vienas darba dienas laikā, jums ērtā laikā." },
+      { title: "3. Pasūtām kopā", body: "Sarunā pārrunājam izmērus, galīgo cenu eiro un piegādi un noformējam pasūtījumu. Jūs maksājat tikai tad, kad viss ir kārtībā." },
       { title: "4. Piegāde jums", body: "Mēs sekojam pasūtījumam un paliekam jūsu kontaktpersona jautājumos." },
     ],
     pricesTitle: "Cenas",
@@ -765,9 +787,9 @@ export const lv: EnergCopy = {
       },
       memberId: "Biedra ID (ja jums tāds ir)",
       address: "Piegādes adrese",
-      addressHelp: "Iela, pasta indekss, pilsēta. Izmantosim to tikai šim pasūtījumam.",
+      addressHelp: "Izmantosim to tikai šim pasūtījumam.",
       summary: "Aptuvenā kopsumma",
-      estimate: "Orientējoši, pēc šodienas ECB kursa, bez piegādes. Galīgo cenu apstiprinām pa e-pastu.",
+      estimate: "Orientējoši, pēc šodienas ECB kursa, bez piegādes. Galīgo cenu apstiprināsim, kad pasūtīsim kopā.",
       sizeUnsure: "Nezinu, lūdzu, iesakiet",
       sizeUnsureValue: "nezinu",
       sizeGuide: "Izmēru tabula",
@@ -777,7 +799,7 @@ export const lv: EnergCopy = {
       email: "E-pasts",
       phone: "Tālrunis (nav obligāti)",
       country: "Valsts",
-      countryPlaceholder: "piem., Latvija",
+      addressFields,
       message: "Vēl kas? (nav obligāti)",
       messagePlaceholder: "Jautājumi par izmēriem, piegādes datumu, dāvanu iesaiņojumu…",
       consent: "Piekrītu, ka Nordora Vital izmanto manus datus šī pasūtījuma pieteikuma apstrādei un sazinās ar mani par to.",
@@ -785,21 +807,21 @@ export const lv: EnergCopy = {
       submit: "Nosūtīt pasūtījuma pieteikumu",
       sending: "Sūta…",
       successTitle: "Paldies, jūsu pieteikums ir saņemts.",
-      successBody: "Mēs pa e-pastu apstiprināsim pieejamību, cenu eiro un piegādi, parasti vienas darba dienas laikā. Nekas netiek pasūtīts vai iekasēts bez jūsu piekrišanas.",
+      successBody: "Mēs sazināsimies, parasti vienas darba dienas laikā, lai vienotos par īsu tiešsaistes sarunu. Tajā kopā noformēsim jūsu pasūtījumu. Nekas netiek pasūtīts vai iekasēts bez jūsu piekrišanas.",
       errorBody: "Pieteikumu neizdevās nosūtīt. Lūdzu, mēģiniet vēlreiz vai rakstiet mums uz info@nordoravital.com.",
       required: "obligāti",
       errors: {
         firstName: "Lūdzu, ievadiet savu vārdu.",
         lastName: "Lūdzu, ievadiet savu uzvārdu.",
         email: "Lūdzu, ievadiet derīgu e-pasta adresi.",
-        country: "Lūdzu, norādiet savu valsti.",
+        ...addressErrors,
         consent: "Lūdzu, apstipriniet, lai varam apstrādāt jūsu pieteikumu.",
         items: "Lūdzu, katrai precei izvēlieties produktu, krāsu un izmēru.",
       },
     },
     afterTitle: "Noderīgi zināt",
     after: [
-      "Pirms kaut kas tiek pasūtīts, jūs saņemsiet no mums apstiprinājumu pa e-pastu.",
+      "Pirms kaut kas tiek pasūtīts, mēs kopā izskatīsim jūsu pasūtījumu īsā tiešsaistes sarunā.",
       "Higiēnas apsvērumu dēļ valkātus apģērbus atpakaļ nepieņemam; par izmēru vispirms jautājiet mums.",
       "Nordora Vital SIA ir neatkarīgs ECentra biedrs. enerG+ ir ECentra preču zīme.",
     ],
@@ -832,7 +854,8 @@ export const lv: EnergCopy = {
         unsure: "Pagaidām vienkārši uzzināt vairāk",
       },
       sponsorNote: "Nordora Vital SIA tiks reģistrēts ECentra kā jūsu sponsors.",
-      city: "Pilsēta",
+      address: "Jūsu adrese",
+      addressHelp: "Tā nepieciešama, lai jūs reģistrētu ECentra.",
       birthYear: "Dzimšanas gads (nav obligāti)",
       birthYearHelp: "ECentra reģistrē tikai pilngadīgas personas.",
       languagesLabel: "Vēlamā sarunas valoda",
@@ -841,7 +864,7 @@ export const lv: EnergCopy = {
       email: "E-pasts",
       phone: "Tālrunis",
       country: "Valsts",
-      countryPlaceholder: "piem., Latvija",
+      addressFields,
       message: "Jautājumi vai komentāri (nav obligāti)",
       messagePlaceholder: "",
       consent: "Piekrītu, ka Nordora Vital izmanto manus datus, lai sazinātos ar mani par kļūšanu par ECentra partneri.",
@@ -856,7 +879,7 @@ export const lv: EnergCopy = {
         firstName: "Lūdzu, ievadiet savu vārdu.",
         lastName: "Lūdzu, ievadiet savu uzvārdu.",
         email: "Lūdzu, ievadiet derīgu e-pasta adresi.",
-        country: "Lūdzu, norādiet savu valsti.",
+        ...addressErrors,
         consent: "Lūdzu, apstipriniet, lai varam ar jums sazināties.",
         items: "",
       },

@@ -7,10 +7,12 @@ import { trackPixel } from "@/lib/meta-pixel";
 import type { MemberFormCopy } from "@/lib/energ-plus/copy/types";
 import { energFocus } from "./energ-parts";
 import { errorClass, inputClass, labelClass } from "./energ-order-form";
+import { addressErrorText, addressErrors, addressPayload, EnergAddressFields, emptyAddress } from "./energ-address-fields";
+import { ADDRESS_FIELD_ORDER, type AddressField } from "@/lib/energ-plus/address";
 
 type Interest = "prices" | "business" | "unsure";
-type Field = "firstName" | "lastName" | "email" | "phone" | "country" | "consent";
-const FIELD_ORDER: Field[] = ["firstName", "lastName", "email", "phone", "country", "consent"];
+type Field = "firstName" | "lastName" | "email" | "phone" | AddressField | "consent";
+const FIELD_ORDER: Field[] = ["firstName", "lastName", "email", "phone", ...ADDRESS_FIELD_ORDER, "consent"];
 const LANGS = ["en", "lv", "de", "tr"] as const;
 const LANG_NAMES: Record<(typeof LANGS)[number], string> = {
   en: "English",
@@ -39,11 +41,10 @@ export function EnergMemberForm({
     lastName: "",
     email: "",
     phone: "",
-    country: "",
-    city: "",
     birthYear: "",
     message: "",
   });
+  const [address, setAddress] = useState(emptyAddress);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -69,7 +70,7 @@ export function EnergMemberForm({
     if (!form.lastName.trim()) next.lastName = copy.errors.lastName;
     if (!isValidEmail(form.email)) next.email = copy.errors.email;
     if (form.phone.trim().length < 5) next.phone = copy.required;
-    if (form.country.trim().length < 2) next.country = copy.errors.country;
+    Object.assign(next, addressErrors(address, copy.errors));
     if (!consent) next.consent = copy.errors.consent;
     setErrors(next);
     showFirstError(next);
@@ -91,8 +92,7 @@ export function EnergMemberForm({
           lastName: form.lastName.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
-          country: form.country.trim(),
-          city: form.city.trim() || undefined,
+          ...addressPayload(address),
           birthYear,
           interest,
           language,
@@ -111,6 +111,8 @@ export function EnergMemberForm({
       const server: Partial<Record<Field, string>> = {};
       for (const f of body.fields ?? []) {
         if (f === "phone") server.phone = copy.required;
+        else if ((ADDRESS_FIELD_ORDER as readonly string[]).includes(f))
+          server[f as AddressField] = addressErrorText(f as AddressField, address.country, copy.errors);
         else if (f in copy.errors && f !== "items") server[f as Field] = copy.errors[f as keyof typeof copy.errors];
       }
       if (Object.keys(server).length > 0) {
@@ -209,13 +211,17 @@ export function EnergMemberForm({
         {field("lastName", copy.lastName, { required: true, autoComplete: "family-name", error: errors.lastName })}
         {field("email", copy.email, { required: true, type: "email", autoComplete: "email", error: errors.email })}
         {field("phone", copy.phone, { required: true, type: "tel", autoComplete: "tel", error: errors.phone })}
-        {field("country", copy.country, {
-          required: true,
-          autoComplete: "country-name",
-          placeholder: copy.countryPlaceholder,
-          error: errors.country,
-        })}
-        {field("city", copy.city, { autoComplete: "address-level2" })}
+        <EnergAddressFields
+          value={address}
+          onChange={setAddress}
+          errors={errors}
+          copy={copy.addressFields}
+          countryLabel={copy.country}
+          legend={copy.address}
+          help={copy.addressHelp}
+          locale={locale}
+          id={id}
+        />
         {field("birthYear", copy.birthYear, { inputMode: "numeric", help: copy.birthYearHelp })}
         <div>
           <label htmlFor={id("language")} className={labelClass}>

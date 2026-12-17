@@ -1,4 +1,26 @@
-import type { EnergCopy } from "./types";
+import type { AddressFieldsCopy, EnergCopy, FormCommonCopy } from "./types";
+
+const addressFields: AddressFieldsCopy = {
+  street: "Straße",
+  houseNumber: "Hausnr.",
+  line2: "Adresszusatz (optional)",
+  postalCode: "Postleitzahl",
+  zip: "ZIP-Code",
+  optional: "(optional)",
+  city: "Ort",
+  state: "Bundesstaat",
+  choose: "Bitte wählen…",
+};
+
+const addressErrors: Pick<FormCommonCopy["errors"], "country" | "street" | "houseNumber" | "postalCode" | "zip" | "city" | "state"> = {
+  country: "Bitte wählen Sie Ihr Land.",
+  street: "Bitte geben Sie Ihre Straße ein.",
+  houseNumber: "Bitte geben Sie Ihre Hausnummer ein.",
+  postalCode: "Bitte geben Sie eine gültige Postleitzahl ein.",
+  zip: "Bitte geben Sie einen gültigen ZIP-Code ein.",
+  city: "Bitte geben Sie Ihren Ort ein.",
+  state: "Bitte wählen Sie Ihren Bundesstaat.",
+};
 
 const careList = [
   "Handwäsche oder Schonwaschgang, kalt, mit mildem Waschmittel.",
@@ -53,7 +75,7 @@ export const de: EnergCopy = {
     illustrative: "Die Lifestyle-Bilder dienen der Illustration.",
     onThisPage: "Auf dieser Seite",
     inShort: "Kurz gesagt",
-    noPayment: "Jetzt keine Zahlung. Preis und Lieferung bestätigen wir persönlich, meist innerhalb eines Werktags.",
+    noPayment: "Jetzt keine Zahlung. Wir melden uns, meist innerhalb eines Werktags, und geben Ihre Bestellung in einem kurzen Online-Gespräch gemeinsam mit Ihnen auf.",
     notSure: "Unsicher",
   },
   price: {
@@ -177,7 +199,7 @@ export const de: EnergCopy = {
     ],
     orderTitle: "So funktioniert die Bestellung",
     orderBody:
-      "Wir betreiben keinen Onlineshop. Senden Sie uns eine Bestellanfrage mit Ihren Größen und Farben; wir bestätigen Verfügbarkeit, Endpreis in Euro und Lieferung und geben die Bestellung für Sie bei ECentra auf.",
+      "Wir betreiben keinen Onlineshop. Senden Sie uns eine Bestellanfrage mit Ihren Größen und Farben; wir melden uns für ein kurzes Online-Gespräch und geben die Bestellung gemeinsam mit Ihnen bei ECentra auf.",
     faqTitle: "Kurz beantwortet",
     faq: [
       {
@@ -190,7 +212,7 @@ export const de: EnergCopy = {
       },
       {
         q: "Wie bestelle ich?",
-        a: "Füllen Sie die Bestellanfrage mit den gewünschten Produkten, Größen und Farben aus. Wir bestätigen Ihnen Preis in Euro, Lieferung und Zahlung per E-Mail, bevor irgendetwas bestellt wird.",
+        a: "Füllen Sie die Bestellanfrage mit den gewünschten Produkten, Größen und Farben aus. Danach melden wir uns und geben die Bestellung in einem kurzen Online-Gespräch gemeinsam mit Ihnen auf. Den Endpreis sehen Sie, bevor Sie zahlen.",
       },
       {
         q: "Warum sind die Preise in Malaysischen Ringgit?",
@@ -722,7 +744,7 @@ export const de: EnergCopy = {
         items: [
           { q: "Warum werden die Preise in Ringgit angezeigt?", a: "ECentra hat seinen Sitz in Malaysia und legt die Preise in MYR fest. Wir rechnen sie zum täglichen EZB-Referenzkurs in Euro um und nennen Datum und Kurs." },
           { q: "Kann ich ECentra-Mitglied werden?", a: "Ja, jede und jeder kann Mitglied werden. Wie es funktioniert, steht auf der Partnerseite; wir helfen Ihnen bei der Registrierung." },
-          { q: "Kann ich direkt auf dieser Website kaufen?", a: "Noch nicht. Senden Sie eine Bestellanfrage; wir bestätigen Euro-Preis, Lieferung und Zahlung per E-Mail und bestellen dann für Sie bei ECentra." },
+          { q: "Kann ich direkt auf dieser Website kaufen?", a: "Noch nicht. Senden Sie eine Bestellanfrage; wir geben die Bestellung dann in einem kurzen Online-Gespräch gemeinsam mit Ihnen bei ECentra auf." },
           { q: "Kann ich enerG+ zurückgeben?", a: "Aus hygienischen Gründen sind getragene Kleidungsstücke von der Rückgabe ausgeschlossen. Prüfen Sie daher vor der Bestellung die Größentabelle oder fragen Sie uns. Kommt ein Artikel fehlerhaft oder in falscher Größe oder Farbe an, melden Sie sich innerhalb von 7 Tagen nach Lieferung mit einem Foto, und wir organisieren über ECentra einen Ersatz." },
           { q: "Liefern Sie auch außerhalb Lettlands?", a: "Ja. Wir geben Bestellungen für Kundinnen und Kunden in der gesamten EU auf. Lieferzeit und -kosten bestätigen wir mit Ihrer Bestellung." },
         ],
@@ -733,15 +755,15 @@ export const de: EnergCopy = {
     meta: {
       title: "enerG+ Graphen-Kleidung kaufen: Deutschland und EU",
       description:
-        "Bestellen Sie enerG+ Graphen-Socken, Leggings und Shirts über Nordora Vital: persönliche Bestätigung, Preise in Euro, Lieferung in die EU. Zahlung erst nach Zusage.",
+        "Bestellen Sie enerG+ Graphen-Socken, Leggings und Shirts über Nordora Vital: kurzes persönliches Gespräch, Preise in Euro, Lieferung in die EU. Zahlung erst nach Zusage.",
     },
     eyebrow: "Bestellen",
     title: "Fragen Sie Ihre Bestellung an.",
-    lead: "Wir verkaufen nicht über einen Onlineshop. Sagen Sie uns, was Sie möchten; wir bestätigen Verfügbarkeit, Preis in Euro und Lieferung per E-Mail und geben die Bestellung für Sie bei ECentra auf. Es wird nichts berechnet, bevor Sie bestätigen.",
+    lead: "Wir verkaufen nicht über einen Onlineshop. Sagen Sie uns, was Sie möchten; wir melden uns und geben Ihre Bestellung in einem kurzen Online-Gespräch gemeinsam mit Ihnen bei ECentra auf. Es wird nichts berechnet, bevor Sie bestätigen.",
     steps: [
       { title: "1. Anfrage senden", body: "Produkte, Farben, Größen und Ihre Kontaktdaten." },
-      { title: "2. Wir bestätigen", body: "Verfügbarkeit, Endpreis in Euro, Versandkosten und Lieferzeit, meist innerhalb eines Werktags." },
-      { title: "3. Sie geben frei und zahlen", body: "Erst nachdem Sie die Bestätigung gesehen haben." },
+      { title: "2. Wir vereinbaren ein kurzes Gespräch", body: "Meist innerhalb eines Werktags, zu einer Zeit, die Ihnen passt." },
+      { title: "3. Wir bestellen gemeinsam", body: "Im Gespräch klären wir Größen, Endpreis in Euro und Lieferung und geben Ihre Bestellung auf. Sie zahlen erst, wenn alles passt." },
       { title: "4. Lieferung zu Ihnen", body: "Wir verfolgen die Sendung und bleiben Ihr Ansprechpartner für Fragen." },
     ],
     pricesTitle: "Preise",
@@ -765,9 +787,9 @@ export const de: EnergCopy = {
       },
       memberId: "Mitgliedsnummer (falls vorhanden)",
       address: "Lieferadresse",
-      addressHelp: "Straße, Postleitzahl, Ort. Wir verwenden sie nur für diese Bestellung.",
+      addressHelp: "Wir verwenden sie nur für diese Bestellung.",
       summary: "Geschätzte Gesamtsumme",
-      estimate: "Unverbindlich, zum heutigen EZB-Kurs, ohne Versand. Den Endpreis bestätigen wir per E-Mail.",
+      estimate: "Unverbindlich, zum heutigen EZB-Kurs, ohne Versand. Den Endpreis bestätigen wir, wenn wir gemeinsam bestellen.",
       sizeUnsure: "Unsicher, bitte beraten",
       sizeUnsureValue: "unsicher",
       sizeGuide: "Größentabelle",
@@ -777,7 +799,7 @@ export const de: EnergCopy = {
       email: "E-Mail",
       phone: "Telefon (optional)",
       country: "Land",
-      countryPlaceholder: "z. B. Deutschland",
+      addressFields,
       message: "Sonst noch etwas? (optional)",
       messagePlaceholder: "Fragen zu Größen, Liefertermin, Geschenkverpackung…",
       consent: "Ich bin einverstanden, dass Nordora Vital meine Daten zur Bearbeitung dieser Bestellanfrage verwendet und mich dazu kontaktiert.",
@@ -785,21 +807,21 @@ export const de: EnergCopy = {
       submit: "Bestellanfrage senden",
       sending: "Wird gesendet…",
       successTitle: "Vielen Dank, Ihre Anfrage ist bei uns eingegangen.",
-      successBody: "Wir bestätigen Ihnen Verfügbarkeit, Euro-Preis und Lieferung per E-Mail, meist innerhalb eines Werktags. Es wird nichts bestellt oder berechnet, bevor Sie zustimmen.",
+      successBody: "Wir melden uns, meist innerhalb eines Werktags, um ein kurzes Online-Gespräch zu vereinbaren. Darin geben wir Ihre Bestellung gemeinsam auf. Es wird nichts bestellt oder berechnet, bevor Sie zustimmen.",
       errorBody: "Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie uns an info@nordoravital.com.",
       required: "Pflichtfeld",
       errors: {
         firstName: "Bitte geben Sie Ihren Vornamen ein.",
         lastName: "Bitte geben Sie Ihren Nachnamen ein.",
         email: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-        country: "Bitte geben Sie Ihr Land ein.",
+        ...addressErrors,
         consent: "Bitte bestätigen Sie, damit wir Ihre Anfrage bearbeiten können.",
         items: "Bitte wählen Sie für jeden Artikel Produkt, Farbe und Größe.",
       },
     },
     afterTitle: "Gut zu wissen",
     after: [
-      "Sie erhalten von uns eine Bestätigung per E-Mail, bevor irgendetwas bestellt wird.",
+      "Bevor etwas bestellt wird, gehen wir Ihre Bestellung in einem kurzen Online-Gespräch gemeinsam durch.",
       "Getragene Kleidungsstücke sind aus hygienischen Gründen von der Rückgabe ausgeschlossen; fragen Sie uns vorher zur Größe.",
       "Nordora Vital SIA ist ein unabhängiges ECentra-Mitglied. enerG+ ist eine Marke von ECentra.",
     ],
@@ -832,7 +854,8 @@ export const de: EnergCopy = {
         unsure: "erst einmal mehr erfahren",
       },
       sponsorNote: "Nordora Vital SIA wird bei ECentra als Ihr Sponsor eingetragen.",
-      city: "Ort",
+      address: "Ihre Adresse",
+      addressHelp: "Wir benötigen sie für Ihre Registrierung bei ECentra.",
       birthYear: "Geburtsjahr (optional)",
       birthYearHelp: "ECentra registriert nur Volljährige.",
       languagesLabel: "Bevorzugte Sprache für unser Gespräch",
@@ -841,7 +864,7 @@ export const de: EnergCopy = {
       email: "E-Mail",
       phone: "Telefon",
       country: "Land",
-      countryPlaceholder: "z. B. Deutschland",
+      addressFields,
       message: "Fragen oder Anmerkungen (optional)",
       messagePlaceholder: "",
       consent: "Ich bin einverstanden, dass Nordora Vital meine Daten verwendet, um mich zur Partnerschaft bei ECentra zu kontaktieren.",
@@ -856,7 +879,7 @@ export const de: EnergCopy = {
         firstName: "Bitte geben Sie Ihren Vornamen ein.",
         lastName: "Bitte geben Sie Ihren Nachnamen ein.",
         email: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
-        country: "Bitte geben Sie Ihr Land ein.",
+        ...addressErrors,
         consent: "Bitte bestätigen Sie, damit wir Sie kontaktieren können.",
         items: "",
       },

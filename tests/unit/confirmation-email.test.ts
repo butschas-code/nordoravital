@@ -12,7 +12,7 @@ const order: EnergOrder = {
   firstName: "Anna",
   lastName: "Berg",
   email: "anna@example.com",
-  country: "Germany",
+  country: "DE", street: "Hauptstraße", houseNumber: "12", postalCode: "10115", city: "Berlin",
   memberStatus: "none",
   items: [{ product: "power-socks-plus", variant: "Black", size: "M", quantity: 2 }],
   locale: "de",
