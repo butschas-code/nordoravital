@@ -105,6 +105,9 @@ export const en: EnergCopy = {
   hygiene: "For hygiene reasons, worn garments cannot be returned. Faulty or wrong items: tell us within 7 days of delivery.",
   careList,
   hub: {
+    launch: { badge: "New in Europe and the US", title: "Just arrived from Asia. Be one of the first to wear it.", lead: "enerG+ has already won people over across Malaysia, Singapore and Indonesia. Now it is coming to Europe and the US for the first time, and Nordora Vital is one of the very first places where you can get it.",
+      points: [{"title": "Early access", "body": "Be among the first in Europe and the US to wear enerG+, before it is everywhere."}, {"title": "Fast-growing in Asia", "body": "In under two years ECentra opened offices in Singapore and Jakarta to keep up with demand."}, {"title": "Personal from day one", "body": "As one of the first partners outside Asia, we order with you personally and help you find your size."}],
+      cta: "Be one of the first" },
     meta: {
       title: "enerG+ graphene clothing: socks, leggings & tee",
       description:
@@ -587,6 +590,12 @@ export const en: EnergCopy = {
         }
       ]
     },
+    made: { eyebrow: "Made in Taiwan", title: "From graphite to fabric", lead: "The graphene in enerG+ isn't sprayed on or printed. It goes into the fibre before the yarn is spun, which is why it stays in the fabric wash after wash.",
+      steps: [{"title": "Natural graphite", "body": "High-quality natural graphite is the raw material."}, {"title": "Graphene powder", "body": "It is purified and split into a fine, high-purity graphene powder."}, {"title": "Composite fibre", "body": "The powder is blended evenly into polymer fibres."}, {"title": "Functional yarn", "body": "The fibres are spun into yarn, with graphene spread all the way through."}, {"title": "Graphene fabric", "body": "The yarn is knitted into a soft, breathable fabric. The graphene is part of the structure and doesn't wash out."}],
+      origin: "enerG+ is made in Taiwan, one of the world's leading centres for technical textiles. In 2022 the Taiwan Textile Research Institute (TTRI) examined the fibre under an electron microscope (SEM, 800× magnification) and documented its structure." },
+    tested: { title: "Tested, with reports", lead: "ECentra has the fabric checked by independent laboratories. Two of the reports:",
+      reports: [{"label": "Antibacterial performance", "title": "Grade AAAAA", "body": "The top grade for antibacterial fabrics under the Chinese textile standard GB/T 35263-2017, tested by the CTI laboratory in August 2025.", "facts": ["Report no. QD25000915", "Issued 8 August 2025"]}, {"label": "Fibre structure", "title": "TTRI microscope analysis", "body": "The Taiwan Textile Research Institute examined the fibre under a scanning electron microscope and documented its structure.", "facts": ["Issued 15 September 2022", "SEM, 800×"]}],
+      note: "Ask us if you'd like to see the reports. The results describe the fabric, not effects on health." },
     researchCta: "Read more in the journal",
     glossaryTitle: "Glossary",
     glossary: [
@@ -652,6 +661,7 @@ export const en: EnergCopy = {
     ],
     careTitle: "Washing and care",
     careLead: "Taken from ECentra's care label. Treated this way, the fabric keeps its feel and function.",
+    patchTip: { title: "Look after the patch in your socks", body: "The graphene is in the yarn and lasts as long as you care for the sock. The terahertz patch on the sole can wear from friction in tight sports or golf shoes, so wear a thin ankle sock over your Power Socks Plus there. Hand washing in the evening is gentlest: let them drip-dry overnight, out of strong sun, and they're ready in the morning." },
     whenNotTitle: "When to check with your doctor first",
     whenNot: [
       "If you have a diagnosed circulation, vein or heart condition.",
@@ -686,6 +696,8 @@ export const en: EnergCopy = {
         "Men in particular size up generously: a man who usually wears L found the XL shirt far too snug and would choose 3XL next time.",
         "Like it close? One size up from your usual gives a snug fit that still feels comfortable all day.",
         "Socks: go by foot length. If your foot sits in the upper half of a size, choose the next size up.",
+        "Power Pants: most people order one or two sizes above their usual size.",
+        "Socks, as a rough guide by height: most women wear M, men around 1.75 m (5'9\") fit M or L, and men from about 1.83 m (6 ft) usually wear XL. Foot length decides.",
         "Still unsure? Send us your measurements with the order request and we'll advise.",
       ],
     },
@@ -700,6 +712,7 @@ export const en: EnergCopy = {
       armhole: "Armhole",
       sleeve: "Sleeve",
     },
+    unitToggle: { label: "Units", cm: "cm", inch: "inches" },
     unit: "cm",
   },
   faq: {
@@ -715,7 +728,9 @@ export const en: EnergCopy = {
       {
         title: "The product",
         items: [
-          { q: "What is enerG+?", a: "A wellness-wear line by ECentra (Malaysia): Power Socks Plus, Power Pants and Power Shirt, knitted with graphene-infused yarn and fitted with terahertz patches. The Power Pants are made in Taiwan." },
+          { q: "What is enerG+?", a: "A wellness-wear line by ECentra (Malaysia): Power Socks Plus, Power Pants and Power Shirt, knitted with graphene-infused yarn and fitted with terahertz patches. The garments are made in Taiwan." },
+          { q: "Who is ECentra?", a: "ECentra Sdn Bhd is the Malaysian company behind enerG+, founded on 1 June 2024 in Kuala Lumpur, with offices in Singapore and Jakarta. Its CEO is Marcus Saw. Nordora Vital is an independent ECentra partner." },
+          { q: "Has the fabric been tested?", a: "Yes. In August 2025 the CTI laboratory rated an enerG+ fabric sample Grade AAAAA, the top grade for antibacterial textiles under the standard GB/T 35263-2017. In 2022 the Taiwan Textile Research Institute documented the fibre structure under an electron microscope." },
           { q: "What does graphene do in clothing?", a: "It conducts heat very well, so warmth spreads evenly through the fabric, and it emits far-infrared energy when warmed by your body." },
           { q: "What is the terahertz patch?", a: "A small flat patch built into each garment: in the sole of the socks, at the waistband of the pants and below the collar of the shirt." },
           { q: "Is enerG+ a medical device?", a: "No. It is clothing for comfort and an active everyday life. It isn't intended to diagnose, treat or prevent any disease." },
@@ -735,7 +750,8 @@ export const en: EnergCopy = {
         items: [
           { q: "Can I wear enerG+ overnight?", a: "Yes. The socks in particular are soft enough to sleep in, and ECentra lists night wear as a recommended use." },
           { q: "How do I wash enerG+?", a: "Cold, gentle wash with mild detergent; no softener, no bleach, no long soaking, no tumble dryer, no ironing. Dry in the shade." },
-          { q: "Does the graphene wash out?", a: "The graphene is built into the yarn rather than sprayed on. Gentle washing without softener keeps the fabric performing." },
+          { q: "Does the graphene wash out?", a: "No. The graphene is blended into the fibre before the yarn is spun, so it is part of the fabric, not a coating. Gentle washing without softener keeps the fabric performing for a long time." },
+          { q: "How do I protect the patch on the sock sole?", a: "In tight sports or golf shoes, wear a thin ankle sock over your Power Socks Plus. It stops the patch rubbing against the shoe, so it stays like new for longer." },
           { q: "Is it suitable for sensitive skin?", a: "The fabrics are smooth nylon blends. If you react to synthetic fibres or elastane, try a short wear first, and don't wear it on broken skin." },
         ],
       },
@@ -852,6 +868,7 @@ export const en: EnergCopy = {
     sellerNote: "Seller of record and order handling: Nordora Vital SIA, Ādaži, Latvia.",
   },
   membership: {
+    about: { title: "About ECentra", lead: "enerG+ is developed and sold by ECentra Sdn Bhd, a Malaysian company founded on 1 June 2024. Nordora Vital is an independent ECentra partner in Europe.", facts: [{"label": "Founded", "value": "1 June 2024"}, {"label": "Head office", "value": "Kuala Lumpur, Malaysia"}, {"label": "CEO", "value": "Marcus Saw"}, {"label": "Offices", "value": "Singapore and Jakarta"}, {"label": "Made in", "value": "Taiwan"}] },
     meta: {
       title: "Share enerG+ and earn with it: become a partner",
       description:

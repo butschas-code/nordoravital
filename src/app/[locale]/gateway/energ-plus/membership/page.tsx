@@ -71,6 +71,24 @@ export default async function EnergMembershipPage({ params }: Props) {
           </div>
         </Container>
       </LivingSection>
+      <section aria-labelledby="about-h" className="py-12 sm:py-16">
+        <Container className="grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <Reveal>
+            <h2 id="about-h" className="energ-display text-[clamp(2rem,4vw,3.2rem)] text-[var(--e-ink)]">{m.about.title}</h2>
+            <p className="mt-5 max-w-[50ch] text-[1.05rem] leading-[1.7] text-[var(--e-graphite)]">{m.about.lead}</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <dl className="grid gap-px overflow-hidden rounded-[20px] border border-[var(--e-line)] bg-[var(--e-line)] sm:grid-cols-2">
+              {m.about.facts.map((f) => (
+                <div key={f.label} className="bg-white px-5 py-4">
+                  <dt className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-[var(--e-muted)]">{f.label}</dt>
+                  <dd className="mt-1 font-heading text-[1.1rem] font-semibold text-[var(--e-ink)]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </Container>
+      </section>
       <LivingSection tone="sky" wash="band-mint" id="member-form" aria-labelledby="ask-h" className="scroll-mt-20 py-12 sm:py-16">
         <Container className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>

@@ -1,6 +1,7 @@
 import Image from "@/components/photo";
 import { coverFocus } from "@/lib/energ-plus/scenes";
 import { Reveal } from "@/components/motion/reveal";
+import { SizeUnitToggle } from "@/components/energ-plus/energ-unit-toggle";
 import {
   COLOUR_SWATCH,
   ENERG_PRODUCTS,
@@ -250,23 +251,57 @@ export function FaqList({ items, headingLevel = "h3" }: { items: QA[]; headingLe
 const th = "px-2.5 py-3 text-left font-semibold text-[var(--e-ink)] sm:px-4";
 const td = "px-2.5 py-3 text-[var(--e-muted)] sm:px-4";
 
-function TableFrame({ caption, children }: { caption: string; children: React.ReactNode }) {
+/** Unit spans follow <html data-energ-unit>, set by SizeUnitToggle: cm by default, inches on "in". */
+const UNIT_CM = "in-data-[energ-unit=in]:hidden";
+const UNIT_IN = "hidden in-data-[energ-unit=in]:inline";
+
+/** A centimetre value or range ("23–27"), shown in cm or inches depending on the unit switch. */
+function Len({ cm }: { cm: string | number }) {
+  const inches = String(cm).replace(/\d+(?:\.\d+)?/g, (n) => String(Math.round((Number(n) / 2.54) * 10) / 10));
   return (
-    <div className="overflow-x-auto rounded-[16px] border border-[var(--e-line)]">
-      <table className="w-full border-collapse text-[0.88rem] sm:text-[0.95rem]">
-        <caption className="sr-only">{caption}</caption>
-        {children}
-      </table>
+    <>
+      <span className={UNIT_CM}>{cm}</span>
+      <span className={UNIT_IN}>{inches}</span>
+    </>
+  );
+}
+
+function TableFrame({
+  caption,
+  toggle,
+  children,
+}: {
+  caption: string;
+  toggle: { label: string; cm: string; inch: string };
+  children: React.ReactNode;
+}) {
+  return (
+    <div>
+      <div className="flex justify-end p-3">
+        <SizeUnitToggle copy={toggle} />
+      </div>
+      <div className="overflow-x-auto rounded-[16px] border border-[var(--e-line)]">
+        <table className="w-full border-collapse text-[0.88rem] sm:text-[0.95rem]">
+          <caption className="sr-only">{caption}</caption>
+          {children}
+        </table>
+      </div>
     </div>
   );
 }
 
 export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; copy: EnergCopy }) {
   const h = copy.sizes.headers;
-  const u = copy.sizes.unit;
+  const ut = copy.sizes.unitToggle;
+  const u = (
+    <>
+      <span className={UNIT_CM}>{copy.sizes.unit}</span>
+      <span className={UNIT_IN}>{ut.inch}</span>
+    </>
+  );
   if (kind === "socks") {
     return (
-      <TableFrame caption={copy.sizes.socksTitle}>
+      <TableFrame caption={copy.sizes.socksTitle} toggle={ut}>
         <thead className="bg-[var(--e-soft)]">
           <tr>
             <th scope="col" className={th}>{h.size}</th>
@@ -281,7 +316,7 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
               <th scope="row" className={th}>{r.size}</th>
               <td className={td}>{r.eu}</td>
               <td className={td}>{r.uk}</td>
-              <td className={td}>{r.footCm}</td>
+              <td className={td}><Len cm={r.footCm} /></td>
             </tr>
           ))}
         </tbody>
@@ -290,7 +325,7 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
   }
   if (kind === "pants") {
     return (
-      <TableFrame caption={copy.sizes.pantsTitle}>
+      <TableFrame caption={copy.sizes.pantsTitle} toggle={ut}>
         <thead className="bg-[var(--e-soft)]">
           <tr>
             <th scope="col" className={th}>{h.size}</th>
@@ -301,7 +336,7 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
           {SIZE_CHARTS.pants.map((r) => (
             <tr key={r.size}>
               <th scope="row" className={th}>{r.size}</th>
-              <td className={td}>{r.hipCm}</td>
+              <td className={td}><Len cm={r.hipCm} /></td>
             </tr>
           ))}
         </tbody>
@@ -309,24 +344,24 @@ export function SizeTable({ kind, copy }: { kind: "socks" | "pants" | "shirt"; c
     );
   }
   return (
-    <TableFrame caption={copy.sizes.shirtTitle}>
+    <TableFrame caption={copy.sizes.shirtTitle} toggle={ut}>
       <thead className="bg-[var(--e-soft)]">
         <tr>
           <th scope="col" className={th}>{h.size}</th>
-          <th scope="col" className={th}>{h.chest}</th>
-          <th scope="col" className={th}>{h.length}</th>
-          <th scope="col" className={th}>{h.armhole}</th>
-          <th scope="col" className={th}>{h.sleeve}</th>
+          <th scope="col" className={th}>{h.chest} ({u})</th>
+          <th scope="col" className={th}>{h.length} ({u})</th>
+          <th scope="col" className={th}>{h.armhole} ({u})</th>
+          <th scope="col" className={th}>{h.sleeve} ({u})</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-[var(--e-line)]">
         {SIZE_CHARTS.shirt.map((r) => (
           <tr key={r.size}>
             <th scope="row" className={th}>{r.size}</th>
-            <td className={td}>{r.chest}</td>
-            <td className={td}>{r.length}</td>
-            <td className={td}>{r.armhole}</td>
-            <td className={td}>{r.sleeve}</td>
+            <td className={td}><Len cm={r.chest} /></td>
+            <td className={td}><Len cm={r.length} /></td>
+            <td className={td}><Len cm={r.armhole} /></td>
+            <td className={td}><Len cm={r.sleeve} /></td>
           </tr>
         ))}
       </tbody>

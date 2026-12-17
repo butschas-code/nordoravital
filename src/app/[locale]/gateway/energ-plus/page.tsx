@@ -75,6 +75,7 @@ export default async function EnergHubPage({ params }: Props) {
       <EnergHero
         id="energ-hero"
         size="full"
+        eyebrow={hub.launch.badge}
         image={ENERG_LIFESTYLE.hero}
         imageAlt={hub.heroAlt}
         imagePosition="object-[34%_center]"
@@ -124,6 +125,38 @@ export default async function EnergHubPage({ params }: Props) {
           </div>
         </Container>
       </LivingSection>
+
+      {/* Launch: just arrived in Europe and the US. */}
+      <section aria-labelledby="energ-launch" className="grain band-deep relative isolate overflow-hidden py-16 text-white sm:py-24">
+        <Aurora tone="deep" />
+        <Container>
+          <Reveal>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1.5 text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-white">
+              <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#c9dccb]" />
+              {hub.launch.badge}
+            </p>
+            <h2 id="energ-launch" className="energ-display mt-5 max-w-[22ch] text-[clamp(2.1rem,4.6vw,3.8rem)]">
+              {hub.launch.title}
+            </h2>
+            <p className="mt-5 max-w-[62ch] text-[1.1rem] leading-[1.75] text-white/80">{hub.launch.lead}</p>
+          </Reveal>
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {hub.launch.points.map((pt, i) => (
+              <Reveal as="li" key={pt.title} delay={i * 0.08} className="h-full">
+                <div className="h-full rounded-[22px] border border-white/15 bg-white/[0.06] p-6 backdrop-blur-sm">
+                  <h3 className="font-heading text-[1.2rem] font-semibold">{pt.title}</h3>
+                  <p className="mt-2 text-[0.98rem] leading-[1.65] text-white/75">{pt.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <Magnetic className="mt-10">
+            <a href={`${order}#order-form`} className={energBtnBright}>
+              {hub.launch.cta} <Arrow />
+            </a>
+          </Magnetic>
+        </Container>
+      </section>
 
       {/* Fabric story: sticky image, points scroll past it. */}
       <LivingSection tone="sky" aria-labelledby="energ-active" className="pb-14 pt-14 sm:pb-20">

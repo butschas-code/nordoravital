@@ -105,6 +105,9 @@ export const lv: EnergCopy = {
   hygiene: "Higiēnas apsvērumu dēļ valkātus apģērbus atpakaļ nepieņemam. Par bojātām vai nepareizām precēm ziņojiet 7 dienu laikā pēc piegādes.",
   careList,
   hub: {
+    launch: { badge: "Jaunums Eiropā un ASV", title: "Tikko ieradies no Āzijas. Esiet starp pirmajiem, kas to valkā.", lead: "enerG+ jau ir iekarojis daudzus Malaizijā, Singapūrā un Indonēzijā. Tagad tas pirmo reizi nonāk Eiropā un ASV, un Nordora Vital ir viena no pašām pirmajām vietām, kur to var iegādāties.",
+      points: [{"title": "Agrā pieeja", "body": "Esiet starp pirmajiem Eiropā un ASV, kas valkā enerG+, pirms tas ir pieejams visur."}, {"title": "Strauja izaugsme Āzijā", "body": "Mazāk nekā divos gados ECentra atvēra birojus Singapūrā un Džakartā, lai apmierinātu pieprasījumu."}, {"title": "Personīgi jau no sākuma", "body": "Kā viens no pirmajiem partneriem ārpus Āzijas mēs pasūtām kopā ar jums un palīdzam atrast īsto izmēru."}],
+      cta: "Esiet starp pirmajiem" },
     meta: {
       title: "enerG+ grafēna apģērbs: zeķes, legingi un krekls",
       description:
@@ -587,6 +590,12 @@ export const lv: EnergCopy = {
         }
       ]
     },
+    made: { eyebrow: "Ražots Taivānā", title: "No grafīta līdz audumam", lead: "Grafēns enerG+ nav uzsmidzināts vai uzdrukāts. To iestrādā šķiedrā, pirms vērpj dziju, tāpēc tas paliek audumā arī pēc daudzām mazgāšanas reizēm.",
+      steps: [{"title": "Dabīgais grafīts", "body": "Izejviela ir augstas kvalitātes dabīgais grafīts."}, {"title": "Grafēna pulveris", "body": "To attīra un sadala smalkā, augstas tīrības grafēna pulverī."}, {"title": "Kompozītšķiedra", "body": "Pulveri vienmērīgi iestrādā polimēra šķiedrās."}, {"title": "Funkcionālā dzija", "body": "No šķiedrām vērpj dziju, kurā grafēns ir visā tās garumā."}, {"title": "Grafēna audums", "body": "No dzijas ada mīkstu, elpojošu audumu. Grafēns ir daļa no struktūras un neizmazgājas."}],
+      origin: "enerG+ ražo Taivānā, vienā no pasaulē vadošajiem tehnisko tekstiliju centriem. 2022. gadā Taivānas Tekstila pētniecības institūts (TTRI) izpētīja šķiedru elektronu mikroskopā (SEM, 800× palielinājums) un dokumentēja tās struktūru." },
+    tested: { title: "Pārbaudīts, ar testu pārskatiem", lead: "ECentra auduma pārbaudi uztic neatkarīgām laboratorijām. Divi no pārskatiem:",
+      reports: [{"label": "Antibakteriālās īpašības", "title": "AAAAA klase", "body": "Augstākā klase antibakteriāliem audumiem pēc Ķīnas tekstila standarta GB/T 35263-2017; testu 2025. gada augustā veica laboratorija CTI.", "facts": ["Pārskata Nr. QD25000915", "Izdots 2025. gada 8. augustā"]}, {"label": "Šķiedras struktūra", "title": "TTRI mikroskopiskā analīze", "body": "Taivānas Tekstila pētniecības institūts izpētīja šķiedru skenējošā elektronu mikroskopā un dokumentēja tās struktūru.", "facts": ["Izdots 2022. gada 15. septembrī", "SEM, 800×"]}],
+      note: "Ja vēlaties redzēt pārskatus, jautājiet mums. Rezultāti raksturo audumu, nevis ietekmi uz veselību." },
     researchCta: "Vairāk žurnālā",
     glossaryTitle: "Terminu skaidrojumi",
     glossary: [
@@ -652,6 +661,7 @@ export const lv: EnergCopy = {
     ],
     careTitle: "Mazgāšana un kopšana",
     careLead: "Saskaņā ar ECentra kopšanas etiķeti. Šādi kopts, audums saglabā savu sajūtu un īpašības.",
+    patchTip: { title: "Kā saudzēt zeķu ielāpu", body: "Grafēns ir dzijā un saglabājas, kamēr zeķes tiek koptas. Terahercu ielāps uz pēdas var nodilt no berzes ciešos sporta vai golfa apavos, tāpēc tur virs Power Socks Plus uzvelciet plānas īsās zeķītes. Saudzīgākā ir mazgāšana ar rokām vakarā: ļaujiet tām nožūt pa nakti, ne tiešā saulē, un no rīta tās ir gatavas." },
     whenNotTitle: "Kad vispirms jākonsultējas ar ārstu",
     whenNot: [
       "Ja jums ir diagnosticēta asinsrites, vēnu vai sirds slimība.",
@@ -686,6 +696,8 @@ export const lv: EnergCopy = {
         "Īpaši vīriešiem vērts ņemt krietni lielāku: vīrietis, kurš parasti valkā L, XL kreklu atzina par pārāk ciešu un nākamreiz izvēlētos 3XL.",
         "Patīk cieši pieguļošs? Viens izmērs virs ierastā dod ciešu piegulumu, kas visu dienu paliek ērts.",
         "Zeķes: izvēlieties pēc pēdas garuma. Ja pēda ir izmēra augšējā pusē, ņemiet nākamo izmēru.",
+        "Power Pants: lielākā daļa pasūta vienu vai divus izmērus lielāku nekā parasti.",
+        "Zeķes, aptuveni pēc auguma: lielākā daļa sieviešu valkā M, vīriešiem ap 1,75 m der M vai L, bet vīrieši no aptuveni 1,83 m parasti valkā XL. Izšķirošais ir pēdas garums.",
         "Joprojām šaubāties? Atsūtiet mums savus izmērus kopā ar pasūtījuma pieprasījumu, un mēs ieteiksim.",
       ],
     },
@@ -700,6 +712,7 @@ export const lv: EnergCopy = {
       armhole: "Roku izgriezums",
       sleeve: "Piedurkne",
     },
+    unitToggle: { label: "Mērvienība", cm: "cm", inch: "collas" },
     unit: "cm",
   },
   faq: {
@@ -715,7 +728,9 @@ export const lv: EnergCopy = {
       {
         title: "Par produktu",
         items: [
-          { q: "Kas ir enerG+?", a: "ECentra (Malaizija) labsajūtas apģērbu līnija: Power Socks Plus, Power Pants un Power Shirt, adīti no dzijas ar grafēnu un aprīkoti ar terahercu ielāpiem. Power Pants ir ražoti Taivānā." },
+          { q: "Kas ir enerG+?", a: "ECentra (Malaizija) labsajūtas apģērbu līnija: Power Socks Plus, Power Pants un Power Shirt, adīti no dzijas ar grafēnu un aprīkoti ar terahercu ielāpiem. Apģērbi ir ražoti Taivānā." },
+          { q: "Kas ir ECentra?", a: "ECentra Sdn Bhd ir Malaizijas uzņēmums, kas radījis enerG+. Tas dibināts 2024. gada 1. jūnijā Kualalumpurā, un tam ir biroji Singapūrā un Džakartā. Izpilddirektors ir Marcus Saw. Nordora Vital ir neatkarīgs ECentra partneris." },
+          { q: "Vai audums ir pārbaudīts?", a: "Jā. 2025. gada augustā laboratorija CTI piešķīra enerG+ auduma paraugam AAAAA klasi, augstāko antibakteriālo tekstiliju klasi pēc standarta GB/T 35263-2017. 2022. gadā Taivānas Tekstila pētniecības institūts dokumentēja šķiedras struktūru elektronu mikroskopā." },
           { q: "Ko grafēns dara apģērbā?", a: "Tas ļoti labi vada siltumu, tāpēc siltums audumā izkliedējas vienmērīgi, un, ķermeņa sasildīts, izstaro tālo infrasarkano enerģiju." },
           { q: "Kas ir terahercu ielāps?", a: "Neliels, plakans ielāps, kas iestrādāts katrā apģērbā: zeķu pēdā, legingu jostā un zem krekla apkakles." },
           { q: "Vai enerG+ ir medicīniska ierīce?", a: "Nē. Tas ir apģērbs komfortam un aktīvai ikdienai. Tas nav paredzēts nevienas slimības diagnosticēšanai, ārstēšanai vai profilaksei." },
@@ -735,7 +750,8 @@ export const lv: EnergCopy = {
         items: [
           { q: "Vai enerG+ var valkāt naktī?", a: "Jā. Īpaši zeķes ir pietiekami mīkstas, lai tajās gulētu, un ECentra valkāšanu naktī min kā ieteiktu lietojumu." },
           { q: "Kā mazgāt enerG+?", a: "Aukstā ūdenī, saudzīgā režīmā ar maigu mazgāšanas līdzekli; bez mīkstinātāja, bez balinātāja, bez ilgas mērcēšanas, bez veļas žāvētāja, bez gludināšanas. Žāvējiet ēnā." },
-          { q: "Vai grafēns izmazgājas?", a: "Grafēns ir iestrādāts dzijā, nevis uzsmidzināts. Saudzīga mazgāšana bez mīkstinātāja palīdz audumam saglabāt savas īpašības." },
+          { q: "Vai grafēns izmazgājas?", a: "Nē. Grafēnu iestrādā šķiedrā, pirms vērpj dziju, tāpēc tas ir daļa no auduma, nevis pārklājums. Saudzīga mazgāšana bez mīkstinātāja ilgi saglabā auduma īpašības." },
+          { q: "Kā saudzēt ielāpu uz zeķes pēdas?", a: "Ciešos sporta vai golfa apavos virs Power Socks Plus uzvelciet plānas īsās zeķītes. Tad ielāps neberzējas pret apaviem un ilgāk paliek kā jauns." },
           { q: "Vai tas der jutīgai ādai?", a: "Audumi ir gludi neilona maisījumi. Ja jums ir reakcija uz sintētiskām šķiedrām vai elastānu, vispirms izmēģiniet īsu valkāšanu un nevalkājiet uz bojātas ādas." },
         ],
       },
@@ -852,6 +868,7 @@ export const lv: EnergCopy = {
     sellerNote: "Pārdevējs un pasūtījumu apstrāde: Nordora Vital SIA, Ādaži, Latvija.",
   },
   membership: {
+    about: { title: "Par ECentra", lead: "enerG+ izstrādā un pārdod ECentra Sdn Bhd, Malaizijas uzņēmums, kas dibināts 2024. gada 1. jūnijā. Nordora Vital ir neatkarīgs ECentra partneris Eiropā.", facts: [{"label": "Dibināts", "value": "2024. gada 1. jūnijā"}, {"label": "Galvenais birojs", "value": "Kualalumpura, Malaizija"}, {"label": "Izpilddirektors", "value": "Marcus Saw"}, {"label": "Biroji", "value": "Singapūra un Džakarta"}, {"label": "Ražots", "value": "Taivānā"}] },
     meta: {
       title: "Dalieties ar enerG+ un nopelniet: kļūstiet par partneri",
       description:

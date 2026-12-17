@@ -123,6 +123,10 @@ export default async function EnergHowToWearPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 rounded-[20px] bg-[#eef3ef] p-6">
+              <h3 className="font-heading text-[1.1rem] font-semibold text-[var(--e-ink)]">{h.patchTip.title}</h3>
+              <p className="mt-2 text-[0.98rem] leading-[1.65] text-[var(--e-graphite)]">{h.patchTip.body}</p>
+            </div>
           </Reveal>
           <Reveal delay={0.1} className="lg:order-1">
             <ParallaxImage

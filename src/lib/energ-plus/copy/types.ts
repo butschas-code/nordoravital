@@ -91,6 +91,8 @@ export type EnergCopy = {
   hygiene: string;
   careList: string[];
   hub: {
+    /** Launch messaging: new in Europe and the US, one of the first places to get it. */
+    launch: { badge: string; title: string; lead: string; points: Feature[]; cta: string };
     meta: Meta;
     eyebrow: string;
     title: string;
@@ -138,6 +140,15 @@ export type EnergCopy = {
     };
     whyCare: { title: string; items: Feature[] };
     difference: { title: string; plain: string; energ: string; rows: { label: string; plain: string; energ: string }[] };
+    /** How the graphene fabric is made, from natural graphite to the knit. */
+    made: { eyebrow: string; title: string; lead: string; steps: Feature[]; origin: string };
+    /** Independent lab reports ECentra holds for the fabric (no health claims). */
+    tested: {
+      title: string;
+      lead: string;
+      reports: { label: string; title: string; body: string; facts: string[] }[];
+      note: string;
+    };
     researchCta: string;
     glossaryTitle: string;
     glossary: { term: string; definition: string }[];
@@ -158,6 +169,8 @@ export type EnergCopy = {
     layering: Feature[];
     careTitle: string;
     careLead: string;
+    /** Protecting the sock-sole patch from shoe friction. */
+    patchTip: { title: string; body: string };
     whenNotTitle: string;
     whenNot: string[];
     travelAlt: string;
@@ -189,6 +202,8 @@ export type EnergCopy = {
       armhole: string;
       sleeve: string;
     };
+    /** cm / inch switch for the size charts. */
+    unitToggle: { label: string; cm: string; inch: string };
     unit: string;
   };
   faq: {
@@ -225,6 +240,8 @@ export type EnergCopy = {
     sellerNote: string;
   };
   membership: {
+    /** Short company profile of ECentra. */
+    about: { title: string; lead: string; facts: { label: string; value: string }[] };
     meta: Meta;
     eyebrow: string;
     title: string;

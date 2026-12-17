@@ -105,6 +105,9 @@ export const tr: EnergCopy = {
   hygiene: "Hijyen nedeniyle giyilmiş ürünler iade alınamaz. Kusurlu veya yanlış ürünleri teslimattan itibaren 7 gün içinde bize bildirin.",
   careList,
   hub: {
+    launch: { badge: "Avrupa ve ABD'de yeni", title: "Asya'dan yeni geldi. İlk giyenlerden biri olun.", lead: "enerG+ Malezya, Singapur ve Endonezya'da şimdiden pek çok kişinin gönlünü kazandı. Şimdi ilk kez Avrupa ve ABD'ye geliyor ve Nordora Vital onu bulabileceğiniz ilk yerlerden biri.",
+      points: [{"title": "Erken erişim", "body": "enerG+ her yerde bulunmadan önce Avrupa ve ABD'de onu ilk giyenlerden olun."}, {"title": "Asya'da hızlı büyüme", "body": "ECentra iki yıldan kısa sürede, talebe yetişmek için Singapur ve Cakarta'da ofis açtı."}, {"title": "İlk günden kişisel", "body": "Asya dışındaki ilk iş ortaklarından biri olarak siparişi sizinle birlikte veriyor, bedeninizi bulmanıza yardım ediyoruz."}],
+      cta: "İlk sahiplerden olun" },
     meta: {
       title: "enerG+ grafen giysi: çorap, tayt ve tişört",
       description:
@@ -587,6 +590,12 @@ export const tr: EnergCopy = {
         }
       ]
     },
+    made: { eyebrow: "Tayvan'da üretildi", title: "Grafitten kumaşa", lead: "enerG+'daki grafen püskürtülmez ya da baskıyla eklenmez. İplik eğrilmeden önce lifin içine katılır; bu yüzden yıkamalardan sonra da kumaşta kalır.",
+      steps: [{"title": "Doğal grafit", "body": "Ham madde yüksek kaliteli doğal grafittir."}, {"title": "Grafen tozu", "body": "Saflaştırılır ve ince, yüksek saflıkta grafen tozuna ayrıştırılır."}, {"title": "Kompozit lif", "body": "Toz, polimer liflere eşit şekilde karıştırılır."}, {"title": "Fonksiyonel iplik", "body": "Liflerden, grafenin baştan sona dağıldığı bir iplik eğrilir."}, {"title": "Grafen kumaş", "body": "İplik yumuşak, nefes alan bir kumaşa örülür. Grafen yapının bir parçasıdır ve yıkamayla çıkmaz."}],
+      origin: "enerG+, teknik tekstilde dünyanın önde gelen merkezlerinden biri olan Tayvan'da üretilir. 2022'de Tayvan Tekstil Araştırma Enstitüsü (TTRI) lifi elektron mikroskobuyla (SEM, 800 kat büyütme) inceledi ve yapısını belgeledi." },
+    tested: { title: "Test edildi, raporlarıyla", lead: "ECentra kumaşı bağımsız laboratuvarlarda test ettiriyor. Raporlardan ikisi:",
+      reports: [{"label": "Antibakteriyel performans", "title": "AAAAA sınıfı", "body": "Antibakteriyel kumaşlar için Çin tekstil standardı GB/T 35263-2017'ye göre en yüksek sınıf; testi Ağustos 2025'te CTI laboratuvarı yaptı.", "facts": ["Rapor no. QD25000915", "Düzenlenme: 8 Ağustos 2025"]}, {"label": "Lif yapısı", "title": "TTRI mikroskop analizi", "body": "Tayvan Tekstil Araştırma Enstitüsü lifi taramalı elektron mikroskobuyla inceledi ve yapısını belgeledi.", "facts": ["Düzenlenme: 15 Eylül 2022", "SEM, 800 kat"]}],
+      note: "Raporları görmek isterseniz bize sorun. Sonuçlar kumaşı tanımlar, sağlık üzerindeki etkileri değil." },
     researchCta: "Dergide daha fazlası",
     glossaryTitle: "Sözlük",
     glossary: [
@@ -652,6 +661,7 @@ export const tr: EnergCopy = {
     ],
     careTitle: "Yıkama ve bakım",
     careLead: "ECentra'nın bakım etiketinden alınmıştır. Bu şekilde bakıldığında kumaş, dokusunu ve işlevini korur.",
+    patchTip: { title: "Çoraplarınızdaki yamayı koruyun", body: "Grafen ipliğin içindedir ve çorabınıza iyi baktığınız sürece kalır. Tabandaki terahertz yaması dar spor veya golf ayakkabılarında sürtünmeyle aşınabilir; bu yüzden orada Power Socks Plus'ın üzerine ince bir patik çorap giyin. En nazik yöntem akşam elde yıkamaktır: gece boyunca, doğrudan güneş almadan süzülerek kurusun, sabah hazır olur." },
     whenNotTitle: "Ne zaman önce doktorunuza danışmalısınız?",
     whenNot: [
       "Teşhis edilmiş bir dolaşım, damar veya kalp rahatsızlığınız varsa.",
@@ -686,6 +696,8 @@ export const tr: EnergCopy = {
         "Özellikle erkekler bedeni cömertçe büyütmeli: Normalde L giyen bir erkek XL tişörtü çok dar buldu ve bir dahaki sefere 3XL seçerdi.",
         "Vücuda oturan bir kalıp mı seviyorsunuz? Normal bedeninizin bir büyüğü, gün boyu rahat kalan sıkı bir kalıp verir.",
         "Çoraplar: ayak uzunluğuna göre seçin. Ayağınız bir bedenin üst yarısındaysa bir büyük bedeni alın.",
+        "Power Pants: çoğu kişi normal bedeninden bir ya da iki beden büyük sipariş eder.",
+        "Çoraplar, boya göre kabaca: kadınların çoğu M giyer, 1,75 m civarındaki erkeklere M veya L olur, yaklaşık 1,83 m ve üzerindeki erkekler genelde XL giyer. Belirleyici olan ayak uzunluğudur.",
         "Hâlâ emin değil misiniz? Ölçülerinizi sipariş talebinizle birlikte gönderin, size yardımcı olalım.",
       ],
     },
@@ -700,6 +712,7 @@ export const tr: EnergCopy = {
       armhole: "Kol oyuntusu",
       sleeve: "Kol",
     },
+    unitToggle: { label: "Birim", cm: "cm", inch: "inç" },
     unit: "cm",
   },
   faq: {
@@ -715,7 +728,9 @@ export const tr: EnergCopy = {
       {
         title: "Ürün",
         items: [
-          { q: "enerG+ nedir?", a: "ECentra'nın (Malezya) wellness giyim serisi: grafen katkılı iplikle örülmüş ve terahertz yamalarıyla donatılmış Power Socks Plus, Power Pants ve Power Shirt. Power Pants Tayvan'da üretilmektedir." },
+          { q: "enerG+ nedir?", a: "ECentra'nın (Malezya) wellness giyim serisi: grafen katkılı iplikle örülmüş ve terahertz yamalarıyla donatılmış Power Socks Plus, Power Pants ve Power Shirt. Ürünler Tayvan'da üretilmektedir." },
+          { q: "ECentra kimdir?", a: "ECentra Sdn Bhd, enerG+'nın arkasındaki Malezya şirketidir. 1 Haziran 2024'te Kuala Lumpur'da kuruldu; Singapur ve Cakarta'da ofisleri var. CEO'su Marcus Saw'dur. Nordora Vital bağımsız bir ECentra iş ortağıdır." },
+          { q: "Kumaş test edildi mi?", a: "Evet. Ağustos 2025'te CTI laboratuvarı bir enerG+ kumaş numunesine, GB/T 35263-2017 standardına göre antibakteriyel tekstiller için en yüksek sınıf olan AAAAA sınıfını verdi. 2022'de Tayvan Tekstil Araştırma Enstitüsü lif yapısını elektron mikroskobuyla belgeledi." },
           { q: "Grafen giysilerde ne yapar?", a: "Isıyı çok iyi iletir, böylece sıcaklık kumaşa eşit şekilde yayılır; ayrıca vücudunuzla ısındığında uzak kızılötesi enerji yayar." },
           { q: "Terahertz yaması nedir?", a: "Her giysiye yerleştirilmiş küçük, düz bir yama: çoraplarda tabanda, taytta bel bandında ve tişörtte yakanın altında." },
           { q: "enerG+ tıbbi bir cihaz mı?", a: "Hayır. Konfor ve aktif bir günlük yaşam için tasarlanmış bir giysidir. Herhangi bir hastalığı teşhis etmek, tedavi etmek veya önlemek amacı taşımaz." },
@@ -735,7 +750,8 @@ export const tr: EnergCopy = {
         items: [
           { q: "enerG+'yı gece giyebilir miyim?", a: "Evet. Özellikle çoraplar içinde uyuyabileceğiniz kadar yumuşaktır ve ECentra gece kullanımını önerilen kullanım şekilleri arasında sayar." },
           { q: "enerG+ nasıl yıkanır?", a: "Yumuşak bir deterjanla soğuk, hassas yıkama; yumuşatıcı, çamaşır suyu, uzun süre bekletme, kurutma makinesi ve ütü yok. Gölgede kurutun." },
-          { q: "Grafen yıkamayla çıkar mı?", a: "Grafen, üzerine püskürtülmek yerine ipliğin içine işlenmiştir. Yumuşatıcı kullanmadan hassas yıkama, kumaşın performansını korur." },
+          { q: "Grafen yıkamayla çıkar mı?", a: "Hayır. Grafen, iplik eğrilmeden önce life katılır; yani bir kaplama değil, kumaşın bir parçasıdır. Yumuşatıcısız hassas yıkama kumaşın performansını uzun süre korur." },
+          { q: "Çorap tabanındaki yamayı nasıl korurum?", a: "Dar spor veya golf ayakkabılarında Power Socks Plus'ın üzerine ince bir patik çorap giyin. Böylece yama ayakkabıya sürtünmez ve daha uzun süre yeni gibi kalır." },
           { q: "Hassas ciltler için uygun mu?", a: "Kumaşlar pürüzsüz naylon karışımlarıdır. Sentetik liflere veya elastana tepki veriyorsanız önce kısa bir süre deneyin ve yaralı ciltte kullanmayın." },
         ],
       },
@@ -852,6 +868,7 @@ export const tr: EnergCopy = {
     sellerNote: "Satıcı ve sipariş yönetimi: Nordora Vital SIA, Ādaži, Letonya.",
   },
   membership: {
+    about: { title: "ECentra hakkında", lead: "enerG+'yı, 1 Haziran 2024'te kurulan Malezya şirketi ECentra Sdn Bhd geliştirir ve satar. Nordora Vital, Avrupa'da bağımsız bir ECentra iş ortağıdır.", facts: [{"label": "Kuruluş", "value": "1 Haziran 2024"}, {"label": "Merkez", "value": "Kuala Lumpur, Malezya"}, {"label": "CEO", "value": "Marcus Saw"}, {"label": "Ofisler", "value": "Singapur ve Cakarta"}, {"label": "Üretim yeri", "value": "Tayvan"}] },
     meta: {
       title: "enerG+'yı paylaşın ve kazanın: iş ortağı olun",
       description:

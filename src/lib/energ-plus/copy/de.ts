@@ -105,6 +105,9 @@ export const de: EnergCopy = {
   hygiene: "Aus hygienischen Gründen sind getragene Kleidungsstücke vom Umtausch ausgeschlossen. Fehlerhafte oder falsche Artikel melden Sie bitte innerhalb von 7 Tagen nach Lieferung.",
   careList,
   hub: {
+    launch: { badge: "Neu in Europa und den USA", title: "Gerade aus Asien angekommen. Gehören Sie zu den Ersten.", lead: "enerG+ begeistert bereits viele Menschen in Malaysia, Singapur und Indonesien. Jetzt kommt es zum ersten Mal nach Europa und in die USA, und Nordora Vital ist einer der allerersten Orte, an denen Sie es bekommen.",
+      points: [{"title": "Früher Zugang", "body": "Tragen Sie enerG+ als eine der Ersten in Europa und den USA, bevor es überall zu haben ist."}, {"title": "In Asien schnell gewachsen", "body": "In weniger als zwei Jahren hat ECentra Büros in Singapur und Jakarta eröffnet, um der Nachfrage nachzukommen."}, {"title": "Persönlich von Anfang an", "body": "Als einer der ersten Partner außerhalb Asiens bestellen wir persönlich mit Ihnen und helfen Ihnen, Ihre Größe zu finden."}],
+      cta: "Jetzt zu den Ersten gehören" },
     meta: {
       title: "enerG+ Graphen-Kleidung: Socken, Leggings & Shirt",
       description:
@@ -587,6 +590,12 @@ export const de: EnergCopy = {
         }
       ]
     },
+    made: { eyebrow: "Made in Taiwan", title: "Vom Graphit zum Gewebe", lead: "Das Graphen in enerG+ ist weder aufgesprüht noch aufgedruckt. Es kommt in die Faser, bevor das Garn gesponnen wird. Darum bleibt es auch nach vielen Wäschen im Stoff.",
+      steps: [{"title": "Natürlicher Graphit", "body": "Hochwertiger Naturgraphit ist der Ausgangsstoff."}, {"title": "Graphenpulver", "body": "Er wird gereinigt und zu feinem, hochreinem Graphenpulver aufgespalten."}, {"title": "Verbundfaser", "body": "Das Pulver wird gleichmäßig in Polymerfasern eingearbeitet."}, {"title": "Funktionsgarn", "body": "Aus den Fasern wird Garn gesponnen, mit Graphen durch und durch."}, {"title": "Graphen-Gewebe", "body": "Das Garn wird zu einem weichen, atmungsaktiven Stoff gestrickt. Das Graphen ist Teil der Struktur und wäscht sich nicht aus."}],
+      origin: "enerG+ wird in Taiwan hergestellt, einem der weltweit führenden Standorte für technische Textilien. 2022 hat das Taiwan Textile Research Institute (TTRI) die Faser unter dem Elektronenmikroskop (REM, 800-fach) untersucht und ihre Struktur dokumentiert." },
+    tested: { title: "Geprüft, mit Prüfberichten", lead: "ECentra lässt den Stoff von unabhängigen Laboren prüfen. Zwei der Berichte:",
+      reports: [{"label": "Antibakterielle Eigenschaften", "title": "Klasse AAAAA", "body": "Die höchste Klasse für antibakterielle Stoffe nach der chinesischen Textilnorm GB/T 35263-2017, geprüft vom Labor CTI im August 2025.", "facts": ["Bericht Nr. QD25000915", "Ausgestellt am 8. August 2025"]}, {"label": "Faserstruktur", "title": "TTRI-Mikroskopanalyse", "body": "Das Taiwan Textile Research Institute hat die Faser unter dem Rasterelektronenmikroskop untersucht und ihre Struktur dokumentiert.", "facts": ["Ausgestellt am 15. September 2022", "REM, 800-fach"]}],
+      note: "Fragen Sie uns gern, wenn Sie die Berichte sehen möchten. Die Ergebnisse beschreiben den Stoff, nicht Wirkungen auf die Gesundheit." },
     researchCta: "Mehr dazu im Journal",
     glossaryTitle: "Glossar",
     glossary: [
@@ -652,6 +661,7 @@ export const de: EnergCopy = {
     ],
     careTitle: "Waschen und Pflege",
     careLead: "Nach dem Pflegeetikett von ECentra. So behandelt, behält das Gewebe sein Tragegefühl und seine Funktion.",
+    patchTip: { title: "So schonen Sie den Patch in Ihren Socken", body: "Das Graphen steckt im Garn und hält, solange Sie die Socke gut pflegen. Der Terahertz-Patch an der Sohle kann sich in engen Sport- oder Golfschuhen durch Reibung abnutzen. Tragen Sie dort eine dünne Sneakersocke über Ihren Power Socks Plus. Am schonendsten ist Handwäsche am Abend: über Nacht abtropfen lassen, nicht in praller Sonne, und morgens sind sie wieder bereit." },
     whenNotTitle: "Wann Sie vorher ärztlichen Rat einholen sollten",
     whenNot: [
       "Wenn bei Ihnen eine Durchblutungs-, Venen- oder Herzerkrankung diagnostiziert wurde.",
@@ -686,6 +696,8 @@ export const de: EnergCopy = {
         "Vor allem Männer sollten großzügig aufrunden: Ein Mann, der sonst L trägt, fand das XL-Shirt deutlich zu eng und würde beim nächsten Mal 3XL wählen.",
         "Sie mögen es eng anliegend? Eine Größe über Ihrer üblichen sitzt figurnah und bleibt den ganzen Tag angenehm.",
         "Socken: nach Fußlänge wählen. Liegt Ihr Fuß in der oberen Hälfte einer Größe, nehmen Sie die nächstgrößere.",
+        "Power Pants: Die meisten bestellen eine bis zwei Größen über ihrer üblichen Größe.",
+        "Socken, als grobe Orientierung nach Körpergröße: Die meisten Frauen tragen M, Männer um 1,75 m passen in M oder L, Männer ab etwa 1,83 m tragen meist XL. Entscheidend ist die Fußlänge.",
         "Noch unsicher? Schicken Sie uns Ihre Maße mit der Bestellanfrage, wir beraten Sie gern.",
       ],
     },
@@ -700,6 +712,7 @@ export const de: EnergCopy = {
       armhole: "Armloch",
       sleeve: "Ärmel",
     },
+    unitToggle: { label: "Einheit", cm: "cm", inch: "Zoll" },
     unit: "cm",
   },
   faq: {
@@ -715,7 +728,9 @@ export const de: EnergCopy = {
       {
         title: "Das Produkt",
         items: [
-          { q: "Was ist enerG+?", a: "Eine Wellness-Kleidungslinie von ECentra (Malaysia): Power Socks Plus, Power Pants und Power Shirt, gestrickt aus Garn mit Graphen und ausgestattet mit Terahertz-Patches. Die Power Pants werden in Taiwan hergestellt." },
+          { q: "Was ist enerG+?", a: "Eine Wellness-Kleidungslinie von ECentra (Malaysia): Power Socks Plus, Power Pants und Power Shirt, gestrickt aus Garn mit Graphen und ausgestattet mit Terahertz-Patches. Hergestellt wird die Kleidung in Taiwan." },
+          { q: "Wer ist ECentra?", a: "ECentra Sdn Bhd ist das malaysische Unternehmen hinter enerG+, gegründet am 1. Juni 2024 in Kuala Lumpur, mit Büros in Singapur und Jakarta. CEO ist Marcus Saw. Nordora Vital ist ein unabhängiger ECentra-Partner." },
+          { q: "Wurde der Stoff geprüft?", a: "Ja. Im August 2025 hat das Labor CTI eine enerG+-Stoffprobe mit Klasse AAAAA bewertet, der höchsten Klasse für antibakterielle Textilien nach der Norm GB/T 35263-2017. 2022 hat das Taiwan Textile Research Institute die Faserstruktur unter dem Elektronenmikroskop dokumentiert." },
           { q: "Was bewirkt Graphen in Kleidung?", a: "Es leitet Wärme sehr gut, sodass sie sich gleichmäßig im Gewebe verteilt, und es strahlt Ferninfrarot-Energie ab, wenn es von Ihrem Körper erwärmt wird." },
           { q: "Was ist der Terahertz-Patch?", a: "Ein kleiner, flacher Patch, der in jedes Kleidungsstück eingearbeitet ist: in die Sohle der Socken, am Bund der Leggings und unterhalb des Kragens beim Shirt." },
           { q: "Ist enerG+ ein Medizinprodukt?", a: "Nein. Es ist Bekleidung für Komfort und einen aktiven Alltag. Sie ist nicht dazu bestimmt, Krankheiten zu diagnostizieren, zu behandeln oder ihnen vorzubeugen." },
@@ -735,7 +750,8 @@ export const de: EnergCopy = {
         items: [
           { q: "Kann ich enerG+ über Nacht tragen?", a: "Ja. Besonders die Socken sind weich genug zum Schlafen, und ECentra nennt das Tragen in der Nacht als empfohlene Verwendung." },
           { q: "Wie wasche ich enerG+?", a: "Kalt im Schonwaschgang mit mildem Waschmittel; kein Weichspüler, kein Bleichmittel, nicht lange einweichen, kein Trockner, nicht bügeln. Im Schatten trocknen." },
-          { q: "Wäscht sich das Graphen aus?", a: "Das Graphen steckt im Garn und ist nicht aufgesprüht. Schonendes Waschen ohne Weichspüler erhält die Funktion des Gewebes." },
+          { q: "Wäscht sich das Graphen aus?", a: "Nein. Das Graphen wird in die Faser eingearbeitet, bevor das Garn gesponnen wird. Es ist Teil des Stoffes, keine Beschichtung. Schonendes Waschen ohne Weichspüler erhält die Funktion lange." },
+          { q: "Wie schone ich den Patch an der Sockensohle?", a: "Tragen Sie in engen Sport- oder Golfschuhen eine dünne Sneakersocke über Ihren Power Socks Plus. So reibt der Patch nicht am Schuh und bleibt länger wie neu." },
           { q: "Ist es für empfindliche Haut geeignet?", a: "Die Gewebe sind glatte Nylonmischungen. Wenn Sie auf Synthetikfasern oder Elastan reagieren, tragen Sie es zunächst nur kurz, und nicht auf verletzter Haut." },
         ],
       },
@@ -852,6 +868,7 @@ export const de: EnergCopy = {
     sellerNote: "Verkäufer und Bestellabwicklung: Nordora Vital SIA, Ādaži, Lettland.",
   },
   membership: {
+    about: { title: "Über ECentra", lead: "enerG+ wird von ECentra Sdn Bhd entwickelt und vertrieben, einem malaysischen Unternehmen, gegründet am 1. Juni 2024. Nordora Vital ist ein unabhängiger ECentra-Partner in Europa.", facts: [{"label": "Gegründet", "value": "1. Juni 2024"}, {"label": "Hauptsitz", "value": "Kuala Lumpur, Malaysia"}, {"label": "CEO", "value": "Marcus Saw"}, {"label": "Büros", "value": "Singapur und Jakarta"}, {"label": "Hergestellt in", "value": "Taiwan"}] },
     meta: {
       title: "enerG+ weiterempfehlen und damit verdienen: Partner werden",
       description:

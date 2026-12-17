@@ -143,7 +143,7 @@ export default async function EnergOrderPage({ params }: Props) {
         image={`${L}/hero-order-v3.webp`}
         imageAlt=""
         imagePosition="object-[56%_center]"
-        eyebrow={o.eyebrow}
+        eyebrow={copy.hub.launch.badge}
         titleLines={[o.title]}
         lead={o.lead}
         size="compact"

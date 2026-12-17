@@ -135,6 +135,59 @@ export default async function EnergTechnologyPage({ params }: Props) {
         </Container>
       </LivingSection>
 
+      {/* How the fabric is made, then the lab reports behind it. */}
+      <LivingSection tone="sky" wash="band-mint" id="made" aria-labelledby="made-h" className="scroll-mt-24 py-14 sm:py-20">
+        <Container>
+          <Reveal>
+            <p className="text-[0.8rem] font-semibold uppercase tracking-[0.14em] text-[var(--e-celadon-deep)]">{t.made.eyebrow}</p>
+            <h2 id="made-h" className="energ-display mt-3 max-w-[20ch] text-[clamp(2.1rem,4.4vw,3.6rem)] text-[var(--e-ink)]">
+              {t.made.title}
+            </h2>
+            <p className="mt-5 max-w-[60ch] text-[1.08rem] leading-[1.7] text-[var(--e-graphite)]">{t.made.lead}</p>
+          </Reveal>
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {t.made.steps.map((step, i) => (
+              <Reveal as="li" key={step.title} delay={i * 0.06} className="h-full">
+                <div className="relative h-full rounded-[22px] border border-white/70 bg-white/90 p-6 shadow-[0_20px_50px_-36px_rgba(23,38,31,0.35)]">
+                  <span aria-hidden className="font-heading text-[2rem] font-bold leading-none text-[var(--e-celadon-deep)]/35">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-3 font-heading text-[1.1rem] font-semibold text-[var(--e-ink)]">{step.title}</h3>
+                  <p className="mt-2 text-[0.95rem] leading-[1.6] text-[var(--e-muted)]">{step.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal>
+            <p className="mt-8 max-w-[70ch] text-[1rem] leading-[1.7] text-[var(--e-graphite)]">{t.made.origin}</p>
+          </Reveal>
+
+          <Reveal>
+            <h2 id="tested-h" className="energ-display mt-16 text-[clamp(1.9rem,3.8vw,3rem)] text-[var(--e-ink)]">{t.tested.title}</h2>
+            <p className="mt-4 max-w-[60ch] text-[1.05rem] leading-[1.7] text-[var(--e-graphite)]">{t.tested.lead}</p>
+          </Reveal>
+          <ul aria-labelledby="tested-h" className="mt-8 grid gap-4 md:grid-cols-2">
+            {t.tested.reports.map((r, i) => (
+              <Reveal as="li" key={r.title} delay={i * 0.08} className="h-full">
+                <div className="h-full rounded-[24px] bg-white p-6 shadow-[0_30px_60px_-40px_rgba(23,38,31,0.45)] sm:p-8">
+                  <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-[var(--e-muted)]">{r.label}</p>
+                  <h3 className="mt-2 font-heading text-[clamp(1.5rem,2.6vw,2rem)] font-bold text-[var(--e-ink)]">{r.title}</h3>
+                  <p className="mt-3 text-[1rem] leading-[1.65] text-[var(--e-graphite)]">{r.body}</p>
+                  <ul className="mt-5 flex flex-wrap gap-2">
+                    {r.facts.map((f) => (
+                      <li key={f} className="rounded-full bg-[var(--e-soft)] px-3 py-1.5 text-[0.82rem] font-medium text-[var(--e-ink)]">
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </Reveal>
+            ))}
+          </ul>
+          <p className="mt-6 max-w-[70ch] text-[0.9rem] leading-[1.6] text-[var(--e-muted)]">{t.tested.note}</p>
+        </Container>
+      </LivingSection>
+
       <ParallaxBand image={ENERG_SCENES.lakeStretch.src} alt={copy.sceneAlts.lakeStretch} line={story.bands.technology} imagePosition={ENERG_SCENES.lakeStretch.position} align="right" />
 
       {/* enerG+ versus an ordinary warm layer: the one table that explains the difference. */}
